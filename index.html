@@ -395,7 +395,7 @@ if(hm==2){rr(10,10,30,28,'rgba(0,0,0,.5)');txt('👁️',25,31,16);return}
 X.save();if(hm==1)X.globalAlpha=.28;rr(10,10,290,44+S.length*19,'rgba(0,0,0,.7)');txt('📋 '+(lv>=10?LV[lv].no:'L'+(lv+1))+': '+LV[lv].n,20,32,13,'#ffd54f','left');S.forEach((q,i)=>txt((q[1]?'✅ ':'⬜ ')+q[0],20,54+i*19,12,q[1]?'#8f8':'#fff','left','normal'));X.restore();rr(270,12,24,22,'rgba(0,0,0,.6)');txt(hm?'🙈':'👁️',282,29,14)}
 function wrap(t,x,y,mw,lh,sz,c){X.font='normal '+sz+'px system-ui,sans-serif';X.textAlign='left';X.fillStyle=c;let l='';for(const w of t.split(' ')){if(X.measureText(l+w).width>mw){X.fillText(l,x,y);y+=lh;l=''}l+=w+' '}X.fillText(l,x,y)}
 function selM(){if(tab==7)return xmSel();X.setTransform(1,0,0,1,0,0);bgFx();txt('PILIH LEVEL',W/2,100,46,'#ffd54f');
-['B1: RUMAH','B2: SEKOLAH','B2.25 & 2.5','B3: PULANG','B4: KLINIK','B5: PASAR RAYA','B6: HARI SUKAN','B7: KEM KADET','B8: MUZIUM & ZOO','B9: PEPERIKSAAN','B10: ANUGERAH','BONUS 51','B11: EPILOG'].forEach((b,i)=>{const t=[0,1,2,3,4,5,6,8,9,10,11,12,13][i],on=tab==t,lk=i==12?!cdn[61]:i==11?!OK(61):i==10?!cdn[55]:i==9?!cdn[50]:i==8?!cdn[45]:i==7?!cdn[34]:i==6?!cdn[29]:i==5?!cdn[24]:i==4?!cdn[19]:i==3?!cdn[14]:i>0&&!cdn[4],bw=Math.floor((W-24)/13),x=12+i*bw;rr(x,130,bw-3,44,on?'#ffd54f':'rgba(255,255,255,.14)');if(lk)txt('🔒',x+10,147,9);txt(b,x+(bw-3)/2,lk?166:159,8,on?'#222':'#fff')});txt('⭐ '+stA(),W-70,100,20,'#ffd54f');
+['B1: RUMAH','B2: SEKOLAH','B2.25 & 2.5','B3: PULANG','B4: KLINIK','B5: PASAR RAYA','B6: HARI SUKAN','B7: KEM KADET','B8: MUZIUM & ZOO','B9: PEPERIKSAAN','B10: ANUGERAH','BONUS 51','➕ TAMBAHAN'].forEach((b,i)=>{const t=[0,1,2,3,4,5,6,8,9,10,11,12,13][i],on=tab==t,lk=i==12?false:i==11?!OK(61):i==10?!cdn[55]:i==9?!cdn[50]:i==8?!cdn[45]:i==7?!cdn[34]:i==6?!cdn[29]:i==5?!cdn[24]:i==4?!cdn[19]:i==3?!cdn[14]:i>0&&!cdn[4],bw=Math.floor((W-24)/13),x=12+i*bw;rr(x,130,bw-3,44,on?'#ffd54f':'rgba(255,255,255,.14)');if(lk)txt('🔒',x+10,147,9);txt(b,x+(bw-3)/2,lk?166:159,8,on?'#222':'#fff')});txt('⭐ '+stA(),W-70,100,20,'#ffd54f');
 txt(tab==13?"Babak 11: Epilog — Majlis Perpisahan Cikgu Salmah (Level 62 - 64) • Kejutan terakhir di Dewan Besar! • Buka selepas tamat Level Bonus 51":tab==12?"LEVEL BONUS 51 • Sumpahan Rotan 1998 Terlerai • Tamatkan Babak 10 & Level Rahsia 1998 untuk buka":tab==11?"Babak 10: Majlis Anugerah Cemerlang (Level 46 - 50) • Grand Finale di Dewan Besar Sekolah! • Buka selepas Babak 9":tab==10?"Babak 9: Minggu Peperiksaan Akhir Tahun (Level 41 - 45) • Cikgu Salmah mengawas peperiksaan — prank dia di atas pentas! • Buka selepas Babak 8":tab==9?'Babak 8: Lawatan Sambil Belajar ke Muzium & Zoo Negara • Cikgu Salmah mengepalai rombongan — prank dia di antara dinosaur & monyet! • Buka selepas Babak 7':tab==8?'Babak 7: Perkhemahan Unit Beruniform • Cikgu Salmah jadi Komandan Kem — prank dia di hutan! • Awas Monyet Hutan! • Buka selepas Babak 6':tab==6?'Babak 6: Hari Sukan Tahunan Sekolah • Cikgu Salmah jadi pegawai acara — kenakan dia di padang! • Buka selepas Babak 5':tab==5?'Babak 5: Pasar Raya Mega • Cikgu Salmah beli barang dapur selepas insiden penimbang — prank dia! • Buka selepas Babak 4':tab==4?'Babak 4: Klinik & Spa Kesihatan • Cikgu Salmah rawat tekanan darah — prank dia! • Buka selepas Babak 3':tab==3?'Babak 3: Perjalanan Pulang Yang Ngeri • Cikgu penakut — lepas kena prank dia LARI! • Buka selepas Level 2.5-C':tab==2?'Babak 2.25 (Bilik Darjah) & 2.5 (Luar Sekolah) • Buka selepas Level 5 • Pak Guard meronda!':tab?'Level 6 - 10 • Tamatkan Level 5 untuk buka Babak 2 • Pengawas meronda di L8-10':'Level 1 - 5 • 1 Prank = 1 Level • Tamatkan level untuk buka level seterusnya',W/2,200,15,'#ffcc80','center','normal');
 for(let j=0;j<(tab==12?1:tab==13?3:5);j++){const i=TB(j),v=LV[i],x=47+j*184,y=225,ok=OK(i);tpCard(x,y,ok,cdn[i]);txt(i>=10?LV[i].no.replace('Babak ','B. ').toUpperCase():'LEVEL '+(i+1),x+85,y+30,16,ok?'#ffd54f':'#777');tpBadge(x+85,y+84,ok);if(ok){X.font='50px sans-serif';X.textAlign='center';X.fillStyle='#000';X.fillText(v.ic,x+85,y+102)}else tpLock(x+85,y+84);txt(v.n,x+85,y+145,i>=10?11:i==7?14:17,ok?'#fff':'#777');if(cdn[i]){for(let q=0;q<3;q++)tpStar(x+45+q*40,y+196,15,q<(ST[i]||1))}else{X.fillStyle=ok?'#43a047':'#333';tpRR(x+30,y+182,110,30,15);X.fill();txt(ok?'MAIN':'Terkunci',x+85,y+203,15,ok?'#fff':'#777')}}
 rr(40,40,130,40,'rgba(255,255,255,.15)');txt('◀ Menu',105,67,18);X.save();X.strokeStyle='#fff';X.lineWidth=3;X.setLineDash([8,5]);X.strokeRect(43+selF*184,221,178,238);X.restore();txt('⌨ ←→ pilih • Enter main • Q/E tukar babak • 1-5 terus • Z/X/C mutator • Esc kembali',W/2,490,14,'#90a4ae','center','normal')}
@@ -2041,4 +2041,46 @@ trFrag.sort((a,b)=>b.length-a.length);trC.clear()})();
 
 /* v20.2: auto ke babak seterusnya */
 const _ea202=endAct;endAct=function(){const w=st=='win';_ea202();if(w&&st=='sel'&&tab!=7&&tab<12)selTab(1)};
-</script></body></html>
+</script><script>
+/* ===== LEVEL TAMBAHAN + UI JEDA ===== */
+(()=>{
+const W_=60,H_=35;
+// h/v: tembok mendatar/menegak; gap = senarai mula bukaan (lebar 5 petak)
+const h=(g,j,a,b,gp=[])=>{for(let i=a;i<=b;i++)if(!gp.some(s=>i>=s&&i<s+5))g[j][i]=1};
+const v=(g,i,a,b,gp=[])=>{for(let j=a;j<=b;j++)if(!gp.some(s=>j>=s&&j<s+5))g[j][i]=1};
+const box=(g,x,y,w,ht)=>{for(let j=y;j<y+ht;j++)for(let i=x;i<x+w;i++)g[j][i]=1};
+// nama, warna lantai, barang, sasaran, pembina map, mula, ambil, pasang, keluar
+const L=[
+['Perpustakaan Senyap','#efebe9','📚',g=>{for(let i=10;i<=50;i+=10)v(g,i,1,33,i%20?[3]:[26])},[4,30],[14,4],[55,4],[55,30]],
+['Kantin Huru-hara','#fff3e0','🍜',g=>{for(let y of[7,16,25])for(let x of[8,22,36,48])box(g,x,y,6,3)},[3,3],[55,3],[30,21],[3,31]],
+['Makmal Sains','#e0f7fa','🧪',g=>{h(g,11,1,58,[6,44]);h(g,23,1,58,[24]);v(g,30,1,11,[4]);v(g,30,23,33,[26])},[4,4],[52,4],[52,29],[4,29]],
+['Pasar Malam','#fce4ec','🍢',g=>{for(let y=6;y<=28;y+=7)h(g,y,1,58,y%2?[4,30]:[18,50])},[3,3],[55,10],[3,24],[55,31]],
+['Rumah Hantu','#d1c4e9','👻',g=>{h(g,8,8,51,[28]);h(g,26,8,51,[28]);v(g,8,8,26,[15]);v(g,51,8,26,[15]);h(g,17,18,41,[27])},[3,3],[30,12],[30,22],[55,31]],
+['Taman Labirin','#c8e6c9','🌵',g=>{v(g,12,1,27);v(g,24,7,33);v(g,36,1,27);v(g,48,7,33)},[4,4],[30,4],[30,30],[55,30]],
+['Stesen Bas','#eceff1','🚌',g=>{for(let x of[6,20,34,48]){box(g,x,8,4,8);box(g,x,21,4,8)}},[3,18],[55,3],[14,31],[55,18]],
+['Hotel Lima Bilik','#ffe0b2','🛎️',g=>{h(g,13,1,58,[4,16,28,40,51]);h(g,21,1,58,[4,16,28,40,51]);for(let x of[12,24,36,48]){v(g,x,1,13);v(g,x,21,33)}},[3,17],[54,4],[6,29],[55,17]],
+['Gudang Kotak','#d7ccc8','📦',g=>{for(let y=5;y<28;y+=8)for(let x=6+(y%3)*4;x<52;x+=13)box(g,x,y,5,4)},[2,2],[56,31],[56,2],[2,31]],
+['Kolam Renang','#b3e5fc','🦆',g=>{box(g,18,11,24,13);v(g,9,6,28,[15]);v(g,50,6,28,[15])},[3,3],[30,5],[30,29],[55,3]],
+['Istana Silang','#fff9c4','👑',g=>{v(g,30,1,33,[6,24]);h(g,17,1,58,[12,43])},[5,5],[52,5],[52,29],[5,29]],
+['Kubu Pusaran','#ffcdd2','🌀',g=>{h(g,6,6,53);v(g,53,6,28);h(g,28,6,53);v(g,6,12,28);h(g,12,6,46);v(g,46,12,22);h(g,22,13,46)},[3,3],[30,17],[56,31],[3,31]]
+];
+const lama=['Trofi Berpercikan','Suara Ayam Rostrum','Lampu Sorot Silau'];
+let on=false,idx=0,done=[];try{done=JSON.parse(localStorage.getItem('pcgXT'))||[]}catch(e){}
+function peta(n){const[nm,c,ic,buat,a,b,t,k]=L[n],g=edNew().g;buat(g);
+ const sorok=[[2,8],[57,24],[28,2],[32,32]].filter(([i,j])=>!g[j][i]).slice(0,3);sorok.forEach(([i,j])=>g[j][i]=3);
+ return{...edNew(),t:nm,g,st:a,it:b,tg:t,ex:k,wp:[t,b,k],s:'Cikgu Salmah melawat '+nm+'. Masa untuk prank! '+ic,r:'SIAPA PRANK SAYA DI '+nm.toUpperCase()+'?! '+ic}}
+window.XT_L=L;window.XT_peta=peta;
+function main(n){const simpan=ED;ED=peta(n);edBuild();ED=simpan;const r=FLN[11].rooms[0];r[4]=L[n][1];r[5]=L[n][0];LV[35].no='Level Tambahan '+(n+1);LV[35].ic=L[n][2];on=true;idx=n;startLevel(35)}
+const css=document.createElement('style');css.textContent='body.xjeda #tc>*:not([data-k=P]):not([data-k=FS]){visibility:hidden}#xt{display:none;position:fixed;inset:0;z-index:99;background:#10142b;color:#fff;overflow:auto;padding:12px;font:700 14px system-ui}#xt div{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin-top:10px}#xt button{min-height:56px;border:2px solid #ffd54f;border-radius:12px;background:#232a55;color:#fff;font:inherit}';document.head.append(css);
+const el=document.createElement('section');el.id='xt';document.body.append(el);
+function senarai(){el.innerHTML='<button data-x="-1">⬅ Kembali</button> ➕ LEVEL TAMBAHAN<div>'+L.map((l,i)=>`<button data-x="${i}">${done[i]?'✅':l[2]} ${i+1}. ${l[0]}</button>`).join('')+lama.map((n,i)=>`<button data-l="${62+i}">${cdn[62+i]?'✅':'🎓'} ${n}</button>`).join('')+'</div>'}
+el.onclick=e=>{const b=e.target.closest('button');if(!b)return;el.style.display='none';if(b.dataset.l){on=false;tab=0;pickL(+b.dataset.l)}else if(+b.dataset.x<0){tab=0}else main(+b.dataset.x)};
+(function jaga(){
+ if(st=='menu')on=false;
+ if(on&&lv==35){if(st=='win'&&!done[idx]){done[idx]=1;try{localStorage.setItem('pcgXT',JSON.stringify(done))}catch(e){}}if(st=='edit'){st='sel';tab=13;on=false}}
+ const buka=st=='sel'&&tab==13;if(buka&&el.style.display!='block'){senarai();el.style.display='block'}if(!buka)el.style.display='none';
+ document.body.classList.toggle('xjeda',st=='pause'||st=='set');
+ requestAnimationFrame(jaga)})();
+})();
+</script>
+</body></html>
