@@ -1770,7 +1770,7 @@ const tpEm=t=>String(t).replace(/[\u{1F000}-\u{1FAFF}\u{2190}-\u{21FF}\u{2300}-\
 let ovT0=0,ovLast=0,ovK='',ovS=[0,0,0];
 over=function(t,c,l){const now=performance.now(),k=st+lv;if(now-ovLast>300||k!=ovK){ovT0=now;ovK=k;ovS=[0,0,0];if(st=='win')tpBurst(W/2,200,60,TPC,420)}ovLast=now;const e=(now-ovT0)/1000,win=st=='win';
 X.save();X.setTransform(1,0,0,1,0,0);X.fillStyle=win?'rgba(8,10,40,.8)':'rgba(30,0,8,.82)';X.fillRect(0,0,W,H);
-const pw=640,ph=win?400:330,px=(W-pw)/2,py=(H-ph)/2-6,pop=Math.min(1,e*4),sc=.85+.15*(1-Math.pow(1-pop,3));X.translate(W/2,H/2);X.scale(sc,sc);if(!win&&e<.5)X.translate(Math.sin(e*60)*(1-e*2)*10,0);X.translate(-W/2,-H/2);X.globalAlpha=pop;
+const pw=st=='pause'?880:640,ph=win?400:st=='pause'?350:330,px=(W-pw)/2,py=(H-ph)/2-6,pop=Math.min(1,e*4),sc=.85+.15*(1-Math.pow(1-pop,3));X.translate(W/2,H/2);X.scale(sc,sc);if(!win&&e<.5)X.translate(Math.sin(e*60)*(1-e*2)*10,0);X.translate(-W/2,-H/2);X.globalAlpha=pop;
 X.save();X.shadowColor=win?'#ffd54f55':'#ff174455';X.shadowBlur=40;const pg=X.createLinearGradient(0,py,0,py+ph);pg.addColorStop(0,win?'#2c3a6b':'#4a1420');pg.addColorStop(1,win?'#161c3a':'#240a10');X.fillStyle=pg;tpRR(px,py,pw,ph,22);X.fill();X.restore();X.lineWidth=3;X.strokeStyle=win?'#ffd54f':'#ff5252';tpRR(px,py,pw,ph,22);X.stroke();
 const ct=tpEm(t),tc=win?'#ffe082':'#ff8a80';X.font='900 52px system-ui,sans-serif';X.textAlign='center';X.lineJoin='round';X.lineWidth=8;X.strokeStyle='#0008';X.strokeText(ct,W/2,py+68);X.fillStyle=tc;X.fillText(ct,W/2,py+68);
 let y0=py+100;
@@ -2071,7 +2071,7 @@ function peta(n){const[nm,c,ic,buat,a,b,t,k]=L[n],g=edNew().g;buat(g);
  return{...edNew(),t:nm,g,st:a,it:b,tg:t,ex:k,wp:[t,b,k],s:'Cikgu Salmah melawat '+nm+'. Masa untuk prank! '+ic,r:'SIAPA PRANK SAYA DI '+nm.toUpperCase()+'?! '+ic}}
 window.XT_L=L;window.XT_peta=peta;
 function main(n){const simpan=ED;ED=peta(n);edBuild();ED=simpan;const r=FLN[11].rooms[0];r[4]=L[n][1];r[5]=L[n][0];LV[35].no='Level Tambahan '+(n+1);LV[35].ic=L[n][2];on=true;idx=n;startLevel(35)}
-const css=document.createElement('style');css.textContent='body.xjeda #tc>*:not([data-k=P]):not([data-k=FS]){visibility:hidden}#xt{display:none;position:fixed;inset:0;z-index:99;background:#10142b;color:#fff;overflow:auto;padding:12px;font:700 14px system-ui}#xt div{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin-top:10px}#xt button{min-height:56px;border:2px solid #ffd54f;border-radius:12px;background:#232a55;color:#fff;font:inherit}';document.head.append(css);
+const css=document.createElement('style');css.textContent='body.xjeda #tc>*:not([data-k=P]):not([data-k=FS]),body.xmenu #tc>*:not([data-k=FS]){visibility:hidden}#xt{display:none;position:fixed;inset:0;z-index:99;background:#10142b;color:#fff;overflow:auto;padding:12px;font:700 14px system-ui}#xt div{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin-top:10px}#xt button{min-height:56px;border:2px solid #ffd54f;border-radius:12px;background:#232a55;color:#fff;font:inherit}';document.head.append(css);
 const el=document.createElement('section');el.id='xt';document.body.append(el);
 function senarai(){el.innerHTML='<button data-x="-1">⬅ Kembali</button> ➕ LEVEL TAMBAHAN<div>'+L.map((l,i)=>`<button data-x="${i}">${done[i]?'✅':l[2]} ${i+1}. ${l[0]}</button>`).join('')+lama.map((n,i)=>`<button data-l="${62+i}">${cdn[62+i]?'✅':'🎓'} ${n}</button>`).join('')+'</div>'}
 el.onclick=e=>{const b=e.target.closest('button');if(!b)return;el.style.display='none';if(b.dataset.l){on=false;tab=0;pickL(+b.dataset.l)}else if(+b.dataset.x<0){tab=0}else main(+b.dataset.x)};
@@ -2079,7 +2079,7 @@ el.onclick=e=>{const b=e.target.closest('button');if(!b)return;el.style.display=
  if(st=='menu')on=false;
  if(on&&lv==35){if(st=='win'&&!done[idx]){done[idx]=1;try{localStorage.setItem('pcgXT',JSON.stringify(done))}catch(e){}}if(st=='edit'){st='sel';tab=13;on=false}}
  const buka=st=='sel'&&tab==13;if(buka&&el.style.display!='block'){senarai();el.style.display='block'}if(!buka)el.style.display='none';
- document.body.classList.toggle('xjeda',st=='pause'||st=='set');
+ document.body.classList.toggle('xjeda',st=='pause');document.body.classList.toggle('xmenu',['menu','sel','set','shop'].includes(st));
  requestAnimationFrame(jaga)})();
 })();
 </script>
