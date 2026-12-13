@@ -2070,10 +2070,10 @@ function peta(n){const[nm,c,ic,buat,a,b,t,k]=L[n],g=edNew().g;buat(g);
  const sorok=[[2,8],[57,24],[28,2],[32,32]].filter(([i,j])=>!g[j][i]).slice(0,3);sorok.forEach(([i,j])=>g[j][i]=3);
  return{...edNew(),t:nm,g,st:a,it:b,tg:t,ex:k,wp:[t,b,k],s:'Cikgu Salmah melawat '+nm+'. Masa untuk prank! '+ic,r:'SIAPA PRANK SAYA DI '+nm.toUpperCase()+'?! '+ic}}
 window.XT_L=L;window.XT_peta=peta;
-function main(n){const simpan=ED;ED=peta(n);edBuild();ED=simpan;const r=FLN[11].rooms[0];r[4]=L[n][1];r[5]=L[n][0];LV[35].no='Level Tambahan '+(n+1);LV[35].ic=L[n][2];on=true;idx=n;startLevel(35)}
+function main(n){const simpan=ED;ED=peta(n);edBuild();ED=simpan;const r=FLN[11].rooms[0];r[4]=L[n][1];r[5]=L[n][0];LV[35].no='Level Tambahan '+(n+1);LV[35].ic=L[n][2];XT_hias(n);on=true;idx=n;startLevel(35)}
 const css=document.createElement('style');css.textContent='body.xjeda #tc>*:not([data-k=P]):not([data-k=FS]),body.xmenu #tc>*:not([data-k=FS]){visibility:hidden}#xt{display:none;position:fixed;inset:0;z-index:99;background:#10142b;color:#fff;overflow:auto;padding:12px;font:700 14px system-ui}#xt div{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin-top:10px}#xt button{min-height:56px;border:2px solid #ffd54f;border-radius:12px;background:#232a55;color:#fff;font:inherit}';document.head.append(css);
 const el=document.createElement('section');el.id='xt';document.body.append(el);
-function senarai(){el.innerHTML='<button data-x="-1">⬅ Kembali</button> ➕ LEVEL TAMBAHAN<div>'+L.map((l,i)=>`<button data-x="${i}">${done[i]?'✅':l[2]} ${i+1}. ${l[0]}</button>`).join('')+lama.map((n,i)=>`<button data-l="${62+i}">${cdn[62+i]?'✅':'🎓'} ${n}</button>`).join('')+'</div>'}
+function senarai(){el.innerHTML='<button data-x="-1">⬅ Kembali</button> ➕ LEVEL TAMBAHAN<div>'+L.map((l,i)=>`<button data-x="${i}" style="background:linear-gradient(135deg,hsl(${i*30},70%,42%),hsl(${i*30+50},70%,25%));padding:8px"><big>${done[i]?'✅':l[2]}</big> ${i+1}. ${l[0]}<br><small style="color:#ffe082">${XT_T[i][0]}</small></button>`).join('')+lama.map((n,i)=>`<button data-l="${62+i}">${cdn[62+i]?'✅':'🎓'} ${n}</button>`).join('')+'</div>'}
 el.onclick=e=>{const b=e.target.closest('button');if(!b)return;el.style.display='none';if(b.dataset.l){on=false;tab=0;pickL(+b.dataset.l)}else if(+b.dataset.x<0){tab=0}else main(+b.dataset.x)};
 (function jaga(){
  if(st=='menu')on=false;
@@ -2081,6 +2081,53 @@ el.onclick=e=>{const b=e.target.closest('button');if(!b)return;el.style.display=
  const buka=st=='sel'&&tab==13;if(buka&&el.style.display!='block'){senarai();el.style.display='block'}if(!buka)el.style.display='none';
  document.body.classList.toggle('xjeda',st=='pause');document.body.classList.toggle('xmenu',['menu','sel','set','shop'].includes(st));
  requestAnimationFrame(jaga)})();
+})();
+</script>
+<script>
+/* ===== HIASAN LEVEL TAMBAHAN ===== */
+(()=>{
+// slogan, hiasan, 3 papan tanda, jeritan cikgu
+const T=[
+['Syyy... jangan ketawa kuat!','📚📖🔖🕯️🌍','SENYAP! 🤫|BUKU LAMBAT = DENDA|SUDUT BACA ✨','SIAPA LETAK KEJUTAN DALAM BUKU SAYA?!'],
+['Lapar? Prank dulu, makan kemudian!','🍛🍜🍡🧋🍉','NASI LEMAK RM2 🍛|BERATUR, JANGAN POTONG!|TEH AIS KAW 🧋','MEE SAYA HIDUP?!'],
+['Eksperimen paling nakal tahun ini','🧪🔬⚗️🧫💥','AWAS LETUPAN 💥|PAKAI GOGAL 🥽|JANGAN HIDU!','KENAPA MAKMAL BERBUIH NI?!'],
+['Lampu kelip-kelip, Cikgu pun terkelip','🍢🎈🏮🍭🎪','JOM BORONG! 🛍️|SATAY PANAS 🍢|MURAH MERIAH 🏮','SATAY SAYA LARI MANA?!'],
+['Booo! Siapa takut siapa?','👻🎃🕸️🦇🕯️','JANGAN PANDANG BELAKANG 👀|BILIK BERHANTU|HIHIHI... 👻','HANTUUUU! TOLONG!!'],
+['Sesat? Ikut bunyi Cikgu marah','🌷🌻🦋🌳🍄','AWAS DURI 🌵|JALAN PINTAS?|JANGAN PIJAK BUNGA 🌷','PASU BUNGA SAYA BERCAKAP?!'],
+['Bas lambat, prank cepat!','🚌🧳🎫🚏🛵','BAS KE KAMPUNG 🚌|TIKET HABIS!|TUNGGU SINI 🚏','BAS SAYA BUNYI KAMBING?!'],
+['Selamat datang, Cikgu VIP!','🛎️🛏️🧸🪴🧳','BILIK VIP ⭐|JANGAN KACAU 💤|SARAPAN PERCUMA 🍳','TILAM NI BERBUNYI PRETTT!'],
+['Kotak misteri di mana-mana','📦🎁🧰🪜🏷️','BARANG PECAH BELAH ⚠️|STOK RAHSIA 🤐|SUSUN ELOK!','KOTAK TU MELOMPAT!!'],
+['Cebur! Jangan sampai basah','🦆🏖️🍹⛱️🐠','DILARANG TERJUN 🚫|ITIK BERTUGAS 🦆|AIR SEJUK!','SERIBU ITIK SERANG SAYA!'],
+['Takhta Cikgu jadi sasaran','👑💎🏰🕯️🌹','TAKHTA DIRAJA 👑|HARTA KARUN 💎|HORMAT CIKGU!','MAHKOTA SAYA MELEKAT!!'],
+['Pusing-pusing, pening Cikgu!','🌀🏮⚔️🛡️🚩','KUBU TERAKHIR 🚩|PUSING LAGI! 🌀|BOSS DI TENGAH','KEPALA SAYA PUSINGGG!']];
+const WARNA=['#ff1744','#ffea00','#00e676','#00b0ff','#d500f9','#ff9100'];
+let lapis=null;
+window.XT_T=T;
+window.XT_hias=n=>{
+ const[s,ic,tanda,jerit]=T[n],m=XT_peta(n),g=m.g,c=document.createElement('canvas');c.width=1000;c.height=620;const x=c.getContext('2d');
+ let r=n*97+13;const rnd=k=>(r=(r*75+74)%65537)%k;
+ const jauh=(i,j)=>[m.st,m.it,m.tg,m.ex].every(a=>Math.abs(a[0]-i)>3||Math.abs(a[1]-j)>2);
+ g.forEach((row,j)=>row.forEach((v,i)=>{const px=20+i*16,py=40+j*16;
+  if(v==1){x.fillStyle=`hsl(${n*30},60%,${(i+j)%2?32:40}%)`;x.fillRect(px,py,16,16);x.fillStyle=WARNA[n%6];x.fillRect(px,py,16,3)}
+  else if(!v&&(i+j)%2){x.fillStyle=`hsla(${n*30},80%,55%,.13)`;x.fillRect(px,py,16,16)}}));
+ x.textAlign='center';x.textBaseline='middle';
+ const E=[...new Intl.Segmenter().segment(ic)].map(z=>z.segment);
+ for(let k=0,d=0;k<600&&d<38;k++){const i=2+rnd(56),j=2+rnd(31);if(g[j][i]||!jauh(i,j))continue;x.font=(15+rnd(10))+'px sans-serif';x.fillStyle='#000';x.fillText(E[d%E.length],20+i*16+8,40+j*16+8);d++}
+ tanda.split('|').forEach((t,k)=>{const cx=[190,500,810][k],cy=[128,306,492][k];x.save();x.translate(cx,cy);x.rotate((k-1)*.06);x.font='900 16px system-ui';const w=x.measureText(t).width+22;x.globalAlpha=.9;x.fillStyle=WARNA[(n+k*2)%6];x.fillRect(-w/2,-15,w,30);x.strokeStyle='#fff';x.lineWidth=3;x.strokeRect(-w/2,-15,w,30);x.lineWidth=4;x.strokeStyle='#111';x.strokeText(t,0,1);x.fillStyle='#fff';x.fillText(t,0,1);x.restore()});
+ lapis=c;
+ LV[35].story=s+' '+m.s;pranks[35].txt=jerit+' '+m.r.slice(-2);
+};
+const asal=drawP;
+drawP=function(){
+ if(lv==35&&lapis&&String(LV[35].no).startsWith('Level Tambahan')){
+  const t=performance.now()/1000;X.save();X.drawImage(lapis,0,0);
+  // bendera, lampu kelip & konfeti
+  for(let i=0;i<30;i++){const bx=36+i*32;X.fillStyle=WARNA[i%6];X.beginPath();X.moveTo(bx,56);X.lineTo(bx+22,56);X.lineTo(bx+11,74+Math.sin(t*3+i)*3);X.fill();X.globalAlpha=.5+.5*Math.sin(t*5+i*1.7);X.beginPath();X.arc(bx+10,592,5,0,7);X.fill();X.globalAlpha=1}
+  for(let i=0;i<34;i++){X.fillStyle=WARNA[i%6];X.fillRect(30+(i*137+Math.sin(t+i)*25)%940,50+(i*53+t*(18+i%4*7))%540,5,3)}
+  X.restore();
+ }
+ asal.apply(this,arguments);
+};
 })();
 </script>
 </body></html>
