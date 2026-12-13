@@ -2070,13 +2070,14 @@ function peta(n){const[nm,c,ic,buat,a,b,t,k]=L[n],g=edNew().g;buat(g);
  const sorok=[[2,8],[57,24],[28,2],[32,32]].filter(([i,j])=>!g[j][i]).slice(0,3);sorok.forEach(([i,j])=>g[j][i]=3);
  return{...edNew(),t:nm,g,st:a,it:b,tg:t,ex:k,wp:[t,b,k],s:'Cikgu Salmah melawat '+nm+'. Masa untuk prank! '+ic,r:'SIAPA PRANK SAYA DI '+nm.toUpperCase()+'?! '+ic}}
 window.XT_L=L;window.XT_peta=peta;
-function main(n){const simpan=ED;ED=peta(n);edBuild();ED=simpan;const r=FLN[11].rooms[0];r[4]=L[n][1];r[5]=L[n][0];LV[35].no='Level Tambahan '+(n+1);LV[35].ic=L[n][2];LV[35].fn='';XT_hias(n);on=true;idx=n;startLevel(35)}
+function main(n){window.XT_n=n;if(difAsal===null)difAsal=dif;dif=n>11?2:difAsal;const simpan=ED;ED=peta(n);edBuild();ED=simpan;const r=FLN[11].rooms[0];r[4]=L[n][1];r[5]=L[n][0];LV[35].no='Level Tambahan '+(n>11?'Advance '+(n-11):n+1);LV[35].ic=L[n][2];LV[35].fn='';XT_hias(n);on=true;idx=n;startLevel(35)}
 const css=document.createElement('style');css.textContent='body.xjeda #tc>*:not([data-k=P]):not([data-k=FS]),body.xmenu #tc>*:not([data-k=FS]){visibility:hidden}#xt{display:none;position:fixed;inset:0;z-index:99;background:#10142b;color:#fff;overflow:auto;padding:12px;font:700 14px system-ui}#xt div{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin-top:10px}#xt button{min-height:56px;border:2px solid #ffd54f;border-radius:12px;background:#232a55;color:#fff;font:inherit}';document.head.append(css);
 const el=document.createElement('section');el.id='xt';document.body.append(el);
-function senarai(){el.innerHTML='<button data-x="-1">⬅ Kembali</button> ➕ LEVEL TAMBAHAN<div>'+L.map((l,i)=>`<button data-x="${i}" style="background:linear-gradient(135deg,hsl(${i*30},70%,42%),hsl(${i*30+50},70%,25%));padding:8px"><big>${done[i]?'✅':l[2]}</big> ${i+1}. ${l[0]}<br><small style="color:#ffe082">${XT_T[i][0]}</small></button>`).join('')+lama.map((n,i)=>`<button data-l="${62+i}">${cdn[62+i]?'✅':'🎓'} ${n}</button>`).join('')+'</div>'}
-el.onclick=e=>{const b=e.target.closest('button');if(!b)return;el.style.display='none';if(b.dataset.l){on=false;startLevel(+b.dataset.l)}else if(+b.dataset.x<0){tab=0}else main(+b.dataset.x)};
+let adv=false,difAsal=null;
+function senarai(){el.innerHTML='<button data-x="-1">⬅ Kembali</button> <button data-s="0" style="'+(adv?'':'background:#ef6c00')+'">➕ TAMBAHAN</button> <button data-s="1" style="'+(adv?'background:#c62828':'')+'">💀 ADVANCE</button><div>'+L.map((l,i)=>(i>11)!=adv?'':`<button data-x="${i}" style="background:linear-gradient(135deg,hsl(${adv?340+i*4:i*30},70%,${adv?30:42}%),#1a1035);padding:8px"><big>${done[i]?'✅':l[2]}</big> ${i%12+1}. ${l[0]}<br><small style="color:#ffe082">${XT_T[i][0]}</small></button>`).join('')+(adv?'':lama.map((n,i)=>`<button data-l="${62+i}">${cdn[62+i]?'✅':'🎓'} ${n}</button>`).join(''))+'</div>'}
+el.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.s){adv=b.dataset.s=='1';senarai();return}el.style.display='none';if(b.dataset.l){on=false;startLevel(+b.dataset.l)}else if(+b.dataset.x<0){tab=0}else main(+b.dataset.x)};
 (function jaga(){
- if(st=='menu')on=false;
+ if(st=='menu')on=false;if(!on&&difAsal!==null){dif=difAsal;difAsal=null}
  if(on&&lv==35){if(st=='win'&&!done[idx]){done[idx]=1;try{localStorage.setItem('pcgXT',JSON.stringify(done))}catch(e){}}if(st=='edit'){st='sel';tab=13;on=false}}
  const buka=st=='sel'&&tab==13;if(buka&&el.style.display!='block'){senarai();el.style.display='block'}if(!buka)el.style.display='none';
  document.body.classList.toggle('xjeda',st=='pause');document.body.classList.toggle('xmenu',['menu','sel','set','shop'].includes(st));
@@ -2155,7 +2156,7 @@ window.XT_hias=n=>{
   if(v==1){x.fillStyle=`hsl(${n*30},60%,${(i+j)%2?32:40}%)`;x.fillRect(px,py,16,16);x.fillStyle=WARNA[n%6];x.fillRect(px,py,16,3)}
   else if(!v&&(i+j)%2){x.fillStyle=`hsla(${n*30},80%,55%,.13)`;x.fillRect(px,py,16,16)}}));
  x.textAlign='center';x.textBaseline='middle';
- for(let k=0,d=0;k<600&&d<38;k++){const i=2+rnd(56),j=2+rnd(31);if(g[j][i]||!jauh(i,j))continue;const z=.8+rnd(5)/10;x.save();x.translate(28+i*16,48+j*16);x.scale(z,z);O_(x);XT_art(x,n,d);x.restore();d++}
+ for(let k=0,d=0;k<600&&d<38;k++){const i=2+rnd(56),j=2+rnd(31);if(g[j][i]||!jauh(i,j))continue;const z=.8+rnd(5)/10;x.save();x.translate(28+i*16,48+j*16);x.scale(z,z);O_(x);XT_art(x,n%12,d);x.restore();d++}
  tanda.split('|').forEach((t,k)=>{t=t.replace(/[\p{Extended_Pictographic}\uFE0F]/gu,'').trim();const cx=[190,500,810][k],cy=[128,306,492][k];x.save();x.translate(cx,cy);x.rotate((k-1)*.06);x.font='900 16px system-ui';const w=x.measureText(t).width+22;x.globalAlpha=.9;x.fillStyle=WARNA[(n+k*2)%6];x.fillRect(-w/2,-15,w,30);x.strokeStyle='#fff';x.lineWidth=3;x.strokeRect(-w/2,-15,w,30);x.lineWidth=4;x.strokeStyle='#111';x.strokeText(t,0,1);x.fillStyle='#fff';x.fillText(t,0,1);x.restore()});
  lapis=c;
  LV[35].story=s+' '+m.s;pranks[35].txt=jerit+' '+m.r.slice(-2);
@@ -2201,11 +2202,56 @@ const ea=endAct;endAct=function(){if(tamb()&&st=='win'){balik();return}ea.apply(
 const b=document.createElement('button');b.id='xk';b.textContent='KELUAR';
 b.style.cssText='display:none;position:fixed;top:10px;right:10px;z-index:98;padding:14px 22px;border:3px solid #fff;border-radius:14px;background:#c62828;color:#fff;font:900 16px system-ui';
 document.body.append(b);
-let lama=st,masa=0,tunggu=0;
-function cek(){if(st!=lama){lama=st;masa=performance.now();tunggu=st=='win'||st=='lose'?1500:['sel','brief','menu'].includes(st)?500:0}}
+let lama=st+'|'+tab,masa=0,tunggu=0;
+function cek(){const kini=st+'|'+tab;if(kini!=lama){lama=kini;masa=performance.now();tunggu=st=='win'||st=='lose'?1500:['sel','brief','menu'].includes(st)?500:0}}
 ['pointerdown','pointerup','mousedown','click','touchend'].forEach(n=>addEventListener(n,e=>{cek();if(performance.now()-masa<tunggu){e.stopImmediatePropagation();e.preventDefault()}},{capture:true,passive:false}));
 b.onclick=()=>{if(tamb())balik();else st=lv>=36&&lv<=40?'menu':'sel'};
 (function jaga(){cek();b.style.display=st=='win'||st=='lose'?'block':'none';requestAnimationFrame(jaga)})();
+})();
+</script>
+<script>
+/* ===== LEVEL ADVANCE: labirin, 3 kunci, had masa, lampu pengesan, Mimpi Ngeri ===== */
+(()=>{
+const L=XT_L,T=XT_T,tgh=(c,r)=>[c*6+3,r>4?32:r*6+3];
+const rawak=s=>k=>(s=(s*75+74)%65537)%k;
+function labirin(g,seed,buka){const r=rawak(seed),W=10,H=6,dil=new Set([0]),q=[0];
+ for(let j=1;j<34;j++)for(let i=1;i<59;i++)if(!(i%6)||!(j%6))g[j][i]=1;
+ const pecah=(a,b)=>{const ax=a%W,ay=a/W|0,bx=b%W,by=b/W|0;
+  if(ay==by){const i=Math.max(ax,bx)*6;for(let j=ay*6+1;j<=Math.min(33,ay*6+5);j++)g[j][i]=0}
+  else{const j=Math.max(ay,by)*6;for(let i=ax*6+1;i<=Math.min(58,ax*6+5);i++)g[j][i]=0}};
+ const jiran=a=>[a%W>0&&a-1,a%W<W-1&&a+1,a>=W&&a-W,a<W*(H-1)&&a+W].filter(v=>v!==false);
+ while(q.length){const a=q[q.length-1],n=jiran(a).filter(v=>!dil.has(v));if(!n.length){q.pop();continue}const b=n[r(n.length)];pecah(a,b);dil.add(b);q.push(b)}
+ for(let k=0;k<buka;k++){const a=r(W*H),n=jiran(a);pecah(a,n[r(n.length)])}}
+const N=['Bilik Kebal Guru','Lorong Laser','Menara Peperiksaan','Kilang Kapur','Penjara Detensi','Muzium Malam','Stor Rahsia 1998','Makmal Terlarang','Kubah Trofi','Terowong Bawah Sekolah','Istana Rotan','Pertarungan Terakhir'];
+const sudut=[[0,0],[9,0],[9,5],[0,5]];
+N.forEach((nm,k)=>{const s=k%4,P=i=>tgh(...sudut[(s+i)%4]);
+ L.push([nm,'#cfd8dc','💀',g=>labirin(g,501+k*977,Math.max(3,18-k*2)),P(0),P(2),P(1),P(3)]);
+ T.push(['Kunci '+3+' • '+(200-k*7)+' saat','',' ADVANCE '+(k+1)+'|CARI 3 KUNCI|JANGAN KENA LAMPU','MUSTAHIL!! MACAM MANA AWAK LEPAS?!'])});
+let A=null;
+const sl=startLevel;startLevel=function(i){sl.apply(this,arguments);A=null;
+ if(i!=35||!String(LV[35].no).includes('Advance'))return;
+ const k=window.XT_n-12,r=rawak(91+k*313),kosong=()=>tgh(1+r(8),r(5)),px=a=>({x:20+a[0]*16+8,y:40+a[1]*16+8});
+ const kunci=[];while(kunci.length<3){const c=kosong();if(!kunci.some(o=>o.c+''==c+''))kunci.push({...px(c),c,ada:true})}
+ const lampu=Array.from({length:4+(k>>1)},(_,n)=>({...px(kosong()),f:n*1.7}));
+ A={masa:200-k*7,kunci,lampu,cd:0,t:0,laju:1+k*.12};
+ const s=LV[35].s[0],f=s.f;s.f=function(){const b=A?A.kunci.filter(o=>o.ada).length:0;if(b){toast('Terkunci! Cari lagi '+b+' kunci');return false}return f.apply(this,arguments)};
+};
+const pos=o=>({x:o.x+Math.sin(A.t*A.laju+o.f)*30,y:o.y+Math.cos(A.t*A.laju*.7+o.f)*18});
+let lama=performance.now();
+(function jalan(now){const dt=Math.min(.05,(now-lama)/1000||0);lama=now;
+ if(A&&lv==35&&st=='play'){A.t+=dt;A.cd-=dt;A.masa-=dt;
+  A.kunci.forEach(o=>{if(o.ada&&D(pl.x-o.x,pl.y-o.y)<20){o.ada=false;toast('Kunci dijumpai!')}});
+  if(A.cd<=0&&!pl.hid&&A.lampu.some(o=>{const p=pos(o);return D(pl.x-p.x,pl.y-p.y)<24})){A.cd=4;toast('Kena lampu pengesan! Cikgu datang!');callT(pl.x,pl.y,0)}
+  if(A.masa<=0){A.masa=0;st='lose'}}
+ requestAnimationFrame(jalan)})(lama);
+const asal=drawP;drawP=function(){
+ if(A&&lv==35){X.save();
+  for(const o of A.lampu){const p=pos(o);X.fillStyle='rgba(255,23,68,.3)';X.beginPath();X.arc(p.x,p.y,24,0,7);X.fill();X.strokeStyle='#ff1744';X.lineWidth=2;X.stroke()}
+  X.strokeStyle='#ffd600';X.lineWidth=4;for(const o of A.kunci)if(o.ada){X.beginPath();X.arc(o.x-5,o.y,6,0,7);X.moveTo(o.x+1,o.y);X.lineTo(o.x+14,o.y);X.lineTo(o.x+14,o.y+6);X.stroke()}
+  X.restore()}
+ asal.apply(this,arguments);
+ if(A&&lv==35)txt('Kunci '+(3-A.kunci.filter(o=>o.ada).length)+'/3  •  '+Math.ceil(A.masa)+'s',pl.x,pl.y+34,13,A.masa<30?'#ff5252':'#fff');
+};
 })();
 </script>
 </body></html>
