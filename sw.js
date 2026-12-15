@@ -1,4 +1,4 @@
-const CACHE = 'cikgu-garang-v28';
+const CACHE = 'cikgu-garang-v29';
 const FILES = ['./', './index.html', './sehari.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', e => {
