@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ms"><head><meta charset="utf-8"><title>Prank Cikgu Garang! v21.3 - Tambahan+</title>
+<!DOCTYPE html><html lang="ms"><head><meta charset="utf-8"><title>Prank Cikgu Garang! v21.4 - Tambahan+</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>
 :root{--bg:#10131c;--fg:#fff;--bt:rgba(255,255,255,.18);color-scheme:dark}
@@ -2371,5 +2371,34 @@ mPlay=function(mode,step,t){
 (()=>{const d=document.createElement('div');d.style.cssText='display:none;position:fixed;left:50%;top:22%;transform:translateX(-50%);z-index:50;pointer-events:none;box-sizing:border-box;width:max-content;max-width:min(520px,62vw);padding:8px 16px;border:3px solid rgba(229,57,53,.6);border-radius:16px;background:rgba(255,255,255,.25);color:#c62828;text-shadow:0 0 3px #fff,0 0 7px #fff,0 0 12px #fff;font:900 clamp(15px,3.2vw,24px)/1.25 system-ui;text-align:center';document.body.append(d);
 let akhir=0;window.XT_jerit=t=>{akhir=performance.now();if(d.textContent!=t)d.textContent=t};
 (function jaga(){d.style.display=st=='play'&&performance.now()-akhir<200?'block':'none';requestAnimationFrame(jaga)})()})();
+</script>
+<script>
+/* ===== LAGU KRISMAS PILIHAN: butang 🎄 (Auto > Jingle Bells > Krismas Baru) ===== */
+(()=>{
+const _=null,XM={akar:[53,58,60,53],jenis:'sine',A:[7,_,9,7,4,_,0,_,2,4,5,2,4,_,_,_],B:[12,11,9,7,12,11,9,7,5,9,12,9,7,4,2,4]};
+const NAMA=['Auto (asal)','Jingle Bells','Krismas Baru'],IKON=['🎄','🔔','🎅'];
+let sel=0;try{sel=parseInt(localStorage.getItem('pcg_xm'))||0;if(sel<0||sel>2)sel=0}catch(e){}
+function xmBaru(mode,step,t){
+ const G=XM,q=step%16,bar=(step>>4)%4,r=G.akar[bar],n=(mode?G.B:G.A)[q];
+ if(n!==_){mN(m2f(r+24+n),t,mode?.09:.16,G.jenis,.14);mN(m2f(r+36+n),t,.22,'sine',.05)}
+ if(mode){mN(m2f(r-12+(q%2?12:0)),t,.07,'square',.09);if(q%4==0)mN(60,t,.09,'sine',.3);if(q%4==2)mN(1800,t,.02,'square',.04)}
+ else{if(q%4==0)mN(m2f(r-12+(q==8?7:0)),t,.3,'triangle',.18);if(q%4==2)[0,4,7].forEach(c=>mN(m2f(r+12+c),t,.1,'sine',.04))}}
+const asal=mPlay;
+mPlay=function(mode,step,t){if(sel==1)return xmPlay(mode,step,t);if(sel==2)return xmBaru(mode,step,t);return asal.apply(this,arguments)};
+try{const asalMn=mnPlay;mnPlay=function(s,t){if(sel==1)return xmPlay(0,s,t);if(sel==2)return xmBaru(0,s,t);return asalMn(s,t)}}catch(e){}
+const b=document.createElement('button');
+b.style.cssText='position:fixed;left:calc(6px + env(safe-area-inset-left,0px));top:50%;transform:translateY(-50%);z-index:60;width:42px;height:42px;border-radius:50%;border:2px solid #fff8;background:rgba(0,0,0,.45);color:#fff;font-size:20px;padding:0;opacity:.8;-webkit-tap-highlight-color:transparent;touch-action:manipulation';
+const nampak=()=>{b.textContent=IKON[sel];b.title=b.ariaLabel='Lagu Krismas: '+NAMA[sel]};nampak();
+b.addEventListener('pointerdown',e=>e.stopPropagation());
+b.addEventListener('click',e=>{e.stopPropagation();
+ try{ia()}catch(x){}
+ sel=(sel+1)%3;
+ try{musicOn=true;mStep=0;mNext=0}catch(x){}
+ try{localStorage.setItem('pcg_xm',sel)}catch(x){}
+ nampak();
+ try{toast(IKON[sel]+' Lagu Krismas: '+NAMA[sel])}catch(x){}
+ b.blur()});
+document.body.append(b);
+})();
 </script>
 </body></html>
