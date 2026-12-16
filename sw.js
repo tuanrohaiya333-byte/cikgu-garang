@@ -1,4 +1,4 @@
-const CACHE = 'cikgu-garang-v31';
+const CACHE = 'cikgu-garang-v32';
 const FILES = ['./', './index.html', './sehari.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', e => {
@@ -24,6 +24,7 @@ self.addEventListener('fetch', e => {
         }
         return r;
       })
-      .catch(() => caches.match(e.request, { ignoreSearch: true }))
+      .catch(() => caches.match(e.request, { ignoreSearch: true })
+        .then(s => s || (e.request.mode === 'navigate' ? caches.match('./index.html') : Response.error())))
   );
 });
