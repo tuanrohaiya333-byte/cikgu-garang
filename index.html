@@ -2580,6 +2580,11 @@ setInterval(()=>{
 const _sm=setM;setM=function(){_sm();rr(180,504,640,32,on?'#43a047':'#c62828');txt('Mode Desktop (PC Cikgu): '+(on?'HIDUP':'MATI'),W/2,526,16)};
 const _sc=setClick;setClick=function(x,y){if(x>180&&x<820&&y>=504&&y<=536){ia();on=on?0:1;try{localStorage.setItem('pcgPCon',on)}catch(e){}tone(on?880:330,.12,'square',.1);return}_sc(x,y)};
 if(on)buka();
+/* auto skrin penuh + landskap (telefon/tablet) */
+const penuh=()=>{if(!matchMedia('(pointer:coarse)').matches||document.fullscreenElement)return;
+ const d=document.documentElement;if(!d.requestFullscreen)return;
+ d.requestFullscreen({navigationUI:'hide'}).then(()=>screen.orientation.lock('landscape')).catch(()=>{})};
+['touchend','click'].forEach(n=>addEventListener(n,penuh,true));
 })();
 </script>
 </body></html>
