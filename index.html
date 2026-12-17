@@ -340,7 +340,7 @@ txt(TCH?'Joystik: gerak • LARI • AKSI • SOROK • GADGET • TUKAR • JED
 txt('PILIH TAHAP',W/2,332,18,'#fff');
 DF.forEach((d,i)=>{const x=225+i*190;rr(x,345,170,50,i==dif?'#ffd54f':'rgba(255,255,255,.15)');txt(d.n,x+85,377,19,i==dif?'#222':'#fff')});
 txt(DF[dif].d,W/2,424,15,'#ffcc80','center','normal');rr(360,440,280,66,'#43a047');txt('▶ PILIH LEVEL',W/2,483,28);rr(360,516,280,44,'#5e35b1');txt('⚙ SETTING (O)',W/2,546,22);
-rr(660,516,300,44,'#00897b');txt('🛠️ Buat Level Sendiri (Custom Mode)',810,544,15);txt('Papan kekunci: U',810,576,11,'#90a4ae','center','normal');rr(60,516,280,44,'#d84315');txt('👵 Jadi Cikgu Salmah (Reverse Mode)',200,544,13);rr(60,568,280,44,'#5e35b1');txt('♾️ Mod Tanpa Henti (Endless Mode)',200,596,13);txt('V  •  N',200,628,11,'#90a4ae','center','normal');shopBtn();xmBtn();rr(20,20,150,34,'#00695c');txt('💾 Data & Dev (K)',95,43,13);fsb();rr(60,440,280,66,'#c2185b');txt('🏫 SEHARI HIDUP',200,471,20);txt('Cikgu Salmah (Mod Game Lain)',200,494,13);mnFocus()}
+rr(660,516,300,44,'#00897b');txt('🛠️ Buat Level Sendiri (Custom Mode)',810,544,15);txt('Papan kekunci: U',810,628,11,'#90a4ae','center','normal');rr(60,516,280,44,'#d84315');txt('👵 Jadi Cikgu Salmah (Reverse Mode)',200,544,13);rr(60,568,280,44,'#5e35b1');txt('♾️ Mod Tanpa Henti (Endless Mode)',200,596,13);txt('V  •  N',200,628,11,'#90a4ae','center','normal');shopBtn();xmBtn();rr(20,20,150,34,'#00695c');txt('💾 Data & Dev (K)',95,43,13);fsb();rr(60,440,280,66,'#c2185b');txt('🏫 SEHARI HIDUP',200,471,20);txt('Cikgu Salmah (Mod Game Lain)',200,494,13);mnFocus()}
 /* ===== V3: TINGKAT, PAPAN TANDA, JEJAK, PAGAR ===== */
 const KN=k=>TCH?{E:'AKSI',Q:'SOROK',F:'GADGET',C:'TUKAR',P:'JEDA'}[k]:k;
 const LB={'LORONG':[560,316],'BILIK TIDUR UTAMA':[300,215],'BILIK AIR':[456,170],'DAPUR':[660,125],'RUANG TAMU':[400,500],'STOR':[740,440],'LORONG ATAS':[220,316],'BILIK SOLEK CIKGU':[300,185],'BILIK KOLEKSI PIALA':[690,125],'BALKONI':[470,470],'KORIDOR':[560,316],'KELAS UTAMA':[236,172],'BILIK GURU':[446,170],'MAKMAL SAINS':[636,112],'STOR':[790,205],'KANTIN SEKOLAH':[300,375],'LOKER KORIDOR':[610,380],'TANDAS':[810,420]};
@@ -3098,9 +3098,8 @@ let buka=false,G=null,tm=null,rekod=[0,0,0,0,0];
 try{const r=JSON.parse(localStorage.getItem("pcg_konsert"));if(Array.isArray(r))rekod=r}catch(e){}
 const el=(tag,css,txt)=>{const e=document.createElement(tag);e.style.cssText=css;if(txt)e.textContent=txt;return e};
 const BTN="border:2px solid #fff8;border-radius:999px;color:#fff;font:900 14px system-ui;padding:10px 16px;cursor:pointer;";
-const masuk=el("button","display:none;position:fixed;left:8px;bottom:8px;z-index:39;"+BTN+"background:linear-gradient(135deg,#ff4081,#7c4dff)","🎧 Chapter Remix");
 const skrin=el("div","display:none;position:fixed;inset:0;z-index:55;background:#10122a;color:#fff;font:14px system-ui;overflow:auto;touch-action:manipulation;user-select:none");
-document.body.append(masuk,skrin);
+document.body.append(skrin);
 const bint=n=>"★".repeat(n)+"☆".repeat(3-n);
 function henti(){clearInterval(tm);if(G){cancelAnimationFrame(G.raf);G=null}if(MUG){MUG.disconnect();MUG=null}if(AC){AC.close();AC=null;NB=null}}
 function tutup(){henti();buka=false;window.CR_open=false;skrin.style.display="none"}
@@ -3169,11 +3168,14 @@ function keputusan(pc){const i=G.i,s=G.s,skor=G.skor,maks=G.maks,bt=pc>=90?3:pc>
  const b=(t,bg,fn)=>{const e=el("button",BTN+"margin:6px;background:"+bg,t);e.onclick=fn;w.append(e)};
  if(bt&&i<ST5.length-1)b("▶ Seterusnya","#2e7d32",()=>mula(i+1));b("🔁 Ulang","#5e35b1",()=>mula(i));b("📋 Senarai","#455a64",senarai);skrin.append(w);
  skrin.style.display="block"}
-masuk.onclick=()=>{buka=true;window.CR_open=true;skrin.style.display="block";senarai()};
+const bukaRemix=()=>{ia();buka=true;window.CR_open=true;skrin.style.display="block";senarai()};
+/* butang menu: petak di bawah Custom Mode */
+const _menu=menu;menu=function(){_menu.apply(this,arguments);rr(660,568,300,44,'#ad1457');txt('🎧 Chapter Remix (Konsert Prank)',810,596,15)};
+C.addEventListener('pointerdown',e=>{if(st!='menu'||buka)return;const r=C.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*H/r.height;
+ if(x>=660&&x<=960&&y>=568&&y<=612){e.stopImmediatePropagation();e.preventDefault();bukaRemix()}},true);
 addEventListener("keydown",e=>{if(!buka)return;e.preventDefault();e.stopImmediatePropagation();const k=e.key.toLowerCase(),L=["d","f","j","k"].indexOf(k);
  if(e.key=="Escape"){G?senarai():tutup();return}if(L>=0&&!e.repeat)tekan(L)},true);
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&G&&AC)AC.suspend()});
-(function jaga(){masuk.style.display=typeof st!="undefined"&&st=="menu"&&!buka?"block":"none";requestAnimationFrame(jaga)})();
 })();
 </script>
 </body></html>
