@@ -2558,7 +2558,10 @@ let last=null,beri=0;
 const _uT=updT;updT=function(dt){
  if(!sorok())return _uT(gone('rotan.obj')?dt*.7:dt);
  /* reaksi prank tetap berjalan (tak nampak) supaya level boleh tamat */
- if(T.st=='reaksi')return _uT(dt);
+ if(T.st=='reaksi'||T.st=='lari')return _uT(dt);
+ /* tiada Cikgu: perangkap yang dipasang terus dikira berjaya */
+ const p=pranks.find(p=>p.set&&!p.done);
+ if(p){T.x=p.wx;T.y=p.wy;T.fl=p.fl;T.frz=0;return _uT(dt)}
  if(T.st!='kejar')last=T.st;else if(last)T.st=last};
 const _dr=draw0;draw0=function(){
  if(!sorok())return _dr();const x=T.x,y=T.y;T.x=T.y=-9999;try{_dr()}finally{T.x=x;T.y=y}};
