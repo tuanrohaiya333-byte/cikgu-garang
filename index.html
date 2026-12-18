@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ms"><head><meta charset="utf-8"><title>Prank Cikgu Garang! v21.5 - PC Cikgu</title>
+<!DOCTYPE html><html lang="ms"><head><meta charset="utf-8"><title>Prank Cikgu Garang! v21.7 - PC Cikgu</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>
 :root{--bg:#10131c;--fg:#fff;--bt:rgba(255,255,255,.18);color-scheme:dark}
@@ -1491,7 +1491,7 @@ txt('🔦 Gelap   ⚡ Cikgu Turbo   💀 Tanpa Kesilapan   •   ⭐ bonus boleh
 rr(40,40,130,40,'#455a64');txt('⬅ Menu',105,66,16)}
 function dqBtn(){X.save();X.setTransform(1,0,0,1,0,0);const n=DQ.done.some(x=>!x)&&DQ.d==dqKey();rr(770,20,210,40,'#6a1b9a');X.strokeStyle='#ce93d8';X.lineWidth=2;X.strokeRect(770,20,210,40);txt('📅 Cabaran Harian (H)'+(n?' ❗':''),875,46,15);X.restore()}
 const _fr8=frame;frame=function(t){if(st=='daily'){requestAnimationFrame(frame);FDT=Math.min(.05,(t-(frame.l||t))/1000);frame.l=t;X.setTransform(1,0,0,1,0,0);if(dqRun)dqEnd();if(DQ.d!=dqKey())dqLoad();dqM();drawAch();return}
-if(dqRun&&!DQS.includes(st))dqEnd();_fr8(t);if(st=='menu'){if(DQ.d!=dqKey())dqLoad();dqBtn()}
+if(dqRun&&!DQS.includes(st))dqEnd();_fr8(t);if(st=='menu'){if(DQ.d!=dqKey())dqLoad();dqBtn();if(window.WN_dim)WN_dim(770,20,210,40)}
 if(dqRun&&st=='win'&&dqMsg){X.save();X.setTransform(1,0,0,1,0,0);rr(W/2-260,50,520,40,'rgba(230,81,0,.95)');txt(dqMsg,W/2,77,17);X.restore()}};
 addEventListener('pointerdown',e=>{const r=C.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*H/r.height;
 if(st=='menu'&&x>770&&x<980&&y>20&&y<60){dqOpen();e.stopImmediatePropagation();e.preventDefault();return}
@@ -2399,13 +2399,15 @@ let akhir=0;window.XT_jerit=t=>{akhir=performance.now();if(d.textContent!=t)d.te
 /* ===== v21.4: LAGU PILIHAN DALAM EVENT KRISMAS + SKRIN "APA BARU?" ===== */
 (()=>{
 /* Edit senarai ini bila ada kemas kini baru. Naikkan "ver" supaya popup muncul sekali lagi. */
-const WN={ver:'21.6',tajuk:'Apa Baru dalam v21.6',item:[
+const WN={ver:'21.7',tajuk:'Apa Baru dalam v21.7',item:[
+ '🔧 Dibetulkan: butang Chapter Remix & Cabaran Harian kini malap bila skrin pop-up dibuka, sama macam butang lain.',
+ '💻 PC Cikgu (Mode Desktop) kini MATI secara lalai. Hidupkan di ⚙ Setting › Mode Desktop kalau nak guna.',
  '🎧 Chapter Remix: Konsert Prank! 5 pentas game rentak dengan lagu remix.',
- '💻 PC Cikgu: butang di menu utama. Buka fail, tapi hati-hati kalau padam...',
- '🎄 Event Krismas: butang 🎵 Pilih Lagu Krismas untuk guna lagu jukebox.',
- '🔔 Lagu Jingle Bells + We Wish You A Merry Christmas dah kembali.',
- '🆕 Skrin "Apa Baru?" ini. Boleh dibuka semula dari menu utama.',
- '💾 Pilihan lagu Krismas awak disimpan automatik.']};
+ '🎄 Event Krismas: butang 🎵 Pilih Lagu Krismas guna lagu jukebox (Jingle Bells + We Wish You A Merry Christmas).',
+ '🆕 Skrin "Apa Baru?" ini boleh dibuka semula dari menu utama.']};
+window.WN_open=()=>wn;
+/* malapkan butang yang dilukis selepas overlay (Remix, Cabaran Harian) */
+window.WN_dim=(x,y,w,h)=>{if(!wn)return;X.save();X.setTransform(1,0,0,1,0,0);X.globalAlpha=1;X.fillStyle='rgba(0,0,0,.8)';X.fillRect(x-4,y-4,w+8,h+8);X.restore()};
 const _=null,XB={akar:[53,58,60,53],jenis:'sine',A:[7,_,9,7,4,_,0,_,2,4,5,2,4,_,_,_],B:[12,11,9,7,12,11,9,7,5,9,12,9,7,4,2,4]};
 const NAMA=['Auto (asal)','Jingle Bells','Krismas Baru'];
 let sel=0,seen='';
@@ -2426,10 +2428,11 @@ const simpanLihat=()=>{seen=WN.ver;try{localStorage.setItem('pcg_wn',WN.ver)}cat
 const tutup=()=>{wn=0;simpanLihat()};
 function bungkus(t,n){const o=[];let l='';t.split(' ').forEach(w=>{if((l+w).length>n){o.push(l.trim());l=''}l+=w+' '});if(l.trim())o.push(l.trim());return o}
 function lukisOverlay(){
+ const bl=WN.item.map(t=>bungkus(t,58)),nl=bl.reduce((n,l)=>n+l.length,0),h=Math.min(H-20,150+nl*24+bl.length*9+70),top=Math.max(10,(H-h)/2|0);
  X.save();X.setTransform(1,0,0,1,0,0);X.globalAlpha=1;X.fillStyle='rgba(0,0,0,.8)';X.fillRect(0,0,W,H);
- rr(140,110,720,480,'#1a2238');txt('🆕 '+WN.tajuk,W/2,175,32,'#ffd54f');
- let y=235;WN.item.forEach(t=>{bungkus(t,56).forEach((l,i)=>{txt(l,i?190:170,y,17,'#fff','left','normal');y+=26});y+=12});
- rr(400,520,200,46,'#43a047');txt('OK ✔',W/2,551,22);X.restore()}
+ rr(140,top,720,h,'#1a2238');txt('🆕 '+WN.tajuk,W/2,top+58,30,'#ffd54f');
+ let y=top+110;bl.forEach(ls=>{ls.forEach((l,i)=>{txt(l,i?188:168,y,16,'#fff','left','normal');y+=24});y+=9});
+ rr(400,top+h-62,200,44,'#43a047');txt('OK ✔',W/2,top+h-32,22);X.restore()}
 const _menu=menu;
 menu=function(){_menu();X.save();X.setTransform(1,0,0,1,0,0);
  rr(WB.x,WB.y,WB.w,WB.h,'rgba(255,255,255,.14)');txt('🆕 Apa Baru? (v'+WN.ver+')',WB.x+WB.w/2,WB.y+21,13,'#ffe082');
@@ -2483,7 +2486,7 @@ const F={
 'oyen.chr':{i:'cat',t:'NAMA: Oyen\nSTATUS: tidur atas buku latihan',del:['...meow?','Sampai hati.','Cikgu pun sedih. Jarang tu.'],back:['MEOW!','Oyen balik, tapi dia merajuk.']},
 'rotan.obj':{i:'rotan',t:'Rotan keramat.\nDigunakan untuk: tunjuk papan hitam (katanya).',del:['Mana rotan saya?!','Takpe. Saya ada pembaris panjang.'],back:['Rotan sudah kembali. Semua murid mengeluh.']},
 'rahsia.txt':{i:'lock',hid:1,t:'Catatan Cikgu:\n"Sebenarnya saya garang sebab saya sayang budak-budak tu.\nJangan bagitahu sesiapa."\n\nPulangkan saya dari Tong Sampah, ya?'}};
-let on=1;try{on=localStorage.getItem('pcgPCon')=='0'?0:1}catch(e){}
+let on=1;try{on=localStorage.getItem('pcgPCon')=='1'?1:0}catch(e){}
 const load=()=>{try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.d)return o}catch(e){}return{d:{}}};
 let S=load(),open=0,bin=0;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -2598,7 +2601,7 @@ const _up=update;update=function(dt){
  if(sorok()){if(tm<.1&&!beri){beri=1;toast('Guru ganti: Cikgu Zaleha. Dia LAGI garang!')}else if(tm>1)beri=0}
  _up(dt)};
 setInterval(()=>{
- B0.style.display=on&&st=='menu'&&!open?'block':'none';
+ B0.style.display=on&&st=='menu'&&!open&&!(window.WN_open&&window.WN_open())?'block':'none';
  S=load();
  const q=S.d['cgsalmah.chr']?'???':'PC Cikgu';if(B0.dataset.q!=q){B0.dataset.q=q;B0.innerHTML=svg(S.d['cgsalmah.chr']?'warn':'game',20)+' '+q}
  if(open){const d=new Date();clock.textContent=d.getHours()+':'+String(d.getMinutes()).padStart(2,'0')+'  '+d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear()}
@@ -3174,7 +3177,7 @@ function keputusan(pc){const i=G.i,s=G.s,skor=G.skor,maks=G.maks,bt=pc>=90?3:pc>
  skrin.style.display="block"}
 const bukaRemix=()=>{ia();buka=true;window.CR_open=true;skrin.style.display="block";senarai()};
 /* butang menu: petak di bawah Custom Mode */
-const _menu=menu;menu=function(){_menu.apply(this,arguments);rr(660,568,300,44,'#ad1457');txt('🎧 Chapter Remix (Konsert Prank)',810,596,15)};
+const _menu=menu;menu=function(){_menu.apply(this,arguments);rr(660,568,300,44,'#ad1457');txt('🎧 Chapter Remix (Konsert Prank)',810,596,15);if(window.WN_dim)WN_dim(660,568,300,44)};
 C.addEventListener('pointerdown',e=>{if(st!='menu'||buka)return;const r=C.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*H/r.height;
  if(x>=660&&x<=960&&y>=568&&y<=612){e.stopImmediatePropagation();e.preventDefault();bukaRemix()}},true);
 addEventListener("keydown",e=>{if(!buka)return;e.preventDefault();e.stopImmediatePropagation();const k=e.key.toLowerCase(),L=["d","f","j","k"].indexOf(k);
