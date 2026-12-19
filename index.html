@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ms"><head><meta charset="utf-8"><title>Prank Cikgu Garang! v21.7 - PC Cikgu</title>
+<!DOCTYPE html><html lang="ms"><head><meta charset="utf-8"><title>Prank Cikgu Garang! v21.8 - PC Cikgu</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>
 :root{--bg:#10131c;--fg:#fff;--bt:rgba(255,255,255,.18);color-scheme:dark}
@@ -2061,6 +2061,44 @@ ADV({tx:385,ty:160,no:"Babak 12: Level 5",n:"Trofi Muktamad",p:69,ic:"🏆",fc:"
 s:[pk3("Pita Rakaman Lagu","🎙️","Meja Ucapan Belakang Pentas"),pk3("Pembesar Suara Mini","📢","Meja Teknikal Audio"),pk3("Lilin Percikan","✨","Peti Loket Cahaya"),pl3(["Pasang pada Trofi Guru Disiplin","Trofi Guru Disiplin Paling Garang"],"🏆",69,"Trofi dah bersedia! 🏆 Sorok (Q) & tunggu Cikgu!")]})].forEach((v,i)=>{LV[65+i]=v});
 const _uAdv=updT;updT=function(dt){_uAdv(lv>=65&&lv<=69?dt*1.2:dt)};
 
+/* ===== v21.8: PENGAWAL ANTI-STUCK CIKGU (halimunan + sorok + Cikgu sedang periksa) ===== */
+const _uWd=updT;
+updT=function(dt){
+ if(st!='play'||!T||!pl)return _uWd(dt);
+ const Wd=T.wd||(T.wd={x:T.x,y:T.y,m:0,s:'',n:0,k:0,c:0,cl:0,e:0,calm:0});
+ let nz0=null;
+ if(Wd.calm>0){Wd.calm-=dt;nz0=pl.noise;pl.noise=0}   /* lepas dibetulkan, jangan terus dengar bising */
+ _uWd(dt);
+ if(nz0!=null)pl.noise=nz0;
+ try{
+  if(T.st=='reaksi'||T.st=='lari'||T.frz>0||T.hp>0){Wd.x=T.x;Wd.y=T.y;Wd.m=0;Wd.e=0;return}
+  if(T.st!=Wd.s){Wd.s=T.st;Wd.n=0}else Wd.n+=dt;
+  Wd.cl+=dt;if(Wd.cl>10)Wd.c=0;
+  const unseen=pl.hid||pl.iv>0,wpx=()=>WP[T.wp];
+  const baik=()=>{T.pth=[];T.wait=.4;Wd.m=0;Wd.n=0;Wd.k=0;Wd.e=0;Wd.cl=0;Wd.calm=1.6;Wd.x=T.x;Wd.y=T.y;T.seenT=0;T.lostT=0;T.look=0;T.hearT=1.5};
+  const pulang=()=>{T.st='patrol';baik();T.wp=(T.wp+1)%WP.length;gw()};
+  /* A: curiga terlalu lama (contoh: dia periksa tempat awak sorok & tak habis-habis) */
+  if(T.st=='curiga'&&Wd.n>9){pulang();return}
+  /* B: mengejar orang yang halimunan / bersembunyi terlalu lama */
+  if(T.st=='kejar'&&unseen&&!esc){Wd.k+=dt;if(Wd.k>10){T.st='curiga';baik();return}}else Wd.k=0;
+  /* C: ada laluan tapi tak bergerak (tersangkut pada perabot/pintu) */
+  if(T.pth.length){
+   if(D(T.x-Wd.x,T.y-Wd.y)>6){Wd.x=T.x;Wd.y=T.y;Wd.m=0}
+   else{Wd.m+=dt;if(Wd.m>2){Wd.c++;
+    if(T.st=='kejar'){baik();T.st='curiga'}else if(T.pr&&T.st=='patrol'){baik();T.pt=0}else pulang();
+    if(Wd.c>=3){Wd.c=0;if(T.pr&&T.pr.f==T.fl){T.x=T.pr.x;T.y=T.pr.y}else{T.fl=wpx().f;T.x=wpx().x;T.y=wpx().y}T.pth=[];T.st=T.pr?'patrol':'patrol'}
+    return}}
+  }else{
+   Wd.x=T.x;Wd.y=T.y;Wd.m=0;
+   /* D: tiada laluan langsung dalam rondaan / menuju perangkap */
+   if(T.st=='patrol'){Wd.e+=dt;if(Wd.e>(T.pr?3:6)){Wd.e=0;Wd.c++;
+     if(T.pr&&T.pr.f==T.fl){T.x=T.pr.x;T.y=T.pr.y;T.pth=[]}
+     else{T.wp=(T.wp+1)%WP.length;T.fl=wpx().f;T.x=wpx().x;T.y=wpx().y;T.pth=[];gw()}
+     Wd.calm=1.6}}else Wd.e=0;
+  }
+ }catch(e){}
+};
+
 /* ===== TAMBAHAN TERJEMAHAN BAHASA INGGERIS (v20.1) ===== */
 (()=>{const A={
 "⌨ KEKUNCI KEYBOARD":"⌨ KEYBOARD CONTROLS","Gerak • pusing (kamera Orang Pertama)":"Move • turn (First-Person camera)","Lari":"Run","Aksi":"Action","Sorok / keluar sorok":"Hide / stop hiding","Guna gadget  /  tukar gadget":"Use gadget  /  switch gadget","Pilih slot  /  slot sebelum & seterusnya":"Select slot  /  previous & next slot","Petunjuk":"Hint","Halimunan  /  Bayang panduan":"Invisibility  /  Guide shadow","Tukar kamera  /  skrin bersih":"Switch camera  /  clean screen","Tukar HUD  /  tukar radar":"Switch HUD  /  switch radar","Muzik  /  SFX on-off":"Music  /  SFX on/off","Jeda":"Pause","Ulang level":"Restart level","Setting":"Settings","Skrin penuh":"Fullscreen","📋 MENU & SKRIN LAIN":"📋 MENUS & OTHER SCREENS","Pilih & sahkan butang":"Select & confirm button","Tahap kesukaran (menu)":"Difficulty (menu)","Pencapaian • Harian • Data • Event • Editor":"Achievements • Daily • Data • Event • Editor","Mod Muzium / Mod Zoo (menu)":"Museum Mode / Zoo Mode (menu)","Mutator (skrin pilih level)":"Mutators (level select screen)","Kembali":"Back","1-5 • [ ] • roda = slot":"1-5 • [ ] • wheel = slot","Anda: ":"You: "," Nakal":" (Naughty)","Skrin Penuh":"Fullscreen",
@@ -2405,11 +2443,11 @@ let akhir=0;window.XT_jerit=t=>{akhir=performance.now();if(d.textContent!=t)d.te
 /* ===== v21.4: LAGU PILIHAN DALAM EVENT KRISMAS + SKRIN "APA BARU?" ===== */
 (()=>{
 /* Edit senarai ini bila ada kemas kini baru. Naikkan "ver" supaya popup muncul sekali lagi. */
-const WN={ver:'21.7',tajuk:'Apa Baru dalam v21.7',item:[
- '🔧 Dibetulkan: butang Chapter Remix & Cabaran Harian kini malap bila skrin pop-up dibuka, sama macam butang lain.',
- '💻 PC Cikgu (Mode Desktop) kini MATI secara lalai. Hidupkan di ⚙ Setting › Mode Desktop kalau nak guna.',
+const WN={ver:'21.8',tajuk:'Apa Baru dalam v21.8',item:[
+ '🔧 Advance: Cikgu Salmah tak lagi tersangkut bila awak guna halimunan dan sorok semasa dia periksa sesuatu. Dia akan putus curiga dan sambung meronda.',
+ '🔧 Butang Chapter Remix & Cabaran Harian malap bila skrin pop-up dibuka.',
+ '💻 PC Cikgu (Mode Desktop) kini MATI secara lalai. Hidupkan di ⚙ Setting › Mode Desktop.',
  '🎧 Chapter Remix: Konsert Prank! 5 pentas game rentak dengan lagu remix.',
- '🎄 Event Krismas: butang 🎵 Pilih Lagu Krismas guna lagu jukebox (Jingle Bells + We Wish You A Merry Christmas).',
  '🆕 Skrin "Apa Baru?" ini boleh dibuka semula dari menu utama.']};
 window.WN_open=()=>wn;
 /* malapkan butang yang dilukis selepas overlay (Remix, Cabaran Harian) */
