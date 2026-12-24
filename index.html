@@ -232,7 +232,7 @@ const gt=(x,y)=>{T.pth=path(T.x,T.y,x,y)},gw=()=>{while(WP[T.wp].f!=T.fl)T.wp=(T
 function lose(){if(DEV.on&&DEV.god){pl.iv=2.5;T.st='patrol';T.seenT=0;T.pth=[];T.wait=1;toast('🛡 Mod Tuhan: tangkapan diabaikan');return}st='lose';shk=20;tone(400,.8,'sawtooth',.2,80);setTimeout(()=>tone(300,.6,'square',.1,60),300)}
 function pick(i){if(pl.inv.length+pl.gd.length>=5){toast('Inventori penuh! (5 slot)');return}pl.inv.push(i);pl.item=i;pranks[i].got=true;tone(600,.12,'triangle',.2,900);toast('Dapat: '+pranks[i].item+' '+pranks[i].ic)}
 function place(i){const p=pranks[i];p.set=true;pl.ps=1.4;pl.item=null;pl.inv=pl.inv.filter(t=>t!==i);pl.sel=0;tone(300,.2,'square',.15,500);nz(.15,.2,800);T.pr={x:p.wx,y:p.wy,f:p.fl};T.pt=0;toast('Perangkap dipasang! Cikgu menuju ke sini — sedia LARI ke Pintu Pagar! 🏃')}
-function tog(o){if(o.cd>0)return;if(o.lk){if(pl.key==1){o.cd=.4;o.lk=false;o.open=true;pl.key=2;pl.inv=pl.inv.filter(t=>t!='key');tone(700,.2,'triangle',.2,1200);toast(SS()?'Klik! Bilik Disiplin terbuka 🔓':'Klik! Pintu Bilik Piala terbuka 🔓')}else{tone(120,.2,'square',.12);toast(SS()?'Berkunci! Cari Kunci Bilik Disiplin 🔑 (dalam Loker Koridor 1F)':'Berkunci! Cari Kunci Emas 🔑 (laci/meja di Tingkat 1)')}return}if(o.open){const ps=e=>{if(D(e.x-cl(e.x,o.x,o.x+o.w),e.y-cl(e.y,o.y,o.y+o.h))<16){if(o.w>=o.h)e.y=e.y<o.y+o.h/2?o.y-12:o.y+o.h+12;else e.x=e.x<o.x+o.w/2?o.x-12:o.x+o.w+12;return 1}},a=ps(pl),b=T.fl==pl.fl&&ps(T);if(a||b){tone(160,.12,'square',.12,80);toast(a?'Awak tertolak keluar bila pintu ditutup! 🚪':'Pintu tertutup — Cikgu tertolak keluar! 🚪')}}o.cd=.4;o.open=!o.open;tone(o.open?200:130,.15,'square',.1,90)}
+function tog(o){if(o.cd>0)return;if(o.lk){if(pl.key==1){o.cd=.4;o.lk=false;o.open=true;pl.key=2;pl.inv=pl.inv.filter(t=>t!='key');tone(700,.2,'triangle',.2,1200);toast(SS()?'Klik! Bilik Disiplin terbuka 🔓':'Klik! Pintu Bilik Piala terbuka 🔓')}else{tone(120,.2,'square',.12);toast(SS()?'Berkunci! Cari Kunci Bilik Disiplin 🔑 (dalam Loker Koridor 1F)':'Berkunci! Cari Kunci Emas 🔑 (laci/meja di Tingkat 1)')}return}if(o.open){const ps=e=>{if(D(e.x-cl(e.x,o.x,o.x+o.w),e.y-cl(e.y,o.y,o.y+o.h))<16){if(o.w>=o.h)e.y=e.y<o.y+o.h/2?o.y-12:o.y+o.h+12;else e.x=e.x<o.x+o.w/2?o.x-12:o.x+o.w+12;return 1}},a=ps(pl),b=T.fl==pl.fl&&ps(T);if(a||b){tone(160,.12,'square',.12,80)}}o.cd=.4;o.open=!o.open;tone(o.open?200:130,.15,'square',.1,90)}
 const DRN=['Meja Kerja','Meja Solek','Meja Kopi','Meja Makan'],DRNS=['Loker 1','Loker 2','Loker 3','Loker 4'],KL=()=>lv==4||lv==9,KF=()=>SS()?1:0,DRNC=()=>SS()?DRNS:DRN;
 function drw(i){kd[i]=1;tone(260,.12,'square',.1,180);if(ka==i){pl.key=1;pl.inv.push('key');tone(900,.15,'triangle',.2,1400);toast(SS()?'Jumpa KUNCI BILIK DISIPLIN! 🔑 Ambil Rotan Itik di Stor Sukan (2F), kemudian buka Bilik Disiplin (1F)':'Jumpa KUNCI EMAS! 🔑 Cuba pintu Bilik Piala di Tingkat 2')}else toast(SS()?'Loker kosong... cuba loker lain':i?'Laci kosong... cuba tempat lain':'Atas meja kerja tiada apa-apa')}
 function stairs(to,x,y){if(trn.t>0)return;if(T.st=='kejar'&&T.fl==pl.fl)T.fw=9;trn={t:.6,to,d:0,x,y};tone(330,.25,'triangle',.12,520)}
@@ -256,7 +256,7 @@ if(mv){const nx=pl.x+dx*sp*dt,ny=pl.y+dy*sp*dt;if(!hit(nx,pl.y,9))pl.x=cl(nx,8,W
 if(run){pl.rg-=dt;if(pl.rg<=0){pl.rg=.35;rings.push({x:pl.x,y:pl.y,r:0})}}if(run){pl.fpT=(pl.fpT||0)-dt;if(pl.fpT<=0){pl.fpT=.13;pl.fs=-(pl.fs||1);fp.push({x:pl.x,y:pl.y,a:Math.atan2(dy,dx),s:pl.fs,t:3,fl:pl.fl});if(fp.length>45)fp.shift()}}pl.dir=cam==2?pl.va:mv?(pl.va=Math.atan2(dy,dx)):pl.dir||0}
 function unstick(dt){const P=pl;if(P.hid||trn.t>0)return;
 if(!chV('pw')&&hit(P.x,P.y,7)&&!doors.some(o=>!o.open&&D(P.x-cl(P.x,o.x,o.x+o.w),P.y-cl(P.y,o.y,o.y+o.h))<9.5)){for(let r=4;r<=90;r+=4)for(let k=0;k<16;k++){const x=P.x+Math.cos(k*Math.PI/8)*r,y=P.y+Math.sin(k*Math.PI/8)*r;if(x>8&&x<W-8&&y>8&&y<H-8&&!hit(x,y,9)){P.x=x;P.y=y;return}}}
-for(const o of doors){if(o.open)continue;const cx=cl(P.x,o.x,o.x+o.w),cy=cl(P.y,o.y,o.y+o.h);if(D(P.x-cx,P.y-cy)>=9.5)continue;let sd=P.y<o.y+o.h/2?-1:1,ty=sd<0?o.y-10.5:o.y+o.h+10.5;if(hit(P.x,ty,8.5)){sd=-sd;ty=sd<0?o.y-10.5:o.y+o.h+10.5;if(hit(P.x,ty,8.5))continue}const stp=Math.max(1,170*dt),dy=ty-P.y;P.y+=Math.abs(dy)<=stp?dy:Math.sign(dy)*stp}}
+for(const o of doors){if(o.open)continue;const cx=cl(P.x,o.x,o.x+o.w),cy=cl(P.y,o.y,o.y+o.h);if(D(P.x-cx,P.y-cy)>=9.5)continue;const stp=Math.max(1,170*dt);if(o.w>=o.h){let sd=P.y<o.y+o.h/2?-1:1,ty=sd<0?o.y-10.5:o.y+o.h+10.5;if(hit(P.x,ty,8.5)){sd=-sd;ty=sd<0?o.y-10.5:o.y+o.h+10.5;if(hit(P.x,ty,8.5))continue}const dy=ty-P.y;P.y+=Math.abs(dy)<=stp?dy:Math.sign(dy)*stp}else{let sd=P.x<o.x+o.w/2?-1:1,tx=sd<0?o.x-10.5:o.x+o.w+10.5;if(hit(tx,P.y,8.5)){sd=-sd;tx=sd<0?o.x-10.5:o.x+o.w+10.5;if(hit(tx,P.y,8.5))continue}const dx=tx-P.x;P.x+=Math.abs(dx)<=stp?dx:Math.sign(dx)*stp}}}
 function walk(sp,dt){if(!T.pth.length)return;const n=T.pth[0],dx=n.x-T.x,dy=n.y-T.y,dd=D(dx,dy);if(dd<4)T.pth.shift();else{const m=Math.min(dd,sp*dt);T.x+=dx/dd*m;T.y+=dy/dd*m;T.a+=ad(Math.atan2(dy,dx),T.a)*Math.min(1,dt*7)}}
 function updT(dt){const P=pl,d=D(P.x-T.x,P.y-T.y);if(T.frz>0){T.frz-=dt;return}
 doors.forEach(o=>{if(!o.open&&!o.lk&&D(T.x-o.x-o.w/2,T.y-o.y-o.h/2)<36){o.open=true;tone(180,.15,'square',.1,90)}});
@@ -2720,7 +2720,7 @@ let akhir=0;window.XT_jerit=t=>{akhir=performance.now();if(d.textContent!=t)d.te
 /* ===== v21.4: LAGU PILIHAN DALAM EVENT KRISMAS + SKRIN "APA BARU?" ===== */
 (()=>{
 /* Edit senarai ini bila ada kemas kini baru. Naikkan "ver" supaya popup muncul sekali lagi. */
-const WN={ver:'23',tajuk:'Apa Baru dalam v23',item:["🏠 Babak Khas siap sepenuhnya: Rumah Cikgu Salmah dengan 15 level, lengkap dengan cutscene permulaan.", "🪤 Level 1 (Perangkap Tikus) kini tutorial dengan panduan langkah demi langkah.", "🗺️ Rumah 2 tingkat, halaman depan & belakang, sauna, stor lama dan basement boleh diterokai.", "😈 Prank baharu: perangkap tikus, cereal kejutan, sofa berpaku, labah-labah dalam buku, syampu bergam, sauna busuk dan banyak lagi!", "🎃 Cabaran akhir Babak Khas: Kostum Halowin, kemudian Piano Berhantu (Level 15).", "⌨️ Keyboard lebih lengkap: anak panah dalam menu, skrol dan tetingkap PC Cikgu.", "🌐 Terjemahan Inggeris dilengkapkan untuk Babak Khas, dan mesej menang dibaiki."]};
+const WN={ver:'23',tajuk:'Apa Baru dalam v23',item:["🏠 Babak Khas siap sepenuhnya: Rumah Cikgu Salmah dengan 15 level, lengkap dengan cutscene permulaan.", "🪤 Level 1 (Perangkap Tikus) kini tutorial dengan panduan langkah demi langkah.", "🗺️ Rumah 2 tingkat, halaman depan & belakang, sauna, stor lama dan basement boleh diterokai.", "😈 Prank baharu: perangkap tikus, cereal kejutan, sofa berpaku, labah-labah dalam buku, syampu bergam, sauna busuk dan banyak lagi!", "🎃 Cabaran akhir Babak Khas: Kostum Halowin, kemudian Piano Berhantu (Level 15).", "⌨️ Keyboard lebih lengkap: anak panah dalam menu, skrol dan tetingkap PC Cikgu.", "🌐 Terjemahan Inggeris dilengkapkan untuk Babak Khas, dan mesej menang dibaiki.", "🎓 Latihan baharu untuk pemain baru (sekali sahaja) dengan lagu chiptune sendiri.", "🚪 Dibaiki: kadang-kadang tertolak ke tepi bila dekat pintu tertutup, dan mesej tertolak dibuang.", "🏆 13 pencapaian baharu (Babak Khas, level & coins), dan senarai pencapaian kini boleh diskrol."]};
 window.WN_open=()=>wn;
 /* malapkan butang yang dilukis selepas overlay (Remix, Cabaran Harian) */
 window.WN_dim=()=>{};
@@ -5929,3 +5929,120 @@ const q=reset;reset=function(){window.CG=null;return q.apply(this,arguments)};
 })();
 </script>
 <script>try{Object.assign(TRD,{"🏠 Babak Khas siap sepenuhnya: Rumah Cikgu Salmah dengan 15 level, lengkap dengan cutscene permulaan.": "🏠 The Special Chapter is complete: Teacher Salmah's House with 15 levels, each with an opening cutscene.", "🪤 Level 1 (Perangkap Tikus) kini tutorial dengan panduan langkah demi langkah.": "🪤 Level 1 (Mousetrap) is now a tutorial with step-by-step guidance.", "🗺️ Rumah 2 tingkat, halaman depan & belakang, sauna, stor lama dan basement boleh diterokai.": "🗺️ Explore the 2-floor house, front & back yards, sauna, old shed and basement.", "😈 Prank baharu: perangkap tikus, cereal kejutan, sofa berpaku, labah-labah dalam buku, syampu bergam, sauna busuk dan banyak lagi!": "😈 New pranks: mousetrap, surprise cereal, nailed sofa, spider in the book, glue shampoo, stinky sauna and lots more!", "🎃 Cabaran akhir Babak Khas: Kostum Halowin, kemudian Piano Berhantu (Level 15).": "🎃 The Special Chapter's final challenges: Halloween Costume, then the Haunted Piano (Level 15).", "⌨️ Keyboard lebih lengkap: anak panah dalam menu, skrol dan tetingkap PC Cikgu.": "⌨️ Fuller keyboard support: arrow keys in menus, scrolling and the Teacher's PC window.", "🌐 Terjemahan Inggeris dilengkapkan untuk Babak Khas, dan mesej menang dibaiki.": "🌐 English translation completed for the Special Chapter, and the victory message is fixed."});trC.clear();if(window.__trc)window.__trc.clear()}catch(e){}</script>
+<script>
+/* ===== v24: LATIHAN (Babak 1 • Level 0) — sekali main, bukan dalam babak/tetapan/butang menu, lagu chiptune sendiri ===== */
+(()=>{
+const KEY='pcg_tut',TUT={on:0,done:0,s:0,k:[0,0,0,0,0,0],t0:0,sx:0,sy:0,run:0,last:0};
+try{TUT.done=localStorage.getItem(KEY)=='1'}catch(e){}
+const forced=/[?&]tutorial\b/.test(location.search);
+const en=()=>typeof LANG!='undefined'&&LANG==='en',t=(m,e)=>en()?e:m;
+const mark=()=>{TUT.done=1;try{localStorage.setItem(KEY,'1')}catch(e){}};
+window.TUT_start=()=>{if(st!='menu')return;TUT.on=1;startLevel(0);beginM()};
+window.TUT_on=()=>TUT.on;
+/* ---------- lagu chiptune sendiri ---------- */
+const MEL=[72,0,76,0,79,0,76,0,72,0,76,79,84,0,79,0, 69,0,72,0,76,0,72,0,69,0,72,76,81,0,76,0, 65,0,69,0,72,0,69,0,65,0,69,72,77,0,72,0, 67,0,71,0,74,0,71,0,67,71,74,79,77,0,74,71];
+const ROOT=[48,45,41,43],CH=[[0,4,7],[0,3,7],[0,4,7],[0,4,7]];
+const _mp=mPlay;
+mPlay=function(md,s,t){if(!TUT.on)return _mp.apply(this,arguments);
+ const b=s>>4&3,q=s&15,n=MEL[(s&63)];
+ if(n)mN(m2f(n+(md?0:0)),t,md?.1:.15,'square',.075);
+ if(q%2==1){const c=CH[b][(q>>1)%3];mN(m2f(ROOT[b]+24+c),t,.07,'triangle',.18)}
+ if(q==0||q==6||q==8||q==14)mN(m2f(ROOT[b]-12),t,.2,'triangle',.5);
+ if(q%4==0)mK(t);if(q%2==1)mH(t,.03,md?.1:.05);if(q==4||q==12)mH(t,.09,.14);
+ if(md&&q%2==0)mN(m2f(n?n+12:ROOT[b]+24),t,.06,'square',.04)};
+/* ---------- aliran langkah ---------- */
+const reset0=reset;reset=function(){reset0.apply(this,arguments);TUT.s=0;TUT.k=[0,0,0,0,0,0];TUT.t0=performance.now();TUT.sx=TUT.sy=0;TUT.run=0;TUT.last=0;TUT.hold=0};
+const kb=()=>TCH?t('butang AKSI','ACTION button'):'E',kq=()=>TCH?t('butang SOROK','HIDE button'):'Q',kg=()=>TCH?t('joystik','joystick'):'WASD / ←↑↓→',kr=()=>TCH?t('butang LARI','RUN button'):'Shift';
+const STEPS=()=>[
+ [t('Bergerak','Move'),'🚶',t('Selamat datang, budak nakal! Gerak guna '+kg()+' — jalan sikit dalam rumah ni.','Welcome, little troublemaker! Move with the '+kg()+' — walk around the house a bit.')],
+ [t('Berlari','Run'),'💨',t('Tahan '+kr()+' sambil bergerak untuk berlari. Hati-hati, berlari menghasilkan bunyi bising!','Hold '+kr()+' while moving to run. Careful, running makes noise!')],
+ [t('Ambil item','Grab item'),'🌶️',t('Cikgu tengah tidur-tidur ayam (dia beku, janji!). Pergi ke Rak Dapur dan tekan '+kb()+' untuk ambil Sos Cili.','Teacher is frozen for now, promise! Go to the Kitchen Shelf and press '+kb()+' to take the Chili Sauce.')],
+ [t('Letak prank','Set prank'),'☕',t('Bawa sos tu ke Meja Makan, tekan '+kb()+' untuk letak dalam Cawan Kopi.','Take the sauce to the Dining Table and press '+kb()+' to put it in the Coffee Cup.')],
+ [t('Menyorok','Hide'),'🫣',t('Cikgu dah bangun dan menuju ke kopi! Cari tempat sorok (almari atau bawah katil) dan tekan '+kq()+'.','Teacher woke up and is heading for the coffee! Find a hiding spot (cupboard or under a bed) and press '+kq()+'.')],
+ [t('Saksikan','Watch'),'👀',t('Diam-diam... tengok Cikgu minum kopi pedas tu! 🔥','Stay quiet... and watch Teacher drink that spicy coffee! 🔥')],
+ [t('Lari!','Escape!'),'🏃',t('Sekarang keluar & LARI ke Pintu Pagar sebelum Cikgu kejar!','Now sneak out and RUN to the Front Gate before Teacher chases you!')]];
+function upd(dt){const p=pranks[0],k=TUT.k;
+ if(!TUT.sx){TUT.sx=pl.x;TUT.sy=pl.y}
+ if(!k[0]&&Math.hypot(pl.x-TUT.sx,pl.y-TUT.sy)>130)k[0]=1;
+ if(!k[1]&&k[0]){if(pl.noise>0&&!(pl.iv>0))TUT.run+=dt;if(TUT.run>1.1)k[1]=1}
+ if(p.got)k[2]=1;if(p.set)k[3]=1;if(k[3]&&pl.hid)k[4]=1;if(p.done)k[5]=1;if(p.set||p.got){k[0]=k[1]=1}
+ if(p.set)k[2]=1;
+ let s=0;while(s<6&&k[s])s++;
+ if(s!=TUT.s){TUT.s=s;TUT.t0=performance.now();tone(880,.1,'square',.12,1320)}
+ if(!k[3])T.frz=1}
+/* ---------- HUD gaya "buku misi" ---------- */
+function hud(){const S=STEPS(),s=TUT.s,now=performance.now(),X0=X;X.save();X.setTransform(1,0,0,1,0,0);X.globalAlpha=1;
+ /* panel misi (kiri) */
+ const px=12,py=150,pw=196,ph=34+S.length*30;
+ X.fillStyle='rgba(10,24,40,.86)';X.fillRect(px,py,pw,ph);X.strokeStyle='#4dd0e1';X.lineWidth=3;X.strokeRect(px+1.5,py+1.5,pw-3,ph-3);X.strokeStyle='#ffd54f';X.lineWidth=1;X.strokeRect(px+6,py+6,pw-12,ph-12);
+ txt('🎓 '+t('LATIHAN','TRAINING'),px+pw/2,py+27,15,'#ffd54f');
+ S.forEach((r,i)=>{const y=py+48+i*30,done=i<s,cur=i==s;
+  if(cur){X.fillStyle='rgba(255,213,79,'+(.18+.1*Math.sin(now/180))+')';X.fillRect(px+10,y-17,pw-20,26)}
+  X.fillStyle=done?'#69f0ae':cur?'#ffd54f':'#37474f';X.fillRect(px+16,y-11,14,14);
+  if(done)txt('✓',px+23,y+1,13,'#06281a');
+  txt(r[0],px+38,y,13,done?'#7fbf9a':cur?'#fff':'#78909c','left',cur?'bold':'normal')});
+ /* gelembung jurulatih (bawah) */
+ const c=S[Math.min(s,S.length-1)],bw=Math.min(820,W-60),bx=(W-bw)/2,by=H-118,bh=92;
+ const n=Math.min(c[2].length,((now-TUT.t0)/22)|0);
+ X.fillStyle='rgba(10,24,40,.92)';X.fillRect(bx,by,bw,bh);X.strokeStyle='#4dd0e1';X.lineWidth=3;X.strokeRect(bx+1.5,by+1.5,bw-3,bh-3);
+ X.fillStyle='#ffd54f';X.fillRect(bx+12,by+12,68,68);txt('🧑‍🏫',bx+46,by+60,40,'#000');
+ txt(t('Pak Latih','Coach')+'  •  '+(s+1)+'/'+S.length+' '+c[1],bx+96,by+26,14,'#4dd0e1','left');
+ const words=c[2].slice(0,n).split(' '),lines=[];let l='';for(const w of words){if((l+w).length>66){lines.push(l);l=''}l+=w+' '}lines.push(l);
+ lines.slice(0,3).forEach((ln,i)=>txt(ln,bx+96,by+50+i*20,16,'#fff','left','normal'));
+ /* butang langkau */
+ const sx=W-128,sy=H-152;X.fillStyle='rgba(10,24,40,.8)';X.fillRect(sx,sy,116,28);X.strokeStyle='#90a4ae';X.lineWidth=1;X.strokeRect(sx+.5,sy+.5,115,27);txt(t('Langkau ⏭','Skip ⏭'),sx+58,sy+19,13,'#cfd8dc');
+ X.restore()}
+const SKIP={x:W-128,y:H-152,w:116,h:28};
+const xy=e=>{const r=C.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]};
+function tamat(menang){TUT.on=0;mark();T.frz=0;
+ if(!menang){st='menu';return}try{unlock('tut')}catch(e){}
+ st='menu';const d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:99;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.6);font-family:system-ui,sans-serif';
+ d.innerHTML='<div style="background:#0a1828;border:3px solid #4dd0e1;box-shadow:0 0 0 4px #0a1828,0 0 0 6px #ffd54f;padding:22px 26px;max-width:min(440px,88vw);text-align:center;color:#fff"><div style="font-size:42px">🎓</div><h2 style="color:#ffd54f;margin:6px 0">'+t('Latihan Tamat!','Training Complete!')+'</h2><p style="line-height:1.5;margin:8px 0 16px">'+t('Awak dah tahu cara prank Cikgu Salmah: ambil item, letak, sorok, lari! Sekarang pilih Babak 1 dan mula sebenar-sebenarnya. 😈','You now know how to prank Teacher Salmah: grab, place, hide, run! Pick Chapter 1 and start for real. 😈')+'</p><button style="background:#43a047;color:#fff;border:0;padding:10px 26px;font:bold 16px system-ui;cursor:pointer">'+t('Ke Menu ▶','To Menu ▶')+'</button></div>';
+ d.querySelector('button').onclick=()=>d.remove();document.body.appendChild(d)}
+const _w=winG;winG=function(){if(TUT.on&&st=='play'){st='menu';tone(784,.2,'triangle',.2);setTimeout(()=>tone(1046,.3,'triangle',.2),160);tamat(1);return}return _w.apply(this,arguments)};
+const _d=draw;draw=function(){const r=_d.apply(this,arguments);if(TUT.on&&st=='play'&&lv==0){upd(1/60);hud()}else if(TUT.on&&lv!=0)TUT.on=0;return r};
+addEventListener('pointerdown',e=>{if(!TUT.on||st!='play'||e.target!==C)return;const[x,y]=xy(e);if(x>=SKIP.x&&x<=SKIP.x+SKIP.w&&y>=SKIP.y&&y<=SKIP.y+SKIP.h){e.stopImmediatePropagation();e.preventDefault();tamat(0)}},true);
+addEventListener('keydown',e=>{if(TUT.on&&st=='play'&&e.key=='Backspace'){e.preventDefault();tamat(0)}},true);
+/* mula sekali sahaja untuk pemain baru (atau paksa dengan ?tutorial) */
+const t0=performance.now();
+const iv=setInterval(()=>{if(TUT.on||performance.now()-t0<1500)return;if(!TUT.done||forced){if(st!='menu'||window.WNOPEN)return;
+  const baru=!(cdn.some(Boolean)||ST.some(Boolean));if(!baru&&!forced){mark();clearInterval(iv);return}
+  clearInterval(iv);if(forced)history.replaceState(null,'',location.pathname);TUT_start()}else clearInterval(iv)},400);
+})();
+</script>
+<script>try{Object.assign(TRD,{"🎓 Latihan baharu untuk pemain baru (sekali sahaja) dengan lagu chiptune sendiri.": "🎓 A new one-time training level for new players, with its own chiptune song.", "🚪 Dibaiki: kadang-kadang tertolak ke tepi bila dekat pintu tertutup, dan mesej tertolak dibuang.": "🚪 Fixed: sometimes being pushed sideways near closed doors, and the pushed-out message is removed."});trC.clear();if(window.__trc)window.__trc.clear()}catch(e){}</script>
+<script>
+/* ===== v24: pencapaian baharu (Babak Khas & lain-lain) + skrol senarai ===== */
+(()=>{
+const EN={"sp1": ["Uninvited Guest", "Finish the first Special Chapter level"], "sp5": ["House Sneaker", "Finish 5 Special Chapter levels"], "sp10": ["Regular Resident", "Finish 10 Special Chapter levels"], "sp15": ["King of Teacher Salmah's House", "Finish all 15 Special Chapter levels"], "spghost": ["Shadow Without a Trace", "Finish a Special Chapter level without being detected"], "sprush": ["House Prank Blitz", "Finish a Special Chapter level in under 60 seconds"], "sppiano": ["Ghost Musician", "Finish the Haunted Piano"], "sphalo": ["Halloween Ghost", "Finish the Halloween Costume level"], "spspider": ["Spider Lover", "Finish Spider in the Book"], "tut": ["New Student", "Complete the Training"], "lv25": ["Busy Prankster", "Finish 25 levels"], "lv50": ["Prank Veteran", "Finish 50 levels"], "rich5k": ["Prank Millionaire", "Collect 5000 Coins 🪙"]};
+const NEW=[["sp1", "🏠", "Tetamu Tak Diundang", "Tamat level pertama Babak Khas"], ["sp5", "🔑", "Penyelinap Rumah", "Tamat 5 level Babak Khas"], ["sp10", "🗝️", "Penghuni Tetap", "Tamat 10 level Babak Khas"], ["sp15", "👑", "Raja Rumah Cikgu Salmah", "Tamat semua 15 level Babak Khas"], ["spghost", "🥷", "Bayang Tanpa Jejak", "Tamat level Babak Khas tanpa dikesan Cikgu"], ["sprush", "⏱️", "Prank Kilat Rumah", "Tamat level Babak Khas dalam masa bawah 60 saat"], ["sppiano", "🎹", "Pemuzik Hantu", "Tamat Piano Berhantu"], ["sphalo", "🎃", "Hantu Halowin", "Tamat Kostum Halowin"], ["spspider", "🕷️", "Pencinta Labah-Labah", "Tamat Labah-Labah dalam Buku"], ["tut", "🎓", "Murid Baru", "Habiskan Latihan"], ["lv25", "🏅", "Rajin Prank", "Tamat 25 level"], ["lv50", "🥇", "Veteran Prank", "Tamat 50 level"], ["rich5k", "💰", "Jutawan Prank", "Kumpul 5000 Coins 🪙"]];
+NEW.forEach(a=>{if(!ACH.some(x=>x[0]==a[0]))ACH.push([a[0],a[1],a[2],a[3]])});
+try{const o={};NEW.forEach(a=>{o[a[2]]=EN[a[0]][0];o[a[3]]=EN[a[0]][1]});Object.assign(TRD,o);trC.clear();if(window.__trc)window.__trc.clear()}catch(e){}
+const nL=()=>ST.filter(Boolean).length,spN=()=>{let n=0;for(let i=72;i<=86;i++)if(ST[i])n++;return n};
+function cek(){if(ST[73])unlock('sp1');const n=spN();if(n>=5)unlock('sp5');if(n>=10)unlock('sp10');if(n>=15)unlock('sp15');
+ if(ST[72])unlock('sppiano');if(ST[86])unlock('sphalo');if(ST[80])unlock('spspider');
+ if(nL()>=25)unlock('lv25');if(nL()>=50)unlock('lv50');if(stT()>=5000)unlock('rich5k')}
+const _rw=recW;recW=function(){_rw.apply(this,arguments);try{if(lv>=72&&lv<=86){if(det==0)unlock('spghost');if(tm<60)unlock('sprush')}cek()}catch(e){}};
+const _as=achSync;achSync=function(){_as.apply(this,arguments);try{cek()}catch(e){}};
+/* skrol senarai pencapaian */
+let AO=0;const ROW=88*.78,TOP=128;
+const maxO=()=>Math.max(0,Math.ceil(ACH.length/2)*ROW+30-(H-TOP-10));
+achM=function(){X.fillStyle='#10142b';X.fillRect(0,0,W,H);const n=ACH.filter(a=>AG[a[0]]).length;
+ AO=Math.max(0,Math.min(maxO(),AO));
+ X.save();X.beginPath();X.rect(0,TOP,W,H-TOP);X.clip();X.translate(112,19-AO);X.scale(.78,.78);
+ ACH.forEach((a,i)=>{const x=50+i%2*455,y=140+(i/2|0)*88,u=AG[a[0]];rr(x,y,440,80,u?'#33401f':'#222a3f');X.strokeStyle=u?'#ffd54f':'#555';X.lineWidth=3;X.strokeRect(x,y,440,80);X.font='40px sans-serif';X.textAlign='center';X.fillStyle='#000';X.fillText(u?a[1]:'🔒',x+40,y+56);txt(a[2],x+80,y+32,19,u?'#ffd54f':'#90a4ae','left');txt(a[3],x+80,y+56,13,u?'#fff':'#78909c','left','normal');txt(u?'✅ DIBUKA':'🔒 TERKUNCI',x+80,y+76,12,u?'#69f0ae':'#e57373','left')});
+ X.restore();
+ X.fillStyle='#10142b';X.fillRect(0,0,W,TOP);
+ txt('🏆 PENCAPAIAN',W/2,86,44,'#ffd54f');txt(n+' / '+ACH.length+' dibuka  •  🪙 '+stT()+' / 2500',W/2,118,16,'#ffcc80','center','normal');
+ rr(40,40,130,40,'rgba(255,255,255,.15)');txt('◀ Menu',105,67,18);
+ const mo=maxO();if(mo>0){X.fillStyle='rgba(255,255,255,.25)';const bh=Math.max(30,(H-TOP)*(H-TOP)/(H-TOP+mo));X.fillRect(W-10,TOP+(H-TOP-bh)*AO/mo,5,bh);txt('⇕ '+(LANG==='en'?'scroll':'skrol'),W-60,H-12,12,'#90a4ae','center','normal')}};
+addEventListener('wheel',e=>{if(st=='ach'){AO+=e.deltaY;e.preventDefault()}},{passive:false});
+addEventListener('keydown',e=>{if(st!='ach')return;const k=e.key;if(k=='ArrowDown'||k=='s'){AO+=60}else if(k=='ArrowUp'||k=='w'){AO-=60}else if(k=='PageDown'){AO+=300}else if(k=='PageUp'){AO-=300}else return;e.stopImmediatePropagation();e.preventDefault()},true);
+let dy=null;
+addEventListener('pointerdown',e=>{if(st=='ach')dy=e.clientY},true);
+addEventListener('pointermove',e=>{if(st=='ach'&&dy!=null&&e.buttons!==0){const r=C.getBoundingClientRect();AO-=(e.clientY-dy)*H/r.height;dy=e.clientY}},true);
+addEventListener('pointerup',()=>{dy=null},true);
+addEventListener('keydown',e=>{if(st=='menu'&&e.key.toLowerCase()=='a')AO=0},true);
+})();
+</script>
+<script>try{TRD["🏆 13 pencapaian baharu (Babak Khas, level & coins), dan senarai pencapaian kini boleh diskrol."]="🏆 13 new achievements (Special Chapter, levels & coins), and the achievements list can now be scrolled.";trC.clear();if(window.__trc)window.__trc.clear()}catch(e){}</script>
