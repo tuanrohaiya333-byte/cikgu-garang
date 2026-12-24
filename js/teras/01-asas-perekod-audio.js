@@ -104,7 +104,11 @@ function ia() {
       MS.ratio.value = 8;
       MS.attack.value = 0.003;
       MS.release.value = 0.2;
-      MS.connect(AC.destination);
+      /* penguat akhir: kuatkan semua bunyi & lagu (ubah 2 kalau nak lagi/kurang) */
+      const kuat = AC.createGain();
+      kuat.gain.value = 2;
+      MS.connect(kuat);
+      kuat.connect(AC.destination);
       AMBG = AC.createGain();
       AMBG.gain.value = volS;
       AMBG.connect(MS);
