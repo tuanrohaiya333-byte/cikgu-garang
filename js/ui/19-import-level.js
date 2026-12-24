@@ -1,0 +1,117 @@
+/* ===== IMPORT LEVEL (Mod Developer) — muat level daripada fail .json berasingan =====
+   Format sama macam "Eksport JSON" editor level, ditambah medan pilihan "extra":
+   { ic, obj, barang:{l,ic}, sasaran:{l,ic}, kumpul:[{l,ic,sel:[lajur,baris],msg}] } */
+(() => {
+  let IMP = null,
+    box = null;
+  const sah = (a) => Array.isArray(a) && a[0] > 0 && a[0] < EC - 1 && a[1] > 0 && a[1] < ER - 1;
+  /* level lain dibina (editor / Level Tambahan) → buang status import */
+  const eb = edBuild;
+  edBuild = function () {
+    IMP = null;
+    return eb.apply(this, arguments);
+  };
+  function muat(teks) {
+    const Q = edDec(teks),
+      X2 = Q.extra || {},
+      K2 = X2.kumpul || [];
+    if (![Q.st, Q.it, Q.tg, Q.ex].every(sah) || !K2.every((k) => sah(k.sel))) throw 0;
+    const simpan = ED;
+    ED = Q;
+    edBuild();
+    ED = simpan || edNew();
+    const L = LV[35],
+      [ambil, pasang] = L.s;
+    L.no = "Level Import";
+    if (X2.ic) L.ic = X2.ic;
+    if (X2.obj) L.obj = X2.obj;
+    if (X2.barang) {
+      const { l, ic } = X2.barang;
+      Object.assign(ambil, { l: "Ambil " + l, ic, f: () => zp(l, ic) });
+      zf(11, "Barang Prank").n = l;
+    }
+    if (X2.sasaran) {
+      pasang.l = X2.sasaran.l;
+      pasang.ic = X2.sasaran.ic;
+      pasang.f = () => {
+        zr();
+        place(35);
+        toast("Dah siap! Sorok (Q) & tunggu Cikgu!");
+      };
+      zf(11, "Sasaran Prank").n = X2.sasaran.l;
+    }
+    L.s = K2.map((k) => ({
+      l: "Ambil " + k.l,
+      at: { x: 20 + k.sel[0] * CS, y: 40 + k.sel[1] * CS, w: CS, h: CS },
+      ic: k.ic,
+      r: 34,
+      f: () => {
+        tone(700, 0.15, "triangle", 0.2, 1100);
+        toast(k.msg || "Dapat: " + k.l + " " + k.ic);
+      },
+    })).concat(L.s);
+    IMP = { kumpul: K2 };
+    startLevel(35);
+  }
+  const dc = drawCU;
+  drawCU = function () {
+    dc.apply(this, arguments);
+    if (!IMP) return;
+    IMP.kumpul.forEach((k, n) => {
+      if (n < Z.n) return;
+      X.font = "20px sans-serif";
+      X.textAlign = "center";
+      X.fillStyle = "#000";
+      X.fillText(k.ic, 20 + k.sel[0] * CS + 8, 40 + k.sel[1] * CS + 15);
+    });
+  };
+  /* menang → balik menu, bukan ke editor */
+  const ea = endAct;
+  endAct = function () {
+    if (IMP && lv == 35 && st == "win") {
+      st = "menu";
+      return;
+    }
+    return ea.apply(this, arguments);
+  };
+  const tutup = () => {
+    if (box) box.remove();
+    box = null;
+  };
+  window.XLV_buka = () => {
+    tutup();
+    const d = (box = document.createElement("div"));
+    d.style.cssText =
+      "position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(420px,90vw);box-sizing:border-box;background:#1b2140;border:3px solid #ffd54f;border-radius:14px;padding:14px;z-index:99;color:#fff;font:15px sans-serif;box-shadow:0 8px 40px #000a;text-align:center";
+    const b = 'style="display:block;width:100%;margin:8px 0 0;padding:10px;border-radius:8px;border:0;font:bold 14px sans-serif"';
+    d.innerHTML =
+      "<b>📥 Import Level</b><button id=xl1 " + b + ">📼 Main: Episod Yang Hilang</button><button id=xl2 " + b +
+      ">📂 Pilih fail .json</button><button id=xl3 " + b + ">✖ Tutup</button><input id=xlf type=file accept=.json,application/json hidden><p id=xlm></p>";
+    document.body.appendChild(d);
+    ["keydown", "pointerdown"].forEach((n) => d.addEventListener(n, (e) => e.stopPropagation()));
+    const g = (i) => d.querySelector("#" + i),
+      cuba = async (baca) => {
+        try {
+          muat(await baca());
+          tutup();
+        } catch (e) {
+          g("xlm").textContent = "❌ Gagal: fail tiada atau format tidak sah";
+        }
+      };
+    g("xl1").onclick = () =>
+      cuba(async () => {
+        const r = await fetch("levels/episod-hilang.json");
+        if (!r.ok) throw 0;
+        return r.text();
+      });
+    g("xl2").onclick = () => g("xlf").click();
+    g("xlf").onchange = (e) => {
+      const f = e.target.files[0];
+      if (f) cuba(() => f.text());
+    };
+    g("xl3").onclick = tutup;
+  };
+  setInterval(() => {
+    if (box && st != "dat") tutup();
+  }, 300);
+})();

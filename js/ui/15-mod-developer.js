@@ -136,6 +136,7 @@
         },
         1,
       ],
+      ["📥 Import Level", () => XLV_buka(), 1],
     ];
     P.forEach((b, i) =>
       a.push({
