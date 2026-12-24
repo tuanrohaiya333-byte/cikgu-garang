@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ms"><head><meta charset="utf-8"><title>Prank Cikgu Garang! v23 - Babak Khas</title>
+<!DOCTYPE html><html lang="ms"><head><meta charset="utf-8"><title>Prank Cikgu Garang! v23.3 - Babak Khas</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>
 :root{--bg:#10131c;--fg:#fff;--bt:rgba(255,255,255,.18);color-scheme:dark}
@@ -414,7 +414,7 @@ X.fillStyle='rgba(0,0,0,.3)';X.beginPath();X.ellipse(k.x+2,k.y+9,10,5,0,0,7);X.f
 if(k.al>0)txt('!',k.x,k.y-18-Math.abs(Math.sin(fx*10))*5,32,'#ff1744');else if(k.dis>0)txt('😻',k.x,k.y-18,16)}
 function pad(){gx=gy=0;gr=false}
 function menu(){X.setTransform(1,0,0,1,0,0);bgFx();
-tpMenuTitle();txt('VERSI 23 • 🎄 Krismas • 🏆 Pencapaian • ♾️ Endless • 🛠️ Editor',W/2,180,18,'#ff8a65');
+tpMenuTitle();txt('VERSI 23.3 • 🎄 Krismas • 🏆 Pencapaian • ♾️ Endless • 🛠️ Editor',W/2,180,18,'#ff8a65');
 txt('Kenakan Cikgu Salmah dengan 45 Level, 1 prank setiap level. Habis prank, LARI ke pagar! 🐱🏫',W/2,230,17,'#fff','center','normal');
 txt('🏠 Babak 1 (L1-5) • 🏫 Babak 2 (L6-10) • 🍎 Babak 2.25 Kelas • 🚗 Babak 2.5 Luar • 🌙 Babak 3 Pulang • 🏥 Babak 4 Klinik • 🛒 Babak 5 • 🏃 B6 Sukan • ⛺ B7 Kem',W/2,262,11,'#ffe082','center','normal');
 txt(TCH?'Joystik: gerak • LARI • AKSI • SOROK • GADGET • TUKAR • JEDA':'WASD • Shift lari • E aksi • Q sorok • F gadget • G tukar • C kamera • Tab bersih • B muzik • P jeda • L penuh',W/2,292,14,'#b0bec5','center','normal');
@@ -2095,9 +2095,10 @@ C.addEventListener('pointerdown',e=>{if(kbH){kbH=0;e.stopImmediatePropagation();
 const nseed=()=>(_R()*4294967296)>>>0;
 function seed(a){a>>>=0;B.rng=Math.random=()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 const _sl=startLevel;startLevel=function(i){B.sd1=B.mode=='play'?B.rec.s1:nseed();seed(B.sd1);B.fresh=true;B.live=false;_sl(i)};
+try{B.recOn=localStorage.getItem('pcg_rec')=='1'}catch(e){B.recOn=false}
 const _bm=beginM;beginM=function(){_bm();if(B.mode=='play'){seed(B.rec.s2);return}
 B.live=false;if(!B.fresh||lv==35)return;B.fresh=false;const s2=nseed();seed(s2);
-B.cur={g:'pcgbot',v:1,lv,s1:B.sd1,s2,dif,sh:Object.assign({},SH),mut:Object.assign({},MUT),cam,alt:ALT,k0:Object.keys(K).filter(k=>K[k]),d:[],e:[],n:[],m:[]};B.ls='';B.live=true};
+B.cur={g:'pcgbot',v:1,lv,s1:B.sd1,s2,dif,sh:Object.assign({},SH),mut:Object.assign({},MUT),cam,alt:ALT,k0:Object.keys(K).filter(k=>K[k]),d:[],e:[],n:[],m:[]};B.ls='';B.live=!!B.recOn};
 B.say=t=>{B.msg=t;B.mt=4.5};
 B.put=r=>{B.mem[r.lv]=r;try{localStorage.setItem('zbot_'+r.lv,JSON.stringify(r))}catch(e){B.say('⚠ Storan penuh — guna 💾 Simpan Fail')}};
 B.get=l=>{if(B.mem[l])return B.mem[l];try{const r=JSON.parse(localStorage.getItem('zbot_'+l));if(r&&r.d&&r.d.length){B.mem[l]=r;return r}}catch(e){}return null};
@@ -2124,7 +2125,7 @@ mdx=Math.round(mdx*1e4)/1e4;if(mdx)r.m.push([i,Math.round(mdx*1e4)])}
 else if(st=='win')B.fin();else if(st!='pause'){B.live=false;B.q.length=0}}
 return dt};
 B.btns=()=>{if(B.mode)return[];if(st=='win'&&lv!=61&&B.get(lv))return[{x:W/2-260,y:H-62,w:250,h:42,t:'▶ Main Balik (Bot) [Y]',on:1,f:()=>B.play(lv)},{x:W/2+10,y:H-62,w:250,h:42,t:'💾 Simpan Fail [U]',on:1,f:()=>B.save(lv)}];
-if(st=='sel'&&tab!=7){const l=TB(selF),h=!!B.get(l);return[{x:50,y:556,w:300,h:42,t:'▶ Bot: Main Balik Level '+(l+1),on:h,f:()=>B.play(l)},{x:370,y:556,w:260,h:42,t:'💾 Simpan Fail Rakaman',on:h,f:()=>B.save(l)},{x:650,y:556,w:300,h:42,t:'📂 Muat Fail Rakaman',on:1,f:()=>_bi.click()}]}return[]};
+if(st=='sel'&&tab!=7){const l=TB(selF),h=!!B.get(l);return[{x:50,y:556,w:300,h:42,t:'▶ Bot: Main Balik Level '+(l+1),on:h,f:()=>B.play(l)},{x:370,y:556,w:260,h:42,t:'💾 Simpan Fail Rakaman',on:h,f:()=>B.save(l)},{x:650,y:556,w:300,h:42,t:'📂 Muat Fail Rakaman',on:1,f:()=>_bi.click()},{x:50,y:606,w:300,h:38,t:B.recOn?'⏺ Rakam level: HIDUP':'⏺ Rakam level: MATI',on:1,f:()=>{B.recOn=!B.recOn;try{localStorage.setItem('pcg_rec',B.recOn?'1':'0')}catch(e){}tone(B.recOn?880:440,.1,'triangle',.15);B.say(B.recOn?'⏺ Rakaman level dihidupkan':'⏹ Rakaman level dimatikan')}}]}return[]};
 B.uiClick=e=>{const b=B.btns();if(!b.length)return false;const r=C.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*H/r.height,h=b.find(q=>x>q.x&&x<q.x+q.w&&y>q.y&&y<q.y+q.h);if(!h)return false;h.f();return true};
 B.ui=()=>{X.setTransform(1,0,0,1,0,0);X.globalAlpha=1;
 if(B.mode=='play'&&B.rec&&(st=='play'||st=='pause')){const p=Math.min(1,B.i/B.rec.d.length);rr(14,H-64,300,26,'rgba(0,0,0,.7)');rr(16,H-42,296*p,4,'#ff5252');txt('🤖 BOT MAIN BALIK • Esc: henti',164,H-45,13,'#fff')}
@@ -2443,10 +2444,10 @@ function senarai(){
 <h2>${adv?tt('Babak 12 • Cabaran Dewan Besar','Chapter 12 • Main Hall Challenge'):tt('Babak 11 • Epilog','Chapter 11 • Epilogue')}</h2><div class="xgrid">${extra}</div>${adv?`<h2>🏠 ${tt('Babak Khas • Rumah Cikgu Salmah','Special Chapter • Teacher Salmah\'s House')}</h2><div class="xgrid">${RHO.map((j,k)=>wide(j,LV[j].ic,tr(LV[j].n),k?tt('Babak Khas • Level '+(k+1)+' (buka selepas Level '+k+')','Special Chapter • Level '+(k+1)+' (unlocks after Level '+k+')'):tt('Tutorial • Level 1 (buka selepas Babak 12)','Tutorial • Level 1 (unlocks after Chapter 12)'),!OK(j),cdn[j],200)).join('')}</div>`:''}</div>`}
 el.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.s){adv=b.dataset.s=='1';senarai();return}el.style.display='none';if(b.dataset.l){if(!OK(+b.dataset.l)){tone(120,.2,'square',.1);el.style.display='';return}on=false;startLevel(+b.dataset.l)}else if(+b.dataset.x<0){tab=0}else main(+b.dataset.x)};
 (function jaga(){
- if(st=='menu')on=false;if(!on&&difAsal!==null){dif=difAsal;difAsal=null}
+ if(st=='menu'||(on&&lv!=35))on=false;if(!on&&difAsal!==null){dif=difAsal;difAsal=null}
  if(on&&lv==35){if(st=='win'&&!done[idx]){done[idx]=1;try{localStorage.setItem('pcgXT',JSON.stringify(done))}catch(e){}}if(st=='edit'){st='sel';tab=13;on=false}}
  const buka=st=='sel'&&tab==13;if(buka&&el.style.display!='block'){senarai();el.style.display='block'}if(!buka)el.style.display='none';
- document.body.classList.toggle('xjeda',st=='pause');document.body.classList.toggle('xmenu',['menu','sel','set','shop','dat'].includes(st));
+ document.body.classList.toggle('xjeda',st=='pause');document.body.classList.toggle('xmenu',['menu','sel','set','shop','dat','ach'].includes(st));
  requestAnimationFrame(jaga)})();
 })();
 </script>
@@ -2720,7 +2721,7 @@ let akhir=0;window.XT_jerit=t=>{akhir=performance.now();if(d.textContent!=t)d.te
 /* ===== v21.4: LAGU PILIHAN DALAM EVENT KRISMAS + SKRIN "APA BARU?" ===== */
 (()=>{
 /* Edit senarai ini bila ada kemas kini baru. Naikkan "ver" supaya popup muncul sekali lagi. */
-const WN={ver:'23',tajuk:'Apa Baru dalam v23',item:["🏠 Babak Khas siap sepenuhnya: Rumah Cikgu Salmah dengan 15 level, lengkap dengan cutscene permulaan.", "🪤 Level 1 (Perangkap Tikus) kini tutorial dengan panduan langkah demi langkah.", "🗺️ Rumah 2 tingkat, halaman depan & belakang, sauna, stor lama dan basement boleh diterokai.", "😈 Prank baharu: perangkap tikus, cereal kejutan, sofa berpaku, labah-labah dalam buku, syampu bergam, sauna busuk dan banyak lagi!", "🎃 Cabaran akhir Babak Khas: Kostum Halowin, kemudian Piano Berhantu (Level 15).", "⌨️ Keyboard lebih lengkap: anak panah dalam menu, skrol dan tetingkap PC Cikgu.", "🌐 Terjemahan Inggeris dilengkapkan untuk Babak Khas, dan mesej menang dibaiki.", "🎓 Latihan baharu untuk pemain baru (sekali sahaja) dengan lagu chiptune sendiri.", "🚪 Dibaiki: kadang-kadang tertolak ke tepi bila dekat pintu tertutup, dan mesej tertolak dibuang.", "🏆 13 pencapaian baharu (Babak Khas, level & coins), dan senarai pencapaian kini boleh diskrol."]};
+const WN={ver:'23.3',tajuk:'Apa Baru dalam v23.3',item:["🏠 Babak Khas siap sepenuhnya: Rumah Cikgu Salmah dengan 15 level, lengkap dengan cutscene permulaan.", "🏆 13 pencapaian baharu (Babak Khas, level & coins), dan senarai pencapaian kini boleh diskrol.", "🎓 Latihan baharu untuk pemain baru (sekali sahaja) dengan lagu chiptune sendiri.", "⏺ Rakaman level kini pilihan: guna butang Rakam di skrin pilih level, tidak lagi automatik.", "🐢 Dibaiki: Cikgu tidak lagi kekal laju (Mimpi Ngeri) selepas main level Advance Tambahan.", "🚪 Dibaiki: kadang-kadang tertolak ke tepi bila dekat pintu tertutup, dan mesej tertolak dibuang.", "📱 Telefon: pencapaian boleh diskrol dan butang kawalan tidak lagi tertayang di skrin pencapaian."]};
 window.WN_open=()=>wn;
 /* malapkan butang yang dilukis selepas overlay (Remix, Cabaran Harian) */
 window.WN_dim=()=>{};
@@ -6039,10 +6040,19 @@ achM=function(){X.fillStyle='#10142b';X.fillRect(0,0,W,H);const n=ACH.filter(a=>
 addEventListener('wheel',e=>{if(st=='ach'){AO+=e.deltaY;e.preventDefault()}},{passive:false});
 addEventListener('keydown',e=>{if(st!='ach')return;const k=e.key;if(k=='ArrowDown'||k=='s'){AO+=60}else if(k=='ArrowUp'||k=='w'){AO-=60}else if(k=='PageDown'){AO+=300}else if(k=='PageUp'){AO-=300}else return;e.stopImmediatePropagation();e.preventDefault()},true);
 let dy=null;
-addEventListener('pointerdown',e=>{if(st=='ach')dy=e.clientY},true);
-addEventListener('pointermove',e=>{if(st=='ach'&&dy!=null&&e.buttons!==0){const r=C.getBoundingClientRect();AO-=(e.clientY-dy)*H/r.height;dy=e.clientY}},true);
+addEventListener('pointerdown',e=>{if(st=='ach'&&e.pointerType!='touch')dy=e.clientY},true);
+addEventListener('pointermove',e=>{if(st=='ach'&&dy!=null&&e.pointerType!='touch'&&e.buttons!==0){const r=C.getBoundingClientRect();AO-=(e.clientY-dy)*H/r.height;dy=e.clientY}},true);
 addEventListener('pointerup',()=>{dy=null},true);
+/* telefon: seret jari untuk skrol (touch-action:none pada kanvas menghalang skrol biasa) */
+let ty=null,tv=0,tm0=0;
+addEventListener('touchstart',e=>{if(st=='ach'&&e.touches.length==1){ty=e.touches[0].clientY;tv=0;tm0=0}},{passive:true,capture:true});
+addEventListener('touchmove',e=>{if(st=='ach'&&ty!=null&&e.touches.length==1){const r=C.getBoundingClientRect(),y=e.touches[0].clientY,d=(ty-y)*H/r.height;AO+=d;tv=d;ty=y;tm0+=Math.abs(d);e.preventDefault()}},{passive:false,capture:true});
+addEventListener('touchend',()=>{ty=null},{passive:true,capture:true});
+/* tolak ketik selepas seret supaya tidak tertekan butang Menu secara tak sengaja */
+addEventListener('pointerdown',e=>{tm0=0},true);
+addEventListener('pointerup',e=>{if(st=='ach'&&e.pointerType=='touch'&&tm0>12){e.stopImmediatePropagation();e.preventDefault()}tm0=0},true);
 addEventListener('keydown',e=>{if(st=='menu'&&e.key.toLowerCase()=='a')AO=0},true);
 })();
 </script>
 <script>try{TRD["🏆 13 pencapaian baharu (Babak Khas, level & coins), dan senarai pencapaian kini boleh diskrol."]="🏆 13 new achievements (Special Chapter, levels & coins), and the achievements list can now be scrolled.";trC.clear();if(window.__trc)window.__trc.clear()}catch(e){}</script>
+<script>try{Object.assign(TRD,{"🏠 Babak Khas siap sepenuhnya: Rumah Cikgu Salmah dengan 15 level, lengkap dengan cutscene permulaan.": "🏠 The Special Chapter is complete: Teacher Salmah's House with 15 levels, each with an opening cutscene.", "🏆 13 pencapaian baharu (Babak Khas, level & coins), dan senarai pencapaian kini boleh diskrol.": "🏆 13 new achievements (Special Chapter, levels & coins), and the achievements list can now be scrolled.", "🎓 Latihan baharu untuk pemain baru (sekali sahaja) dengan lagu chiptune sendiri.": "🎓 A new one-time training level for new players, with its own chiptune song.", "⏺ Rakaman level kini pilihan: guna butang Rakam di skrin pilih level, tidak lagi automatik.": "⏺ Level recording is now optional: use the Record button on the level select screen. It is no longer automatic.", "🐢 Dibaiki: Cikgu tidak lagi kekal laju (Mimpi Ngeri) selepas main level Advance Tambahan.": "🐢 Fixed: Teacher no longer stays fast (Nightmare) after playing an Extra Advance level.", "🚪 Dibaiki: kadang-kadang tertolak ke tepi bila dekat pintu tertutup, dan mesej tertolak dibuang.": "🚪 Fixed: sometimes being pushed sideways near closed doors, and the pushed-out message is removed.", "📱 Telefon: pencapaian boleh diskrol dan butang kawalan tidak lagi tertayang di skrin pencapaian.": "📱 Phone: achievements can be scrolled and the control buttons no longer show on the achievements screen.", "Apa Baru dalam v23.3": "What's New in v23.3", "🆕 Apa Baru dalam v23.3": "🆕 What's New in v23.3", "🆕 Apa Baru? (v23.3)": "🆕 What's New? (v23.3)", "VERSI 23.3 • 🎄 Krismas • 🏆 Pencapaian • ♾️ Endless • 🛠️ Editor": "VERSION 23.3 • 🎄 Christmas • 🏆 Achievements • ♾️ Endless • 🛠️ Editor", "Prank Cikgu Garang! v23.3 - Babak Khas": "Prank the Strict Teacher! v23.3 - Special Chapter", "⏺ Rakam level: HIDUP": "⏺ Record level: ON", "⏺ Rakam level: MATI": "⏺ Record level: OFF", "⏺ Rakaman level dihidupkan": "⏺ Level recording turned on", "⏹ Rakaman level dimatikan": "⏹ Level recording turned off"});trC.clear();if(window.__trc)window.__trc.clear()}catch(e){}</script>
