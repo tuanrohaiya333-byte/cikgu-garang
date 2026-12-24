@@ -32,7 +32,10 @@
     AN.fftSize = 128;
     MUG.connect(c);
     c.connect(AN);
-    AN.connect(AC.destination);
+    const kuat = AC.createGain();
+    kuat.gain.value = 2;
+    AN.connect(kuat);
+    kuat.connect(AC.destination);
   }
   function mN(f, t, d, ty, v) {
     const o = AC.createOscillator(),
