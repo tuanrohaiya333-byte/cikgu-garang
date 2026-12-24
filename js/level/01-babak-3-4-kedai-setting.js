@@ -1,0 +1,1198 @@
+/* ===== V9: BABAK 3 — PERJALANAN PULANG YANG NGERI ===== */
+const MI = (l) =>
+  l >= 72
+    ? BKI
+    : l == 70 || l == 71 || (l >= 38 && l <= 40)
+      ? 12
+      : l >= 56
+        ? B10I
+        : l >= 51
+          ? B9I
+          : l >= 46
+            ? B8I
+            : l >= 41
+              ? 13
+              : l < 12
+                ? 0
+                : l < 15
+                  ? 1
+                  : l < 20
+                    ? l - 13
+                    : l < 25
+                      ? 7
+                      : l < 30
+                        ? 8
+                        : l < 35
+                          ? 9
+                          : l == 35
+                            ? 11
+                            : 10;
+const MZ = (x, y, e, r) => ({
+  t: "m",
+  f: 0,
+  x,
+  y,
+  a: -1.57,
+  pth: [],
+  wait: Math.random() * 2,
+  ri: 0,
+  r: r || 0,
+  e,
+  o: Math.random() * 9,
+  h: ["#2b1d12", "#5d4037", "#212121", "#6d4c41"][(Math.random() * 4) | 0],
+});
+const GZ = (x, y, r, c, nm) => ({
+  t: "g",
+  f: 0,
+  x,
+  y,
+  a: 0,
+  pth: [],
+  wait: 1,
+  ri: 0,
+  r: r || 0,
+  c,
+  nm,
+  o: Math.random() * 9,
+  al: 0,
+  cd: 0,
+  w: !!r,
+  h: "#9e9e9e",
+});
+function winG() {
+  if (st != "play") return;
+  st = "win";
+  cdn[lv] = 1;
+  recW();
+  [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => tone(f, 0.3, "triangle", 0.2), i * 140));
+}
+pranks.push(
+  T0("Kain Putih & Pembesar Suara", "👻", { wx: 605, wy: 350, txt: "MAK TOLONGGG HANTUUU!! 👻😱", em: "😱" }),
+  T0("Spanar & Tali Pancing", "🔧", { wx: 660, wy: 290, txt: "SEJUKNYAAA!! 💦🥶", em: "🥶" }),
+  T0("Balang Garam Kasar", "🧂", { wx: 670, wy: 410, txt: "UWEKKK MASINNYA!! 🧂🤢", em: "🤢" }),
+  T0("Belon Air Warna-Warni", "🎈", { wx: 500, wy: 70, txt: "MALUNYAAA AKU!! 🎈😳", em: "😳" }),
+  T0("Tikus Mainan Berkuasa Bateri", "🐭", { wx: 520, wy: 295, txt: "TIDAKKKK TIKUSSS!! 🐭😱", em: "😱" }),
+);
+LV.push(
+  {
+    no: "Babak 3: Level 11",
+    n: "Lorong Pintas Gelap",
+    p: 15,
+    ic: "👻",
+    fc: "😰",
+    story:
+      "Kereta pink Cikgu Salmah mati, tayar berkunci! Dia terpaksa jalan kaki pulang dengan kasut tumit sambil membebel. Dia pilih lorong pintas gelap bersemak... jom jadi hantu pokok!",
+    obj: "Ambil Kain Putih & Pembesar Suara di Tong Sampah → pasang pada Dahan Pokok → sorok (Q) dalam semak & tunggu Cikgu lalu → saksikan Cikgu lari!",
+    gn: "LALUAN KELUAR CIKGU",
+    fn: "Lorong",
+    ln: "Lorong Pintas Gelap",
+    px: 100,
+    py: 620,
+    pa: -Math.PI / 2,
+    tx: 60,
+    ty: 350,
+    g: { x: 900, y: 300, w: 68, h: 100 },
+    ex: [952, 350],
+    wp: [
+      [100, 350],
+      [350, 350],
+      [620, 350],
+      [900, 350],
+      [620, 350],
+      [350, 350],
+    ],
+    pk: [
+      [300, 350],
+      [400, 470],
+    ],
+    np: () => [],
+    s: [
+      {
+        l: "Ambil Kain Putih & Pembesar Suara",
+        at: zf(2, "Tong Sampah"),
+        ic: "🗑️",
+        f: () => zp("Kain Putih & Pembesar Suara", "👻"),
+      },
+      {
+        l: "Pasang pada Dahan Pokok",
+        at: zf(2, "Dahan Pokok"),
+        ic: "🌳",
+        f: () => {
+          zr();
+          place(15);
+          toast("Hantu dipasang! 👻 Sorok (Q) dalam semak & tunggu Cikgu lalu!");
+        },
+      },
+    ],
+  },
+  {
+    no: "Babak 3: Level 12",
+    n: "Taman Permainan Pekan",
+    p: 16,
+    ic: "💦",
+    fc: "😮‍💨",
+    story:
+      "Cikgu Salmah keluar lorong dengan jantung berdegup, lalu singgah di taman pekan nak rehat di bangku. Air pancut taman tu nampak macam dah lama teringin menyembur orang...",
+    obj: "Ambil Spanar & Tali Pancing di Pondok Taman → ubah suai Paip Air Pancut menghala ke Bangku Rehat Cikgu → sorok & tunggu Cikgu duduk → saksikan dia lari!",
+    gn: "LALUAN KELUAR CIKGU",
+    fn: "Taman",
+    ln: "Taman Permainan Pekan",
+    px: 200,
+    py: 620,
+    pa: -Math.PI / 2,
+    tx: 760,
+    ty: 620,
+    g: { x: 440, y: 610, w: 120, h: 58 },
+    ex: [500, 640],
+    wp: [
+      [750, 620],
+      [500, 600],
+      [250, 380],
+      [400, 330],
+      [600, 330],
+      [800, 330],
+    ],
+    pk: [
+      [300, 600],
+      [700, 450],
+    ],
+    np: () => [],
+    s: [
+      {
+        l: "Ambil Spanar & Tali Pancing",
+        at: zf(3, "Pondok Taman"),
+        ic: "🔧",
+        f: () => zp("Spanar & Tali Pancing", "🔧"),
+      },
+      {
+        l: "Ubah suai Paip Air Pancut",
+        at: zf(3, "Paip Air Pancut"),
+        ic: "🚰",
+        f: () => {
+          zr();
+          place(16);
+          toast("Paip dihalakan ke bangku! 💦 Sorok (Q) & tunggu Cikgu duduk!");
+        },
+      },
+    ],
+  },
+  {
+    no: "Babak 3: Level 13",
+    n: "Warung Tepi Jalan",
+    p: 17,
+    ic: "🧂",
+    fc: "🥴",
+    story:
+      "Basah kuyup dan lapar, perut Cikgu Salmah berbunyi macam loceng sekolah. Dia singgah di warung tepi jalan nak makan ABC. Jom bagi dia rasa ABC versi laut masin!",
+    obj: "Ambil Balang Garam Kasar di Meja Dapur → tuang dalam Mangkuk ABC Cikgu di Meja Makan → sorok & tunggu Cikgu makan → saksikan dia lari!",
+    gn: "LALUAN KELUAR CIKGU",
+    fn: "Warung",
+    ln: "Warung Tepi Jalan",
+    px: 300,
+    py: 600,
+    pa: -Math.PI / 2,
+    tx: 900,
+    ty: 580,
+    g: { x: 32, y: 300, w: 60, h: 100 },
+    ex: [40, 350],
+    wp: [
+      [880, 580],
+      [500, 580],
+      [150, 420],
+      [500, 300],
+      [820, 420],
+      [650, 560],
+    ],
+    pk: [
+      [300, 420],
+      [800, 560],
+    ],
+    np: () => [
+      GZ(
+        300,
+        200,
+        [
+          [120, 200],
+          [350, 200],
+        ],
+        "#e65100",
+        "Pakcik Warung",
+      ),
+      MZ(180, 362, "🍜"),
+      MZ(360, 362, "🍹"),
+      MZ(580, 362, "🍧"),
+      MZ(760, 362, "🍜"),
+      MZ(300, 470, "😋"),
+      MZ(500, 470, "🍨"),
+      MZ(300, 570, "🚶", [
+        [100, 570],
+        [900, 570],
+      ]),
+    ],
+    s: [
+      { l: "Ambil Balang Garam Kasar", at: zf(4, "Meja Dapur"), ic: "🧂", f: () => zp("Balang Garam Kasar", "🧂") },
+      {
+        l: "Tuang garam dalam Mangkuk ABC Cikgu",
+        at: zf(4, "Mangkuk ABC Cikgu"),
+        ic: "🍧",
+        f: () => {
+          zr();
+          place(17);
+          toast("Garam dituang! 🧂 Sorok (Q) & tunggu Cikgu makan!");
+        },
+      },
+    ],
+  },
+  {
+    no: "Babak 3: Level 14",
+    n: "Pasar Malam Sibuk",
+    p: 18,
+    ic: "🎈",
+    fc: "😵",
+    story:
+      "Masih mengutuk ABC masin, Cikgu terus ke pasar malam! Orang ramai penuh macam cendawan lepas hujan. Dia suka ikut laluan sempit belakang gerai buah — belon air sudah menanti!",
+    obj: "Ambil Belon Air Warna-Warni di Gerai Mainan → letak di laluan sempit belakang (utara) Gerai Buah → sorok di hujung laluan & tunggu → saksikan Cikgu lari malu!",
+    gn: "LALUAN KELUAR CIKGU",
+    fn: "Pasar Malam",
+    ln: "Pasar Malam Sibuk",
+    px: 500,
+    py: 600,
+    pa: -Math.PI / 2,
+    tx: 100,
+    ty: 200,
+    g: { x: 900, y: 380, w: 68, h: 60 },
+    ex: [952, 410],
+    wp: [
+      [100, 200],
+      [500, 200],
+      [850, 200],
+      [850, 400],
+      [500, 400],
+      [150, 400],
+    ],
+    pk: [
+      [500, 570],
+      [250, 570],
+    ],
+    np: () => [
+      GZ(
+        150,
+        595,
+        [
+          [150, 595],
+          [850, 595],
+        ],
+        "#ad1457",
+        "Makcik Pasar",
+      ),
+      MZ(150, 210, "🛍️", [
+        [150, 210],
+        [880, 210],
+      ]),
+      MZ(700, 215, "🍢", [
+        [700, 215],
+        [120, 215],
+      ]),
+      MZ(200, 400, "😋", [
+        [200, 400],
+        [880, 400],
+      ]),
+      MZ(600, 400, "🧒", [
+        [600, 400],
+        [100, 410],
+      ]),
+      MZ(400, 420, "📱", [
+        [400, 420],
+        [800, 420],
+      ]),
+      MZ(700, 600, "🍿", [
+        [900, 600],
+        [150, 600],
+      ]),
+      MZ(300, 300, "🥤"),
+      MZ(650, 345, "🎶"),
+    ],
+    s: [
+      {
+        l: "Ambil Belon Air Warna-Warni",
+        at: zf(5, "Gerai Mainan"),
+        ic: "🎈",
+        f: () => zp("Belon Air Warna-Warni", "🎈"),
+      },
+      {
+        l: "Letak belon di laluan sempit belakang Gerai Buah",
+        w: "Pergi ke belakang (utara) Gerai Buah!",
+        ng: "Letak di laluan sempit di BELAKANG Gerai Buah (atas)! 🎈",
+        at: zf(5, "Gerai Buah"),
+        ic: "🎈",
+        ok: () => pl.y < 90,
+        f: () => {
+          zr();
+          place(18);
+          toast("Belon dipasang! 🎈 Sorok di hujung laluan & tunggu Cikgu!");
+        },
+      },
+    ],
+  },
+  {
+    no: "Babak 3: Level 15",
+    n: "Depan Pagar Rumah Cikgu",
+    p: 19,
+    ic: "🐭",
+    fc: "😩",
+    story:
+      "Akhirnya rumah Cikgu Salmah kelihatan! Dia dah penat, tapi satu lagi kejutan menanti di pintu pagar. Tikus mainan berbateri dari kotak buangan jiran siap bertugas!",
+    obj: "Ambil Tikus Mainan Berbateri di Kotak Buangan Jiran → letak di hadapan Pintu Pagar Rumah Cikgu → sorok & tunggu → saksikan Cikgu panjat pagar!",
+    gn: "PAGAR RUMAH CIKGU",
+    fn: "Taman Perumahan",
+    ln: "Depan Pagar Rumah Cikgu",
+    px: 450,
+    py: 620,
+    pa: -Math.PI / 2,
+    tx: 900,
+    ty: 340,
+    g: { x: 440, y: 195, w: 160, h: 50 },
+    ex: [500, 215],
+    fly: 1,
+    wp: [
+      [850, 340],
+      [600, 340],
+      [300, 340],
+      [100, 340],
+      [400, 300],
+      [800, 380],
+    ],
+    pk: [
+      [300, 620],
+      [800, 520],
+    ],
+    np: () => [
+      MZ(120, 300, "📱", [
+        [120, 300],
+        [300, 300],
+      ]),
+      GZ(880, 440, 0, "#6d4c41", "Pakcik Jiran"),
+    ],
+    s: [
+      {
+        l: "Ambil Tikus Mainan Berbateri",
+        at: zf(6, "Kotak Buangan Jiran"),
+        ic: "🐭",
+        f: () => zp("Tikus Mainan Berbateri", "🐭"),
+      },
+      {
+        l: "Letak tikus di hadapan Pintu Pagar",
+        at: zf(6, "Pintu Pagar Rumah Cikgu"),
+        ic: "🚪",
+        f: () => {
+          zr();
+          place(19);
+          toast("Tikus dilepaskan! 🐭 Sorok (Q) & tunggu Cikgu sampai!");
+        },
+      },
+    ],
+  },
+);
+
+/* ===== V10: AUTO-SAVE, KEDAI COINS, BABAK 4 KLINIK & SPA ===== */
+const SHI = [
+  { k: "k", n: "Kasut Ninja", ic: "👟", c: 250, d: "Berlari (Shift) menghasilkan 50% kurang bunyi bising." },
+  { k: "b", n: "Beg Ekstra Gadjet", ic: "🎒", c: 400, d: "Mulakan setiap level dengan 1 Jam Loceng tambahan percuma." },
+  { k: "r", n: "Radar Super", ic: "📡", c: 500, d: "Jarak pengesanan Hint (H) tahan 2 kali ganda lebih lama." },
+  { k: "f", n: "Kasut Roket", ic: "🚀", c: 350, d: "Bergerak 12% lebih laju (jalan & lari)." },
+  {
+    k: "d",
+    n: "Pelincir Senyap",
+    ic: "🛢️",
+    c: 300,
+    d: "Bunyi lari berkurang lagi 30%. Boleh digabung dengan Kasut Ninja.",
+  },
+  { k: "v", n: "Jubah Halimunan Mini", ic: "🧥", c: 450, d: "Mulakan setiap level dengan halimunan 4 saat." },
+  {
+    k: "i",
+    n: "Buku Hint Tambahan",
+    ic: "📘",
+    c: 300,
+    d: "Dapat 2 hint tambahan setiap level (digabung dengan Radar Super: maks 7).",
+  },
+  {
+    k: "n",
+    n: "Bekas Ikan Bilis",
+    ic: "🐟",
+    c: 200,
+    d: "Mulakan level dengan 1 Ikan Bilis untuk umpan kucing (bila ada kucing).",
+  },
+  { k: "t", n: "Jejak Coins", ic: "✨", c: 150, d: "Coins berkilau mengekori langkah awak. Hiasan sahaja." },
+  { k: "c", n: "Topi Kartun", ic: "🎩", c: 150, d: "Topi tinggi yang bergaya di atas kepala awak. Hiasan sahaja." },
+  { k: "a", n: "Aura Bercahaya", ic: "🔆", c: 200, d: "Lingkaran cahaya lembut di sekeliling awak. Hiasan sahaja." },
+  { k: "s", n: "Bunyi Syiling", ic: "🪙", c: 100, d: 'Bunyi "ting" ceria bila awak ambil barang atau gadget.' },
+  {
+    k: "j",
+    n: "Jam Loceng Berkembar",
+    ic: "⏰",
+    c: 300,
+    d: "Mula setiap level dengan 1 Jam Loceng percuma. Boleh gabung dengan Beg Ekstra.",
+  },
+  { k: "m", n: "Cermin Mata Kabur", ic: "👓", c: 500, d: "Jarak penglihatan Cikgu jadi 15% lebih pendek." },
+  { k: "p", n: "Jam Pasir Ajaib", ic: "⏳", c: 450, d: "Cikgu 10% lebih perlahan bila mengejar awak." },
+  {
+    k: "y",
+    n: "Nyawa Kedua",
+    ic: "💖",
+    c: 600,
+    d: "Sekali setiap level, terlepas bila ditangkap. Cikgu terkaku 3 saat.",
+  },
+  { k: "u", n: "Tabung Ayam", ic: "🐔", c: 500, d: "Dapat +10 coins tambahan setiap kali menang." },
+  { k: "h", n: "Mahkota Diraja", ic: "👑", c: 250, d: "Mahkota berkilat atas kepala. Hiasan sahaja." },
+];
+function shOn(k) {
+  return !!SH[k] && !(SH.off && SH.off[k]);
+}
+/* Dompet coins: e = jumlah diperoleh, s = jumlah dibelanjakan. Data lama ditukar sekali: 50 coins bagi setiap level yang pernah ditamatkan. */
+function dompet() {
+  if (!WAL) {
+    const J = (k, d) => {
+      try {
+        return JSON.parse(localStorage.getItem(k)) || d;
+      } catch (e) {
+        return d;
+      }
+    };
+    const n =
+      cdn.filter((x) => x).length +
+      (J("pcgXM", {}).d || []).filter((x) => x).length +
+      (J("pcg_konsert", []) || []).filter((x) => x > 0).length;
+    WAL = { e: n * 50 + (J("pcgDaily", {}).b | 0) * 10, s: 0 };
+  }
+  return WAL;
+}
+function bayar(n) {
+  dompet().e += n;
+  sv();
+}
+window.bayar = bayar;
+const stT = () => dompet().e,
+  stS = () => dompet().s,
+  stA = () => stT() - stS();
+let shMsg = { t: 0, s: "" };
+function buyS(i) {
+  const it = SHI[i];
+  if (!it) return;
+  shF = i;
+  if (SH[it.k]) {
+    SH.off = SH.off || {};
+    SH.off[it.k] = SH.off[it.k] ? 0 : 1;
+    sv();
+    ia();
+    tone(SH.off[it.k] ? 330 : 660, 0.09, "triangle", 0.15);
+    shMsg = {
+      t: 2.5,
+      s: it.n + " " + it.ic + ": " + (SH.off[it.k] ? "MATI ⚪ (kesan dimatikan)" : "AKTIF 🟢 (kesan dihidupkan)"),
+    };
+    return;
+  }
+  if (stA() < it.c) {
+    tone(120, 0.2, "square", 0.1);
+    shMsg = { t: 2.5, s: "Coins tak cukup! Perlu " + it.c + " 🪙 (ada " + stA() + ")" };
+    return;
+  }
+  dompet().s += it.c;
+  SH[it.k] = 1;
+  if (SH.off) SH.off[it.k] = 0;
+  sv();
+  ia();
+  [523, 659, 784].forEach((f, k) => setTimeout(() => tone(f, 0.15, "triangle", 0.2), k * 90));
+  shMsg = { t: 2.5, s: "Dibeli: " + it.n + " " + it.ic + " — kuasa kekal & disimpan!" };
+}
+function shopClick(x, y) {
+  ia();
+  if (x > 40 && x < 170 && y > 40 && y < 80) {
+    st = "menu";
+    return;
+  }
+  const pg = (shF / 6) | 0,
+    n = Math.ceil(SHI.length / 6);
+  if (y > 568 && y < 600) {
+    if (x > 60 && x < 200) {
+      shF = ((pg + n - 1) % n) * 6 + (shF % 6);
+      tone(660, 0.04, "square", 0.06);
+      return;
+    }
+    if (x > 800 && x < 940) {
+      shF = ((pg + 1) % n) * 6 + (shF % 6);
+      tone(660, 0.04, "square", 0.06);
+      return;
+    }
+  }
+  for (let j = 0; j < 6; j++) {
+    const x0 = 60 + (j % 3) * 300,
+      y0 = 202 + ((j / 3) | 0) * 170;
+    if (x > x0 && x < x0 + 280 && y > y0 && y < y0 + 160) {
+      buyS(pg * 6 + j);
+      return;
+    }
+  }
+}
+function shopBtn() {
+  rr(360, 568, 280, 44, "#f9a825");
+  X.strokeStyle = "#fff8";
+  X.lineWidth = 2;
+  X.strokeRect(360, 568, 280, 44);
+  txt("🛒 Kedai Coins  🪙" + stA(), W / 2, 597, 20, "#222");
+}
+function shopM() {
+  X.setTransform(1, 0, 0, 1, 0, 0);
+  bgFx();
+  txt("🛒 KEDAI COINS", W / 2, 92, 44, "#ffd54f");
+  rr(370, 112, 260, 40, "rgba(255,213,79,.2)");
+  txt("🪙 " + stA() + " coins tersedia", W / 2, 140, 20, "#fff");
+  txt(
+    "Terkumpul " + stT() + " 🪙 • Dibelanjakan " + stS() + " 🪙 • Kuasa kekal, disimpan automatik",
+    W / 2,
+    178,
+    14,
+    "#ffcc80",
+    "center",
+    "normal",
+  );
+  const pg = (shF / 6) | 0,
+    np = Math.ceil(SHI.length / 6);
+  for (let j = 0; j < 6; j++) {
+    const i = pg * 6 + j,
+      it = SHI[i];
+    if (!it) continue;
+    const x = 60 + (j % 3) * 300,
+      y = 202 + ((j / 3) | 0) * 170,
+      own = SH[it.k],
+      on = shOn(it.k),
+      can = stA() >= it.c;
+    rr(x, y, 280, 160, own ? (on ? "#1b5e3a" : "#3b3b3b") : "#2e3a59");
+    X.strokeStyle = own ? (on ? "#69f0ae" : "#9e9e9e") : can ? "#ffd54f" : "#555";
+    X.lineWidth = 3;
+    X.strokeRect(x, y, 280, 160);
+    X.font = "44px sans-serif";
+    X.textAlign = "center";
+    X.fillStyle = "#000";
+    X.fillText(it.ic, x + 44, y + 62);
+    txt(it.n, x + 175, y + 34, 15);
+    wrap(it.d, x + 82, y + 54, 190, 17, 12, "#cfd8dc");
+    rr(x + 20, y + 120, 240, 30, own ? (on ? "#388e3c" : "#616161") : can ? "#fbc02d" : "#555");
+    txt(
+      (own ? (on ? "🟢 AKTIF" : "⚪ MATI") : "BELI • " + it.c + " 🪙") + " [" + (j + 1) + "]",
+      x + 140,
+      y + 141,
+      14,
+      own || !can ? "#fff" : "#222",
+    );
+  }
+  const fj = shF % 6;
+  X.strokeStyle = "#ffeb3b";
+  X.lineWidth = 4;
+  X.strokeRect(57 + (fj % 3) * 300, 199 + ((fj / 3) | 0) * 170, 286, 166);
+  if (shMsg.t > 0) {
+    shMsg.t -= FDT;
+    txt(shMsg.s, W / 2, 558, 17, "#ffeb3b");
+  }
+  rr(60, 568, 140, 32, "rgba(255,255,255,.15)");
+  txt("◀ Halaman", 130, 590, 14);
+  rr(800, 568, 140, 32, "rgba(255,255,255,.15)");
+  txt("Halaman ▶", 870, 590, 14);
+  txt("Halaman " + (pg + 1) + "/" + np, W / 2, 590, 15, "#fff");
+  rr(40, 40, 130, 40, "rgba(255,255,255,.15)");
+  txt("◀ Menu", 105, 67, 18);
+  txt(
+    "← → ↑ ↓ pilih • Enter / 1-6: beli atau HIDUP/MATI kesan • Q/E tukar halaman • Esc kembali",
+    W / 2,
+    628,
+    13,
+    "#90a4ae",
+    "center",
+    "normal",
+  );
+  fsb();
+}
+
+const rfc = (i) => {
+  if (i == 20) {
+    for (let k = 0; k < 6; k++)
+      setTimeout(() => tone(1500 - k * 150 + (k % 2) * 200, 0.1, "triangle", 0.18, 800), k * 70);
+    nz(0.6, 0.2, 3000);
+  } else if (i == 21) {
+    tone(70, 1.6, "sawtooth", 0.25, 140);
+    for (let k = 0; k < 10; k++) setTimeout(() => tone(220 + (k % 2) * 60, 0.08, "square", 0.13, 200), k * 110);
+  } else if (i == 22) {
+    nz(1.4, 0.3, 2200);
+    tone(150, 1, "sawtooth", 0.15, 500);
+    setTimeout(() => tone(900, 0.4, "square", 0.15, 300), 500);
+  } else if (i == 23) {
+    nz(0.5, 0.4, 900);
+    tone(250, 0.7, "sawtooth", 0.25, 60);
+    setTimeout(() => tone(180, 0.5, "square", 0.2, 50), 300);
+  } else if (i == 24) {
+    [500, 420, 350, 260].forEach((f, k) => setTimeout(() => tone(f, 0.28, "sawtooth", 0.18, f * 0.9), k * 280));
+    setTimeout(() => {
+      tone(60, 0.6, "sine", 0.4, 35);
+      nz(0.5, 0.3, 500);
+    }, 1200);
+  }
+};
+
+FLN.push({
+  walls: [
+    [20, 40, 960, 12],
+    [20, 40, 12, 640],
+    [968, 40, 12, 640],
+    [20, 668, 420, 12],
+    [560, 668, 408, 12],
+    [240, 52, 12, 178],
+    [400, 52, 12, 178],
+    [640, 52, 12, 178],
+    [800, 52, 12, 178],
+    [32, 230, 88, 12],
+    [190, 230, 100, 12],
+    [360, 230, 130, 12],
+    [560, 230, 140, 12],
+    [770, 230, 80, 12],
+    [920, 230, 48, 12],
+    [720, 380, 248, 12],
+    [720, 392, 12, 188],
+  ].map(R),
+  doors: [],
+  rooms: [
+    [32, 52, 208, 178, "#e8f5e9", "PANTRI & DAPUR"],
+    [252, 52, 148, 178, "#eceff1", "STOR KLINIK"],
+    [412, 52, 228, 178, "#e3f2fd", "BILIK PEMERIKSAAN DOKTOR"],
+    [652, 52, 148, 178, "#fff3e0", "BILIK SAUNA & TERAPI"],
+    [812, 52, 156, 178, "#f3e5f5", "BILIK FISIOTERAPI"],
+    [32, 242, 936, 426, "#f5f7f8", "LOBI KLINIK"],
+    [32, 242, 468, 426, "#e0f2f1", "RUANG MENUNGGU"],
+    [512, 242, 456, 138, "#e8eaf6", "KAUNTER PENDAFTARAN"],
+    [732, 392, 236, 276, "#e0f7fa", "FARMASI"],
+  ],
+  F: mk([
+    [40, 60, 50, 70, "#dfe6ea", "Peti Sejuk Pantri"],
+    [100, 60, 130, 28, "#a0642d", "Kaunter Pantri"],
+    [50, 160, 60, 30, "#a0642d", "Meja Pantri", 1],
+    [190, 100, 40, 70, "#6d4c41", "Rak Dapur"],
+    [260, 60, 130, 24, "#6d4c41", "Rak Stor Klinik"],
+    [262, 140, 36, 40, "#c8a165", "Kotak Alat", 1],
+    [430, 80, 110, 44, "#b3e5fc", "Katil Pemeriksaan", 1],
+    [550, 66, 70, 30, "#8d5a2b", "Meja Doktor"],
+    [560, 104, 22, 14, "#ff7043", "Stetoskop Doktor"],
+    [660, 100, 34, 100, "#a0642d", "Bangku Sauna", 1],
+    [760, 100, 34, 100, "#a0642d", "Bangku Sauna", 1],
+    [705, 62, 50, 34, "#757575", "Batu Pemanas Sauna"],
+    [822, 60, 140, 24, "#546e7a", "Rak Pemberat"],
+    [900, 120, 60, 50, "#b3e5fc", "Katil Fisioterapi", 1],
+    [60, 300, 120, 26, "#1976d2", "Bangku Menunggu", 1],
+    [60, 380, 120, 26, "#1976d2", "Bangku Menunggu", 1],
+    [60, 460, 120, 26, "#1976d2", "Bangku Menunggu", 1],
+    [320, 380, 60, 60, "#8e24aa", "Kerusi Urut Elektrik"],
+    [388, 400, 22, 18, "#455a64", "Kotak Kawalan Kerusi Urut"],
+    [420, 400, 32, 32, "#2e7d32", "Pasu Besar", 1],
+    [440, 300, 28, 28, "#2e7d32", "Pasu", 1],
+    [520, 290, 200, 32, "#5d4037", "Kaunter Pendaftaran"],
+    [740, 330, 100, 24, "#80cbc4", "Rak Spa"],
+    [740, 410, 200, 30, "#a0642d", "Kaunter Farmasi"],
+    [850, 432, 20, 20, "#e53935", "Botol Sirap Ubat"],
+    [760, 500, 36, 44, "#cfd8dc", "Troli Ubat", 1],
+    [740, 640, 220, 22, "#6d4c41", "Rak Ubat"],
+    [590, 480, 80, 34, "#b0bec5", "Penimbang Berat Digital"],
+    [682, 540, 34, 34, "#2e7d32", "Pasu Besar", 1],
+  ]),
+});
+{
+  const f = FLN[7];
+  f.base = f.walls.concat(f.F);
+  f.F.forEach((o) => (o.c0 = o.c));
+  f.bl = new Uint8Array(GW * GH);
+  for (let j = 0; j < GH; j++)
+    for (let i = 0; i < GW; i++) {
+      const x = i * 10 + 5,
+        y = j * 10 + 5;
+      f.bl[j * GW + i] = f.base.some((r) => x > r.x - 9 && x < r.x + r.w + 9 && y > r.y - 9 && y < r.y + r.h + 9)
+        ? 1
+        : 0;
+    }
+}
+pranks.push(
+  T0("Ketulan Ais Beku", "🧊", { wx: 540, wy: 150, txt: "SEJUK MACAM KUTUB UTARA!! 🧊😱", em: "🥶", re: "🧊" }),
+  T0("Pemutar Skru", "🪛", { wx: 350, wy: 350, txt: "TOLONGGG HENTIKAN KERUSI NI!! 💺⚡", em: "🤪", re: "💺" }),
+  T0("Arang Panas & Minyak Angin Pedas", "🔥", {
+    wx: 730,
+    wy: 150,
+    txt: "PANASSS MATA AKU!! 🔥🥵",
+    em: "🥵",
+    re: "♨️",
+  }),
+  T0("Ekstrak Bawang Putih", "🧄", { wx: 855, wy: 475, txt: "UWEKKK RASA BAWANG MENTAH!! 🧄🤢", em: "🤢", re: "🧄" }),
+  T0("Pemberat Besi", "🏋️", { wx: 630, wy: 548, txt: "MUSTAHILLL!! ⚖️🤯", em: "🤯", re: "⚖️" }),
+);
+const CLX = {
+  gn: "PINTU UTAMA KLINIK",
+  fn: "Klinik",
+  ln: "Klinik & Spa Kesihatan",
+  px: 500,
+  py: 640,
+  pa: -Math.PI / 2,
+  tx: 260,
+  ty: 330,
+  g: { x: 440, y: 610, w: 120, h: 58 },
+  ex: [500, 655],
+  wp: [
+    [260, 330],
+    [140, 200],
+    [260, 330],
+    [330, 190],
+    [420, 330],
+    [520, 200],
+    [420, 330],
+    [640, 560],
+    [780, 290],
+    [850, 520],
+    [640, 330],
+    [730, 150],
+  ],
+  pk: [
+    [300, 470],
+    [480, 330],
+  ],
+  np: () => [
+    GZ(
+      620,
+      270,
+      [
+        [560, 270],
+        [700, 270],
+      ],
+      "#ec407a",
+      "Jururawat Aini",
+    ),
+    MZ(110, 344, "🤒"),
+    MZ(110, 424, "🤕"),
+    MZ(110, 504, "😷"),
+    MZ(260, 540, "🥴"),
+    MZ(780, 300, "📱", [
+      [780, 300],
+      [900, 300],
+    ]),
+  ],
+};
+const zc = (n) => zf(7, n);
+LV.push(
+  {
+    ...CLX,
+    no: "Babak 4: Level 16",
+    n: "Stetoskop Ais",
+    p: 20,
+    ic: "🩺",
+    fc: "😰",
+    story:
+      'Lepas lari ketakutan dalam Babak 3, tekanan darah Cikgu Salmah naik mendadak! Dia terus ke Klinik & Spa Kesihatan untuk rawatan. Doktor akan periksa dadanya... dengan stetoskop yang sangat "menyegarkan"!',
+    obj: "Ambil Ketulan Ais Beku di Peti Sejuk Pantri → letak pada Stetoskop Doktor di Bilik Pemeriksaan → sorok (Q) & tunggu Cikgu diperiksa → saksikan dia lari!",
+    s: [
+      {
+        l: "Ambil Ketulan Ais Beku",
+        at: zc("Peti Sejuk Pantri"),
+        ic: "🧊",
+        r: 34,
+        f: () => zp("Ketulan Ais Beku", "🧊"),
+      },
+      {
+        l: "Letak ais pada Stetoskop Doktor",
+        at: zc("Stetoskop Doktor"),
+        ic: "🩺",
+        r: 34,
+        f: () => {
+          zr();
+          place(20);
+          toast("Stetoskop dah sejuk beku! 🩺 Sorok (Q) & tunggu Cikgu diperiksa!");
+        },
+      },
+    ],
+  },
+  {
+    ...CLX,
+    tx: 140,
+    ty: 205,
+    no: "Babak 4: Level 17",
+    n: "Kerusi Urut Turbo",
+    p: 21,
+    ic: "💺",
+    fc: "😌",
+    story:
+      "Tekanan darah masih tinggi, jadi jururawat suruh Cikgu Salmah berehat di Ruang Menunggu. Kerusi urut elektrik itu nampak tenang... sampailah seseorang memutar skru kawalannya ke kelajuan maksimum!",
+    obj: "Ambil Pemutar Skru di Stor Klinik → ubah suai Kotak Kawalan Kerusi Urut Elektrik di Ruang Menunggu → sorok & tunggu Cikgu duduk → saksikan dia lari!",
+    s: [
+      { l: "Ambil Pemutar Skru", at: zc("Rak Stor Klinik"), ic: "🪛", r: 34, f: () => zp("Pemutar Skru", "🪛") },
+      {
+        l: "Ubah suai Kotak Kawalan Kerusi Urut",
+        at: zc("Kotak Kawalan Kerusi Urut"),
+        ic: "🎛️",
+        r: 34,
+        f: () => {
+          zr();
+          place(21);
+          toast("Kelajuan MAKSIMUM! 💺⚡ Sorok (Q) & tunggu Cikgu duduk!");
+        },
+      },
+    ],
+  },
+  {
+    ...CLX,
+    no: "Babak 4: Level 18",
+    n: "Sauna Gunung Berapi",
+    p: 22,
+    ic: "🔥",
+    fc: "😎",
+    story:
+      'Doktor cadangkan terapi sauna untuk menenangkan Cikgu Salmah. Sayangnya, batu pemanas itu akan terima "tambahan istimewa" — arang panas dan minyak angin pedas. Selamat datang ke Gunung Berapi!',
+    obj: "Ambil Arang Panas & Minyak Angin Pedas di Rak Spa → letak atas Batu Pemanas dalam Bilik Sauna → sorok & tunggu Cikgu masuk → saksikan dia melompat keluar!",
+    s: [
+      {
+        l: "Ambil Arang Panas & Minyak Angin Pedas",
+        at: zc("Rak Spa"),
+        ic: "🔥",
+        r: 34,
+        f: () => zp("Arang Panas & Minyak Angin Pedas", "🔥"),
+      },
+      {
+        l: "Letak di atas Batu Pemanas Sauna",
+        at: zc("Batu Pemanas Sauna"),
+        ic: "♨️",
+        r: 34,
+        f: () => {
+          zr();
+          place(22);
+          toast("Batu pemanas jadi gunung berapi! 🔥 Sorok (Q) & tunggu Cikgu masuk!");
+        },
+      },
+    ],
+  },
+  {
+    ...CLX,
+    no: "Babak 4: Level 19",
+    n: "Ubat Batuk Bawang",
+    p: 23,
+    ic: "🧄",
+    fc: "🤧",
+    story:
+      "Cikgu Salmah terbatuk-batuk lepas sauna lalu ke Farmasi untuk sirap ubat batuk. Kalau label botol itu ditukar dengan ekstrak bawang putih mentah... itu bukan rasa strawberi!",
+    obj: "Ambil Ekstrak Bawang Putih di Rak Dapur (pantri) → tukar label Botol Sirap Ubat di Kaunter Farmasi → sorok & tunggu Cikgu minum → saksikan dia tersembur!",
+    s: [
+      {
+        l: "Ambil Ekstrak Bawang Putih",
+        at: zc("Rak Dapur"),
+        ic: "🧄",
+        r: 34,
+        f: () => zp("Ekstrak Bawang Putih", "🧄"),
+      },
+      {
+        l: "Tukar label Botol Sirap Ubat",
+        at: zc("Botol Sirap Ubat"),
+        ic: "🧴",
+        r: 34,
+        f: () => {
+          zr();
+          place(23);
+          toast("Label ditukar! 🧄 Sorok (Q) & tunggu Cikgu minum sesudu!");
+        },
+      },
+    ],
+  },
+  {
+    ...CLX,
+    no: "Babak 4: Level 20",
+    n: "Penimbang Berat Rosak",
+    p: 24,
+    ic: "⚖️",
+    fc: "😤",
+    story:
+      "Penutup Babak 4! Sebelum pulang, Cikgu Salmah mahu menimbang berat badan dengan bangga. Sebuah pemberat besi di bawah pelapik penimbang digital akan beri dia nombor yang langsung tak masuk akal!",
+    obj: "Ambil Pemberat Besi di Rak Pemberat (Bilik Fisioterapi) → sorok bawah pelapik Penimbang Berat Digital → sorok & tunggu Cikgu menimbang → saksikan dia pengsan & lari!",
+    s: [
+      { l: "Ambil Pemberat Besi", at: zc("Rak Pemberat"), ic: "🏋️", r: 34, f: () => zp("Pemberat Besi", "🏋️") },
+      {
+        l: "Sorok bawah pelapik Penimbang",
+        at: zc("Penimbang Berat Digital"),
+        ic: "⚖️",
+        r: 34,
+        f: () => {
+          zr();
+          place(24);
+          toast("Pemberat tersorok! ⚖️ Sorok (Q) & tunggu Cikgu menimbang!");
+        },
+      },
+    ],
+  },
+);
+function drawCL() {
+  const E = (t, x, y, z) => {
+      X.font = (z || 20) + "px sans-serif";
+      X.textAlign = "center";
+      X.fillStyle = "#000";
+      X.fillText(t, x, y);
+    },
+    a = (n) => zc(n),
+    P = pranks;
+  let o = a("Stetoskop Doktor");
+  E("🩺", o.x + o.w / 2, o.y + o.h, 16);
+  o = a("Peti Sejuk Pantri");
+  E("🧊", o.x + o.w / 2, o.y + o.h / 2 + 8, 22);
+  o = a("Kerusi Urut Elektrik");
+  E("💺", o.x + o.w / 2, o.y + o.h / 2 + 12, 36);
+  if (P[21].set && !P[21].done) {
+    X.fillStyle = "rgba(255,235,59,.8)";
+    E("⚡", o.x + 8, o.y + 10 + Math.sin(fx * 30) * 4, 16);
+    E("⚡", o.x + o.w - 8, o.y + 10 + Math.cos(fx * 30) * 4, 16);
+  }
+  o = a("Botol Sirap Ubat");
+  E("🧴", o.x + o.w / 2, o.y + o.h, 16);
+  o = a("Rak Spa");
+  E("🧖", o.x + 14, o.y + 18, 18);
+  E("🕯️", o.x + o.w - 14, o.y + 18, 16);
+  o = a("Rak Pemberat");
+  E("🏋️", o.x + o.w - 16, o.y + 20, 18);
+  o = a("Penimbang Berat Digital");
+  rr(o.x + 10, o.y + 5, o.w - 20, o.h - 12, "#0d2a1a");
+  txt(
+    P[24].done ? "999 KG!" : P[24].set ? "62.5 KG" : "62.5 KG",
+    o.x + o.w / 2,
+    o.y + o.h / 2 + 3,
+    11,
+    P[24].done ? "#ff5252" : "#69f0ae",
+  );
+  o = a("Batu Pemanas Sauna");
+  if (P[22].set) {
+    for (let i = 0; i < 5; i++) E("♨️", o.x + 8 + i * 9, o.y - 4 - ((fx * 30 + i * 9) % 34), 14);
+  }
+  o = a("Kaunter Pendaftaran");
+  E("💻", o.x + 30, o.y + 16, 16);
+  E("📋", o.x + o.w - 30, o.y + 16, 16);
+  o = a("Katil Pemeriksaan");
+  E("🛏️", o.x + o.w / 2, o.y + o.h - 6, 20);
+}
+
+/* ===== V9.1: SETTING & MENU UTAMA ===== */
+let setRet = "menu",
+  setSel = 0;
+function setAct(i) {
+  const f = [
+    togM,
+    () => {
+      muted = !muted;
+    },
+    () => {
+      dif = (dif + 1) % 3;
+    },
+    () => {
+      cam = (cam + 1) % 2;
+    },
+    togC,
+    fs,
+    () => {
+      st = setRet;
+    },
+    () => {
+      st = "menu";
+    },
+  ][i];
+  if (f) f();
+}
+function setM() {
+  X.setTransform(1, 0, 0, 1, 0, 0);
+  bgFx();
+  txt("⚙ SETTING", W / 2, 90, 44, "#ffd54f");
+  const Rw = [
+    ["🎵 Muzik latar", musicOn ? "HIDUP" : "MATI", musicOn],
+    ["🔊 Kesan bunyi (SFX)", muted ? "MATI" : "HIDUP", !muted],
+    ["😈 Tahap kesukaran", DF[dif].n, 1],
+    ["🎥 Kamera", ["Pandangan Penuh", "Ikut Pemain", "Orang Pertama"][cam], 1],
+    ["👁️ Skrin bersih", cln ? "HIDUP" : "MATI", cln],
+    ["⤢ Skrin penuh", "TUKAR", 1],
+  ];
+  Rw.forEach((r, i) => {
+    const y = 130 + i * 64;
+    rr(180, y, 640, 52, i == setSel ? "rgba(255,213,79,.35)" : "rgba(255,255,255,.1)");
+    txt(r[0], 210, y + 34, 20, "#fff", "left", "normal");
+    rr(600, y + 6, 200, 40, r[2] ? "#43a047" : "#c62828");
+    txt(r[1], 700, y + 34, 18);
+  });
+  rr(250, 540, 230, 54, "#1565c0");
+  txt("◀ KEMBALI", 365, 575, 22);
+  rr(520, 540, 230, 54, "#6a1b9a");
+  txt("🏠 MENU UTAMA", 635, 575, 22);
+  rr(770, 540, 200, 54, "#00695c");
+  txt("💾 DATA", 870, 575, 20);
+  txt(
+    "↑↓ pilih • Enter/←→ tukar • Esc atau O: kembali • Backspace: Menu • D: Data",
+    W / 2,
+    640,
+    14,
+    "#90a4ae",
+    "center",
+    "normal",
+  );
+}
+function setClick(x, y) {
+  ia();
+  for (let i = 0; i < 6; i++) {
+    const ry = 130 + i * 64;
+    if (x > 600 && x < 800 && y > ry + 6 && y < ry + 46) {
+      setSel = i;
+      setAct(i);
+      return;
+    }
+  }
+  if (y > 540 && y < 594) {
+    if (x > 250 && x < 480) st = setRet;
+    else if (x > 520 && x < 750) st = "menu";
+    else if (x > 770 && x < 970) {
+      datRet = "set";
+      st = "dat";
+    }
+  }
+}
+function pauseUI() {
+  [
+    ["▶ SAMBUNG (P / Esc)", 80, "#43a047"],
+    ["🔄 ULANG (R)", 290, "#ef6c00"],
+    ["⚙ SETTING (O)", 500, "#5e35b1"],
+    ["🏠 MENU (Backspace)", 710, "#c62828"],
+  ].forEach((b) => {
+    rr(b[1], 400, 200, 54, b[2]);
+    txt(b[0], b[1] + 100, 434, 18);
+  });
+  txt(
+    "Enter / Esc / P: sambung • O: Setting • Backspace: Menu • R: ulang level • 🖱️ klik: sambung",
+    W / 2,
+    492,
+    14,
+    "#b0bec5",
+    "center",
+    "normal",
+  );
+}
+function pauseClick(x, y) {
+  if (y < 400 || y > 454) return false;
+  if (x > 80 && x < 280) {
+    st = "play";
+    return true;
+  }
+  if (x > 290 && x < 490) {
+    startLevel(lv);
+    return true;
+  }
+  if (x > 500 && x < 700) {
+    setRet = "pause";
+    st = "set";
+    return true;
+  }
+  if (x > 710 && x < 910) {
+    st = "menu";
+    return true;
+  }
+  return false;
+}
+
+/* ===== V9.3: HALIMUNAN ===== */
+let ivCd = 0;
+function inv() {
+  if (st != "play" || pl.hid || pl.iv > 0) return;
+  if (ivCd > 0) {
+    toast("Halimunan sedang sejuk " + Math.ceil(ivCd) + "s ⏳");
+    return;
+  }
+  pl.iv = 12;
+  ivCd = 40;
+  tone(400, 0.5, "sine", 0.2, 1200);
+  toast("👻 HALIMUNAN 12 saat! Cikgu & NPC tak nampak dan tak dengar awak!");
+}
+/* ===== V9.4: BAYANG PANDUAN ===== */
+let shd = null,
+  shCd = 0;
+function shadowOn() {
+  if (st != "play" || pl.hid) return;
+  if (shd) {
+    shd = null;
+    toast("🫥 Bayang dimatikan");
+    return;
+  }
+  if (shCd > 0) {
+    toast("Bayang sedang sejuk " + Math.ceil(shCd) + "s ⏳");
+    return;
+  }
+  shd = { x: pl.x, y: pl.y, f: pl.fl, t: 45, pth: [], rp: 0, a: pl.dir || 0 };
+  shCd = 50;
+  tone(300, 0.5, "sine", 0.15, 700);
+  toast("🫥 BAYANG PANDUAN 45 saat! Ikut bayang itu ke destinasi");
+}
+function updShadow(dt) {
+  shCd = Math.max(0, shCd - dt);
+  if (!shd) return;
+  const h = shd;
+  h.t -= dt;
+  if (h.t <= 0) {
+    shd = null;
+    toast("Bayang hilang... 🫥");
+    return;
+  }
+  if (pl.fl != h.f) {
+    h.f = pl.fl;
+    h.x = pl.x;
+    h.y = pl.y;
+    h.pth = [];
+    h.rp = 0;
+  }
+  h.rp -= dt;
+  if (h.rp <= 0) {
+    h.rp = 0.6;
+    const g = tgt();
+    h.pth = path(h.x, h.y, g.x, g.y);
+  }
+  if (h.pth.length && D(pl.x - h.x, pl.y - h.y) < 120) {
+    const n = h.pth[0],
+      dx = n.x - h.x,
+      dy = n.y - h.y,
+      dd = D(dx, dy);
+    if (dd < 3) h.pth.shift();
+    else {
+      const m = Math.min(dd, 82 * dt);
+      h.x += (dx / dd) * m;
+      h.y += (dy / dd) * m;
+      h.a = Math.atan2(dy, dx);
+    }
+  }
+}
+function drawShd() {
+  const h = shd;
+  if (!h || h.f != pl.fl) return;
+  X.save();
+  X.setLineDash([3, 7]);
+  X.strokeStyle = "rgba(144,202,249,.5)";
+  X.lineWidth = 2;
+  X.beginPath();
+  X.moveTo(h.x, h.y);
+  h.pth.slice(0, 9).forEach((p) => X.lineTo(p.x, p.y));
+  X.stroke();
+  X.setLineDash([]);
+  X.translate(h.x, h.y);
+  X.globalAlpha = 0.55 + 0.15 * Math.sin(fx * 6);
+  X.fillStyle = "rgba(0,0,0,.35)";
+  X.beginPath();
+  X.ellipse(3, 5, 11, 8, 0, 0, 7);
+  X.fill();
+  X.rotate(h.a);
+  X.shadowColor = "#90caf9";
+  X.shadowBlur = 12;
+  X.fillStyle = "#1a1f3d";
+  X.beginPath();
+  X.arc(0, 0, 9, 0, 7);
+  X.fill();
+  X.beginPath();
+  X.arc(1, 0, 6.5, 0, 7);
+  X.fillStyle = "#303a7a";
+  X.fill();
+  X.restore();
+  txt("🫥", h.x, h.y - 16, 16);
+}
