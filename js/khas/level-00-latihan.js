@@ -334,3 +334,47 @@
     } else clearInterval(iv);
   }, 400);
 })();
+
+/* ===== Butang rahsia (phone sahaja): tekan & tahan emoji setan di kiri tajuk menu utama selama 3 saat ===== */
+(() => {
+  if (!matchMedia("(pointer:coarse)").matches) return;
+  let tm = 0,
+    id = null,
+    x0 = 0,
+    y0 = 0;
+  const batal = () => {
+    clearTimeout(tm);
+    id = null;
+  };
+  addEventListener(
+    "pointerdown",
+    (e) => {
+      batal();
+      if (e.__rp || e.target !== C || st != "menu" || window.WNOPEN) return;
+      const r = C.getBoundingClientRect(),
+        x = ((e.clientX - r.left) * W) / r.width,
+        y = ((e.clientY - r.top) * H) / r.height;
+      if (Math.hypot(x - 126, y - 125) > 38) return;
+      id = e.pointerId;
+      x0 = e.clientX;
+      y0 = e.clientY;
+      tm = setTimeout(() => {
+        id = null;
+        if (st != "menu" || window.WNOPEN) return;
+        if (navigator.vibrate) navigator.vibrate(80);
+        TUT_start();
+      }, 3000);
+    },
+    true,
+  );
+  addEventListener(
+    "pointermove",
+    (e) => {
+      if (e.pointerId === id && Math.hypot(e.clientX - x0, e.clientY - y0) > 25) batal();
+    },
+    true,
+  );
+  addEventListener("pointerup", batal, true);
+  addEventListener("pointercancel", batal, true);
+  C.addEventListener("contextmenu", (e) => e.preventDefault());
+})();
