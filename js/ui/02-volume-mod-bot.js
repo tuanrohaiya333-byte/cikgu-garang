@@ -513,16 +513,14 @@ function kbB(t, x, y, al) {
     h = 17,
     bx = Math.round(al == "r" ? x - w : al == "c" ? x - w / 2 : x),
     by = Math.round(y);
-  X.shadowColor = "rgba(0,0,0,.55)";
-  X.shadowBlur = 4;
-  X.shadowOffsetY = 2;
+  X.fillStyle = "rgba(0,0,0,.3)";
+  X.beginPath();
+  rrp(bx, by + 3.5, w, h, 5);
+  X.fill();
   X.fillStyle = "#8a6a00";
   X.beginPath();
   rrp(bx, by + 2, w, h, 5);
   X.fill();
-  X.shadowColor = "transparent";
-  X.shadowBlur = 0;
-  X.shadowOffsetY = 0;
   const g = X.createLinearGradient(0, by, 0, by + h);
   g.addColorStop(0, "#fffbe6");
   g.addColorStop(1, "#ffd54f");

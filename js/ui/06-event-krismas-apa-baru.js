@@ -2,16 +2,13 @@
 (() => {
   /* Edit senarai ini bila ada kemas kini baru. Naikkan "ver" supaya popup muncul sekali lagi. */
   const WN = {
-    ver: "23.3",
-    tajuk: "Apa Baru dalam v23.3",
+    ver: "23.4",
+    tajuk: "Apa Baru dalam v23.4",
     item: [
-      "🏠 Babak Khas siap sepenuhnya: Rumah Cikgu Salmah dengan 15 level, lengkap dengan cutscene permulaan.",
-      "🏆 13 pencapaian baharu (Babak Khas, level & coins), dan senarai pencapaian kini boleh diskrol.",
-      "🎓 Latihan baharu untuk pemain baru (sekali sahaja) dengan lagu chiptune sendiri.",
-      "⏺ Rakaman level kini pilihan: guna butang Rakam di skrin pilih level, tidak lagi automatik.",
-      "🐢 Dibaiki: Cikgu tidak lagi kekal laju (Mimpi Ngeri) selepas main level Advance Tambahan.",
-      "🚪 Dibaiki: kadang-kadang tertolak ke tepi bila dekat pintu tertutup, dan mesej tertolak dibuang.",
-      "📱 Telefon: pencapaian boleh diskrol dan butang kawalan tidak lagi tertayang di skrin pencapaian.",
+      "⚡ Game lebih ringan: lantai, bilik dan perabot kini disimpan sekali sahaja (cache), jadi CPU/GPU lebih jimat.",
+      "✨ Butang dan lencana kekunci dilukis tanpa kesan bayang yang berat, lebih lancar di Chromebook dan telefon.",
+      "🔋 Bateri telefon dan kipas Chromebook lebih tenang bila bermain.",
+      "🏠 Babak Khas, pencapaian, Latihan dan pilihan Rakam kekal seperti v23.3.",
     ],
   };
   window.WN_open = () => wn;
