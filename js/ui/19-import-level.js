@@ -154,8 +154,7 @@
       "position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(420px,90vw);box-sizing:border-box;background:#1b2140;border:3px solid #ffd54f;border-radius:14px;padding:14px;z-index:99;color:#fff;font:15px sans-serif;box-shadow:0 8px 40px #000a;text-align:center";
     const b = 'style="display:block;width:100%;margin:8px 0 0;padding:10px;border-radius:8px;border:0;font:bold 14px sans-serif"';
     d.innerHTML =
-      "<b>📥 Import Level</b><button id=xl1 " + b + ">📼 Main: Episod Yang Hilang</button><button id=xl4 " + b +
-      ">🧴 Main: Iklan Syampu 1996</button><button id=xl2 " + b +
+      "<b>📥 Import Level</b><button id=xl2 " + b +
       ">📂 Pilih fail .json</button><button id=xl3 " + b + ">✖ Tutup</button><input id=xlf type=file accept=.json,application/json hidden><p id=xlm></p>";
     document.body.appendChild(d);
     ["keydown", "pointerdown"].forEach((n) => d.addEventListener(n, (e) => e.stopPropagation()));
@@ -168,14 +167,6 @@
           g("xlm").textContent = "❌ Gagal: fail tiada atau format tidak sah";
         }
       };
-    const ambil = (nama) => () =>
-      cuba(async () => {
-        const r = await fetch("levels/" + nama + ".json");
-        if (!r.ok) throw 0;
-        return r.text();
-      });
-    g("xl1").onclick = ambil("episod-hilang");
-    g("xl4").onclick = ambil("iklan-syampu");
     g("xl2").onclick = () => g("xlf").click();
     g("xlf").onchange = (e) => {
       const f = e.target.files[0];
