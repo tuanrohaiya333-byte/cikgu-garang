@@ -59,6 +59,13 @@ const GZ = (x, y, r, c, nm) => ({
   w: !!r,
   h: "#9e9e9e",
 });
+/* Reaksi Cikgu dah nak habis? Balik ronda dan menangkan level. Pulangkan true kalau ya. */
+function habisReaksi() {
+  if (T.st != "reaksi" || !(T.rt <= 0.25)) return false;
+  T.st = "patrol";
+  winG();
+  return true;
+}
 function winG() {
   if (st != "play") return;
   st = "win";
