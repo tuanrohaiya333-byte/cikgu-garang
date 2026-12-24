@@ -627,13 +627,19 @@ let rr0 = (x, y, w, h, c) => {
   X.fillStyle = c;
   if (w >= 60 && w <= 420 && h >= 30 && h <= 80 && typeof c == "string" && c[0] == "#") {
     X.save();
-    X.shadowColor = "rgba(0,0,0,.35)";
-    X.shadowBlur = 8;
-    X.shadowOffsetY = 3;
+    /* bayang murah (tanpa shadowBlur yang berat pada CPU/Chromebook) */
+    X.fillStyle = "rgba(0,0,0,.13)";
+    X.beginPath();
+    rrp(x - 1.5, y + 1.5, w + 3, h + 4.5, 13);
+    X.fill();
+    X.fillStyle = "rgba(0,0,0,.2)";
+    X.beginPath();
+    rrp(x, y + 3, w, h, 12);
+    X.fill();
+    X.fillStyle = c;
     X.beginPath();
     rrp(x, y, w, h, 12);
     X.fill();
-    X.shadowColor = "transparent";
     const g = X.createLinearGradient(0, y, 0, y + h);
     g.addColorStop(0, "rgba(255,255,255,.28)");
     g.addColorStop(0.5, "rgba(255,255,255,.04)");
@@ -1022,10 +1028,12 @@ function drawTop() {
   setF(pl.fl);
   X.setTransform(1, 0, 0, 1, 0, 0);
   X.clearRect(0, 0, W, H);
+  if (window.FLg) FLg.prep();
   X.save();
   X.translate((Math.random() - 0.5) * shk * 2, (Math.random() - 0.5) * shk * 2);
   camB();
   if (window.RHc && RHc.on()) RHc.blit();
+  else if (window.FLg && FLg.on()) FLg.blitA();
   else {
     rr(-20, -20, W + 40, H + 40, pl.fl ? "#39424f" : "#4e9a4a");
     if (!pl.fl) {
@@ -1077,7 +1085,8 @@ function drawTop() {
   if (!pl.fl && lv < 5) rr(140, 410, 200, 80, "rgba(192,57,43,.35)");
   drawFP();
   if (window.RHcarp) RHcarp();
-  if (!(window.RHc && RHc.on()))
+  if (!(window.RHc && RHc.on()) && window.FLg && FLg.ok()) FLg.blitB();
+  else if (!(window.RHc && RHc.on()))
     F.forEach((f) => {
       rr(f.x + 4, f.y + 4, f.w, f.h, "rgba(0,0,0,.3)");
       rr(f.x, f.y, f.w, f.h, f.c);
