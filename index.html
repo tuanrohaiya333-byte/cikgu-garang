@@ -53,17 +53,33 @@ const cvList=()=>{const all=(window.__bp&&__bp.list)||[],L=all.slice(typeof st!=
 const modal=()=>{const t=document.elementFromPoint(innerWidth/2,innerHeight/2);return!!t&&t.id!='c'&&t!==document.body&&t!==document.documentElement&&!t.closest('#tc')};
 const clear=()=>{if(KB.el){KB.el.style.outline=KB.el.__ol||'';KB.el=null}KB.key=null};
 KB.clear=clear;
+const pilih=b=>{clear();KB.el=b;b.__ol=b.style.outline;b.style.outline='4px solid #ffeb3b';b.scrollIntoView({block:'nearest'})};
+/* anak panah ikut arah sebenar (grid kad), bukan turutan */
+const arah=(dl,k)=>{const c=b=>{const r=b.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]},[x,y]=c(KB.el),h=k=='ArrowLeft'||k=='ArrowRight',d=k=='ArrowRight'||k=='ArrowDown'?1:-1;let best=null,m=1e9;
+ for(const b of dl){if(b===KB.el)continue;const[a,z]=c(b),maju=(h?a-x:z-y)*d;if(maju<8)continue;const v=maju+Math.abs(h?z-y:a-x)*(h?4:2);if(v<m){m=v;best=b}}
+ return best||dl[(dl.indexOf(KB.el)+d+dl.length)%dl.length]};
+/* lepas menu dilukis semula (cth tab Advance), fokus kekal pada butang sama */
+const tekan=b=>{const t=b.textContent,ds=JSON.stringify(b.dataset);clear();b.click();setTimeout(()=>{if(b.isConnected)return;const n=domList().find(q=>q.textContent===t&&JSON.stringify(q.dataset)===ds)||domList().find(q=>JSON.stringify(q.dataset)===ds&&ds!='{}');if(n)pilih(n)},60)};
+/* PC Cikgu: Shift+anak panah = seret tetingkap, Esc = tutup tetingkap; PageUp/Down = skrol menu */
+const pcKeys=e=>{const pc=document.getElementById('pc');if(!pc||pc.style.display!='block')return false;
+ const w=[...document.querySelectorAll('.pcW')].sort((a,b)=>(+b.style.zIndex||0)-(+a.style.zIndex||0))[0];if(!w)return false;
+ if(e.key=='Escape'){w.remove();return true}
+ const m=e.shiftKey&&{ArrowLeft:[-30,0],ArrowRight:[30,0],ArrowUp:[0,-30],ArrowDown:[0,30]}[e.key];if(!m)return false;
+ w.style.left=Math.max(-200,Math.min(innerWidth-60,w.offsetLeft+m[0]))+'px';w.style.top=Math.max(0,Math.min(innerHeight-100,w.offsetTop+m[1]))+'px';return true};
+const skrol=k=>{const d={PageDown:.8,PageUp:-.8,End:99,Home:-99}[k];if(!d)return false;let t=document.elementFromPoint(innerWidth/2,innerHeight/2);
+ while(t&&!(t.scrollHeight>t.clientHeight+4&&/auto|scroll/.test(getComputedStyle(t).overflowY)))t=t.parentElement;if(!t)return false;t.scrollBy(0,d*t.clientHeight);return true};
 const tapC=(x,y)=>{const C=document.getElementById('c'),r=C.getBoundingClientRect(),o={clientX:r.left+x*r.width/C.width,clientY:r.top+y*r.height/C.height,button:0,pointerId:1,pointerType:'mouse',isPrimary:true,bubbles:true,cancelable:true},d=new PointerEvent('pointerdown',o),u=new PointerEvent('pointerup',o);d.__rp=u.__rp=1;C.dispatchEvent(d);C.dispatchEvent(u)};
 addEventListener('keydown',e=>{if(e.__bot||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key,eat=()=>{e.preventDefault();e.stopImmediatePropagation()};
  if(inp())return;
+ if(pcKeys(e)||(modal()&&skrol(k)))return eat();
  const dl=domList(),isModal=modal(),playing=typeof st!='undefined'&&st=='play'&&!isModal&&!(window.RH_OUT&&window.RH_OUT());
  if(KB.el&&!dl.includes(KB.el))clear();
  const arrow={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[k];
  if(playing)return clear();
  /* menu HTML (Konsert, Lagu, Level Tambahan, PC Cikgu): Tab atau anak panah */
  if(isModal&&window.CR_playing&&window.CR_playing())return;
- if(dl.length&&(k=='Tab'||(isModal&&arrow))){eat();const d=k=='Tab'?(e.shiftKey?-1:1):arrow;let i=dl.indexOf(KB.el);i=i<0?(d>0?0:dl.length-1):(i+d+dl.length)%dl.length;clear();const b=KB.el=dl[i];b.__ol=b.style.outline;b.style.outline='4px solid #ffeb3b';b.scrollIntoView({block:'nearest'});return}
- if(KB.el&&(k=='Enter'||k==' ')){eat();if(!e.repeat){const b=KB.el;clear();b.click()}return}
+ if(dl.length&&(k=='Tab'||(isModal&&arrow))){eat();const d=k=='Tab'?(e.shiftKey?-1:1):arrow;let i=dl.indexOf(KB.el);pilih(k!='Tab'&&i>=0?arah(dl,k):dl[i<0?(d>0?0:dl.length-1):(i+d+dl.length)%dl.length]);return}
+ if(KB.el&&(k=='Enter'||k==' ')){eat();if(!e.repeat)tekan(KB.el);return}
  if(isModal){if(k=='Enter'||k==' ')return;return}
  /* skrin kanvas */
  if(k=='Tab'){const L=cvList();if(!L.length)return;eat();let i=L.findIndex(b=>b.l===KB.key);const d=e.shiftKey?-1:1;i=i<0?(d>0?0:L.length-1):(i+d+L.length)%L.length;KB.key=L[i].l;return}
@@ -375,7 +391,7 @@ if(st=='edit'){edFrame()}else if(st=='menu'||st=='sel'||st=='brief'||st=='shop')
 else if(st=='set'){draw();setM()}else if(st=='dat'){draw();datM()}else{shk=Math.max(0,shk-dt*28);if(st=='play')update(dt);Math.random=_R;draw();
 if(st=='pause'){over('JEDA','#fff',['Tekan P atau ketik skrin untuk sambung','R: Ulang semula']);pauseUI()}
 if(st=='lose')over(lv>=36&&lv<=37?'TAMAT! ⏰':(ALT?'TERLALU KENYANG & TERHARU! 💖':'KANTOI! 😱'),(ALT?'#ff80ab':'#ff5252'),lv>=36&&lv<=37?[mdLoseTxt(),LN(lv)+': '+LV[lv].n,'','Tekan R / Enter atau ketik skrin untuk cuba lagi']:[(ALT?'Cikgu Salmah: "Nah, makan kuih karipap ni lagi, sayang! 🥟💖"':loseQ()),LN(lv)+': '+LV[lv].n,'','Tekan R / Enter atau ketik skrin untuk cuba lagi']);
-if(st=='win'&&lv==61)drawEnding();else if(st=='win')over('TAHNIAH! 🎉','#69f0ae',[...(lv==36?[LN(lv)+': '+LV[lv].n+' tamat!','Semua pelajar nakal berjaya ditangkap!']:[LN(lv)+': '+LV[lv].n+' tamat! '+(window.BKX&&BKX[lv]?BKX[lv].win:lv==73?'Cikgu Salmah dah kena perangkap!':lv==74?'Cikgu Salmah dah kena prank cereal!':lv==75?'TV Cikgu Salmah dah kena!':lv==76?'Baju party Cikgu Salmah dah kena!':lv>=15&&!XM()?'Cikgu lari lintang-pukang!':'Kamu lolos ikut pintu pagar!')+' 🏃‍♂️💨']),'Masa: '+tmf()+'  |  Dikesan Cikgu: '+det+' kali  |  Tahap: '+DF[dif].n,(lv==4?'   🔓 BABAK 2 & Babak 2.25/2.5 dibuka!':lv==34?'   🔓 BABAK 7: Kem Kadet dibuka!':lv==45?'   🏆 BABAK 7 tamat — 🔓 Babak 8: Muzium & Zoo dibuka!':lv==50?'   🏆 BABAK 8 tamat — 🔓 Babak 9: Peperiksaan dibuka!':lv==55?'   🏆 BABAK 9 tamat — 🔓 Babak 10: Majlis Anugerah dibuka!':lv==60?(OK(61)?'   🏆 BABAK 10 tamat — 🔓 LEVEL BONUS 51 dibuka!':'   🏆 BABAK 10 tamat — Tamatkan Level Rahsia 1998 untuk buka Bonus 51!'):!LAST()?'   🔓 '+LN(lv+1)+' dibuka!':(XM()?'   🎄 Selamat Hari Krismas! Misi tamat!':lv>=35&&lv<=40?'   🎮 Berjaya — tahniah!':'   🏆 Semua level tamat!')),'Enter / ketik: '+(!LAST()?'Level Seterusnya':'Pilih Level')+'  |  R: Ulang  |  Esc: Pilih Level'])}
+if(st=='win'&&lv==61)drawEnding();else if(st=='win')over('TAHNIAH! 🎉','#69f0ae',[...(lv==36?[LN(lv)+': '+LV[lv].n+' tamat!','Semua pelajar nakal berjaya ditangkap!']:[LN(lv)+': '+LV[lv].n+' tamat! '+(window.BKX&&BKX[lv]&&BKX[lv].win?BKX[lv].win:lv==73?'Cikgu Salmah dah kena perangkap!':lv==74?'Cikgu Salmah dah kena prank cereal!':lv==75?'TV Cikgu Salmah dah kena!':lv==76?'Baju party Cikgu Salmah dah kena!':lv>=15&&!XM()?'Cikgu lari lintang-pukang!':'Kamu lolos ikut pintu pagar!')+' 🏃‍♂️💨']),'Masa: '+tmf()+'  |  Dikesan Cikgu: '+det+' kali  |  Tahap: '+DF[dif].n,(lv==4?'   🔓 BABAK 2 & Babak 2.25/2.5 dibuka!':lv==34?'   🔓 BABAK 7: Kem Kadet dibuka!':lv==45?'   🏆 BABAK 7 tamat — 🔓 Babak 8: Muzium & Zoo dibuka!':lv==50?'   🏆 BABAK 8 tamat — 🔓 Babak 9: Peperiksaan dibuka!':lv==55?'   🏆 BABAK 9 tamat — 🔓 Babak 10: Majlis Anugerah dibuka!':lv==60?(OK(61)?'   🏆 BABAK 10 tamat — 🔓 LEVEL BONUS 51 dibuka!':'   🏆 BABAK 10 tamat — Tamatkan Level Rahsia 1998 untuk buka Bonus 51!'):!LAST()?'   🔓 '+LN(lv+1)+' dibuka!':(XM()?'   🎄 Selamat Hari Krismas! Misi tamat!':lv>=35&&lv<=40?'   🎮 Berjaya — tahniah!':'   🏆 Semua level tamat!')),'Enter / ketik: '+(!LAST()?'Level Seterusnya':'Pilih Level')+'  |  R: Ulang  |  Esc: Pilih Level'])}
 B.ui();if(B.rng)Math.random=B.rng;requestAnimationFrame(frame)}
 /* ===== V2: TAHAP, SKOR, SKRIN PENUH, GAMEPAD, MENU ===== */
 const DF=[{n:'Santai',sp:.75,rg:.85,hr:.7,d:'Cikgu perlahan & kurang peka'},{n:'Garang',sp:1,rg:1,hr:1,d:'Tahap standard'},{n:'Mimpi Ngeri',sp:1.25,rg:1.2,hr:1.5,d:'Cikgu laju & pendengaran tajam!'}],GN={jam:'Jam Loceng Umpan ⏰',ikan:'Ikan Bilis 🐟'};
@@ -589,7 +605,7 @@ if(!pl.hid&&arr&&(esc||pranks[LV[lv].p].set||hintT>0)){X.save();X.translate(W/2-
 darkOv(1);hud();if(trn.t>0){X.fillStyle=`rgba(0,0,0,${Math.sin(Math.PI*Math.min(1,trn.t/.6))})`;X.fillRect(0,0,W,H)}X.restore()}
 
 /* ===== V8: PUSING FP + BABAK 2.25 & 2.5 ===== */
-const SS=()=>lv>=5&&lv<10,LN=i=>i>=10?LV[i].no:'Level '+(i+1),LAST=()=>lv==9||lv==34||lv==61||lv==69||(lv==60&&!OK(61))||(lv>=35&&lv<=40)||lv==70||lv==71||lv==81,OK=i=>i==0||DEV.on&&DEV.unl||(i==72?cdn[69]:i==61?(cdn[60]&&(AG.vhs||VP>=1||(typeof TLS!='undefined'&&TLS.un))):cdn[i==10?4:i==15?14:i==41?34:i==46?45:i-1]);
+const SS=()=>lv>=5&&lv<10,LN=i=>i>=10?LV[i].no:'Level '+(i+1),LAST=()=>lv==9||lv==34||lv==61||lv==69||(lv==60&&!OK(61))||(lv>=35&&lv<=40)||lv==70||lv==71||lv==86,OK=i=>i==0||DEV.on&&DEV.unl||(i==72?cdn[69]:i==61?(cdn[60]&&(AG.vhs||VP>=1||(typeof TLS!='undefined'&&TLS.un))):cdn[i==10?4:i==15?14:i==41?34:i==46?45:i-1]);
 let Z={n:0,sk:0,kk:0,wc:0,wt:14},tL=0,tR=0,mdx=0,drg=false,lpx=0,fcl=-1;
 const CX=[165,295,425,555,685],CY=[190,255,320,385,450],GR=[[480,225],[400,230],[300,215],[200,215],[300,290],[480,290],[600,330],[560,225]];
 const cf=[[250,74,400,10,'#f5f5f5','Papan Putih'],[380,125,140,36,'#8d5a2b','Meja Guru'],[440,132,34,22,'#c62828','Buku Rekod Kedatangan'],[336,128,30,28,'#6b4a2f','Kerusi Guru'],[140,552,250,30,'#6d4c41','Almari Buku Belakang'],[470,552,250,30,'#6d4c41','Almari Buku Kanan'],[745,455,22,20,'#ff7043','Beg Kawan'],[830,540,24,24,'#78909c','Tong Sampah']];
@@ -2424,7 +2440,7 @@ function senarai(){
  el.innerHTML=`<div class="xw"><div class="xtop"><button class="xb" data-x="-1">⬅ ${tt('Kembali','Back')}</button><div class="xh"><h1>${adv?'💀 '+tt('Level Advance','Advance Levels'):'➕ '+tt('Level Tambahan','Extra Levels')}</h1><p>${adv?tt('Cikgu lebih laju & peka. Cari semua kunci sebelum masa tamat dan elak lampu pengesan!','The teacher is faster and sharper. Find every key before time runs out and avoid the detector lights!'):tt('Prank mini di lokasi baharu. Awas pengawal, kucing & murid yang meronda!','Mini pranks in brand-new places. Watch out for patrolling guards, cats & students!')}</p></div><div class="xg"><b>${nd}/${lst.length}</b> ${tt('selesai','completed')}<i style="--p:${pc}%"></i></div></div>
 <nav class="xtabs"><button data-s="0" class="${adv?'':'on'}">➕ ${tt('Tambahan','Extras')} <em>${tam.length}</em></button><button data-s="1" class="${adv?'on xa':''}">💀 Advance <em>${adx.length}</em></button></nav>
 <h2>${adv?tt('Misi Advance','Advance Missions'):tt('Level Tambahan','Extra Levels')}</h2><div class="xgrid">${lst.map(card).join('')}</div>
-<h2>${adv?tt('Babak 12 • Cabaran Dewan Besar','Chapter 12 • Main Hall Challenge'):tt('Babak 11 • Epilog','Chapter 11 • Epilogue')}</h2><div class="xgrid">${extra}</div>${adv?`<h2>🏠 ${tt('Babak Khas • Rumah Cikgu Salmah','Special Chapter • Teacher Salmah\'s House')}</h2><div class="xgrid">${wide(72,'🏠',tr(LV[72].n),tt('Babak Khas • Tingkat Bawah (kunci selepas Babak 12)','Special Chapter • Ground Floor (unlocks after Chapter 12)'),!OK(72),cdn[72],200)}${wide(73,'🪤',tr(LV[73].n),tt('Babak Khas • Level 2 (buka selepas Level 1)','Special Chapter • Level 2 (unlocks after Level 1)'),!OK(73),cdn[73],200)}${wide(74,'🥣',tr(LV[74].n),tt('Babak Khas • Level 3 (buka selepas Level 2)','Special Chapter • Level 3 (unlocks after Level 2)'),!OK(74),cdn[74],200)}${wide(75,'📺',tr(LV[75].n),tt('Babak Khas • Level 4 (buka selepas Level 3)','Special Chapter • Level 4 (unlocks after Level 3)'),!OK(75),cdn[75],200)}${wide(76,'👗',tr(LV[76].n),tt('Babak Khas • Level 5 (buka selepas Level 4)','Special Chapter • Level 5 (unlocks after Level 4)'),!OK(76),cdn[76],200)}${[77,78,79,80,81].map(j=>wide(j,LV[j].ic,tr(LV[j].n),'Babak Khas • Level '+(j-71),!OK(j),cdn[j],200)).join('')}</div>`:''}</div>`}
+<h2>${adv?tt('Babak 12 • Cabaran Dewan Besar','Chapter 12 • Main Hall Challenge'):tt('Babak 11 • Epilog','Chapter 11 • Epilogue')}</h2><div class="xgrid">${extra}</div>${adv?`<h2>🏠 ${tt('Babak Khas • Rumah Cikgu Salmah','Special Chapter • Teacher Salmah\'s House')}</h2><div class="xgrid">${wide(72,'🏠',tr(LV[72].n),tt('Babak Khas • Tingkat Bawah (kunci selepas Babak 12)','Special Chapter • Ground Floor (unlocks after Chapter 12)'),!OK(72),cdn[72],200)}${wide(73,'🪤',tr(LV[73].n),tt('Babak Khas • Level 2 (buka selepas Level 1)','Special Chapter • Level 2 (unlocks after Level 1)'),!OK(73),cdn[73],200)}${wide(74,'🥣',tr(LV[74].n),tt('Babak Khas • Level 3 (buka selepas Level 2)','Special Chapter • Level 3 (unlocks after Level 2)'),!OK(74),cdn[74],200)}${wide(75,'📺',tr(LV[75].n),tt('Babak Khas • Level 4 (buka selepas Level 3)','Special Chapter • Level 4 (unlocks after Level 3)'),!OK(75),cdn[75],200)}${wide(76,'👗',tr(LV[76].n),tt('Babak Khas • Level 5 (buka selepas Level 4)','Special Chapter • Level 5 (unlocks after Level 4)'),!OK(76),cdn[76],200)}${[77,78,79,80,81,82,83,84,85,86].map(j=>wide(j,LV[j].ic,tr(LV[j].n),'Babak Khas • Level '+(j-71),!OK(j),cdn[j],200)).join('')}</div>`:''}</div>`}
 el.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.s){adv=b.dataset.s=='1';senarai();return}el.style.display='none';if(b.dataset.l){if(!OK(+b.dataset.l)){tone(120,.2,'square',.1);el.style.display='';return}on=false;startLevel(+b.dataset.l)}else if(+b.dataset.x<0){tab=0}else main(+b.dataset.x)};
 (function jaga(){
  if(st=='menu')on=false;if(!on&&difAsal!==null){dif=difAsal;difAsal=null}
@@ -4473,7 +4489,7 @@ function loop(t){if(!cv)return;if(lv<72||['menu','sel','brief','lose','win'].inc
  sc=Math.min(W/(rm.w+40),(H-70)/(rm.h+40));ox=(W-rm.w*sc)/2;oy=(H-rm.h*sc)/2+30;
  const Y=cv.getContext('2d');Y.setTransform(d,0,0,d,0,0);Y.fillStyle=sau?'#2b1a10':'#1c1511';Y.fillRect(0,0,W,H);
  Y.setTransform(d*sc,0,0,d*sc,d*ox,d*oy);Y.drawImage(rm.bg,0,0);
- const sec=(now-t0)/1000;if(rm==ROOMS.shed&&window.KH4shed)KH4shed(Y,px,py);
+ const sec=(now-t0)/1000;if(rm==ROOMS.shed&&window.KH4shed)KH4shed(Y,px,py);if(rm==ROOMS.basement&&window.KHBS)KHBS(Y,px,py);
  if(sau){if(Math.random()<dt*14)parts.push({x:100+Math.random()*32,y:60,vy:-30-Math.random()*30,vx:Math.random()*20-10,r:8+Math.random()*10,a:.35});
   parts=parts.filter(p=>(p.a-=dt*.22)>0&&(p.y+=p.vy*dt,p.x+=p.vx*dt,p.r+=dt*8,true));Y.save();parts.forEach(p=>{Y.globalAlpha=Math.max(0,p.a);Y.fillStyle='#fff';Y.beginPath();Y.arc(p.x,p.y,p.r,0,7);Y.fill()});Y.restore()}
  Y.fillStyle='#0005';Y.beginPath();Y.ellipse(px+4,py+6,17,13,0,0,7);Y.fill();Y.save();Y.translate(px,py);Y.rotate(dir);Y.drawImage(sp,-32,-32,64,64);Y.restore();
@@ -4991,6 +5007,11 @@ addEventListener("keydown",e=>{if(["Enter"," ","Escape"].includes(e.key))skip(e)
 try{Object.assign(TRD,{"Ketik / Enter untuk langkau ▶▶": "Tap / Enter to skip ▶▶", "Rumah Cikgu Salmah — Babak Khas 2": "Teacher Salmah's House — Special Chapter 2", "Rumah Cikgu Salmah — Babak Khas 3": "Teacher Salmah's House — Special Chapter 3", "Rumah Cikgu Salmah — Babak Khas 4": "Teacher Salmah's House — Special Chapter 4", "Rumah Cikgu Salmah — Babak Khas 5": "Teacher Salmah's House — Special Chapter 5", "Rumah Cikgu Salmah — Babak Khas 6": "Teacher Salmah's House — Special Chapter 6", "Rumah Cikgu Salmah — Babak Khas 7": "Teacher Salmah's House — Special Chapter 7", "Rumah Cikgu Salmah — Babak Khas 8": "Teacher Salmah's House — Special Chapter 8", "Rumah Cikgu Salmah — Babak Khas 9": "Teacher Salmah's House — Special Chapter 9", "Rumah Cikgu Salmah — Babak Khas 1": "Teacher Salmah's House — Special Chapter 1"});Object.assign(TRD,{"Labah-Labah dalam Buku": "Spider in the Book", "Babak Khas: Level 9": "Special Chapter: Level 9", "Babak Khas • Level 9": "Special Chapter • Level 9", "Cikgu Salmah tengah pilih buku kegemaran di Bilik Buku. Labah-labah ada dalam Bilik Seksa, tapi ia berbisa. Pakai sarung tangan dulu!": "Teacher Salmah is picking her favourite book in the Book Room. A spider is in the Torture Room, but it's venomous. Put on gloves first!", "Ambil SARUNG TANGAN (Meja Patung, Bilik Patung T2) → tangkap LABAH-LABAH (Kurungan Besi, Bilik Seksa T2) → letak dalam BUKU di Meja Baca (Bilik Buku) → tutup buku → sorok & tunggu!": "Get the GLOVES (Statue Table, Statue Room F2) → catch the SPIDER (Iron Cage, Torture Room F2) → put it in the BOOK on the Reading Table (Book Room) → close the book → hide & wait!", "Ambil sarung tangan": "Get the gloves", "Tangkap labah-labah": "Catch the spider", "Letak labah-labah dalam buku": "Put the spider in the book", "Tutup buku": "Close the book", "Labah-labah berbisa! Pakai sarung tangan dulu 🧤 (Bilik Patung)": "The spider is venomous! Wear gloves first 🧤 (Statue Room)", "Labah-labah dah dalam buku! Tutup buku tu 📕": "The spider is in the book! Close it 📕", "Siap! Sorok (Q), Cikgu nak baca buku 🤫": "Done! Hide (Q), Teacher wants to read 🤫", "Dapat: Sarung Tangan 🧤": "Got: Gloves 🧤", "Dapat: Labah-Labah 🕷️": "Got: Spider 🕷️", "Cikgu buka buku kegemarannya... 📖": "Teacher opens her favourite book... 📖", "Tunggu Cikgu buka buku 📖": "Wait for Teacher to open the book 📖", "Cikgu Salmah dah jumpa labah-labah dalam buku!": "Teacher Salmah found the spider in her book!", "AAAAARGH!! LABAH-LABAH DALAM BUKU CIKGU!! 🕷️😱📖": "AAAAARGH!! A SPIDER IN MY BOOK!! 🕷️😱📖", "Haaa, Bilik Buku. Tempat paling tenang dalam rumah ni. 📚": "Ahh, the Book Room. The quietest place in the house. 📚", "Mana buku cerita cikgu tu... Ha, jumpa pun! 📖": "Where's my storybook... Ah, found it! 📖", "Cikgu letak atas Meja Baca dulu. Nak ambil teh sekejap.": "I'll put it on the Reading Table first. Just grabbing some tea.", "Lepas tu cikgu baca sampai habis. Jangan ada sesiapa kacau! 🤫": "Then I'll read it to the end. Nobody disturb me! 🤫", "Sarung Tangan": "Gloves", "Labah-Labah": "Spider", "Sofa Berpaku": "Nailed Sofa", "Kucing Terlepas": "Escaped Cat", "Kek Bunga Api": "Firework Cake"});trC.clear();if(window.__trc)window.__trc.clear()}catch(e){}
 </script>
 <script>
+/* Lukisan ASAL Cikgu Salmah (top down) untuk cutscene — ikut setting Gaya Cikgu */
+window.CIKGU=(x,y,a,sz=1)=>{const o={x:T.x,y:T.y,a:T.a,st:T.st,seenT:T.seenT};Object.assign(T,{x:0,y:0,a,st:"patrol",seenT:0});
+ X.save();X.translate(x,y);X.scale(sz,sz);try{drawT()}finally{X.restore();Object.assign(T,o)}};
+</script>
+<script>
 /* ===== BABAK KHAS: LEVEL 10 — SYAMPU BERGAM (level 81) ===== */
 (()=>{
 const N=81,SINK=()=>RH2.F.find(o=>o.n=="Cermin dan Sink 2"),BATH={x:895,y:122};
@@ -5006,14 +5027,14 @@ LV[N].storyA=LV[N].story;
 window.BKX=Object.assign({},window.BKX,{[N]:{wtxt:"Tunggu Cikgu mandi 🚿"}});
 
 const intro=[
- {v:"botol",say:"Fuhh, panasnya hari ni. Rambut cikgu pun dah melekit."},
- {v:"botol",say:"Ni dia syampu kegemaran cikgu. Wangi bunga! 🌸"},
- {v:"botol",say:"Cikgu turun minum air dulu. Lepas tu baru mandi. 🚿"}];
+ {v:"botol",from:[850,150],to:[900,125],say:"Fuhh, panasnya hari ni. Rambut cikgu pun dah melekit."},
+ {v:"botol",to:[882,150],a:Math.PI,say:"Ni dia syampu kegemaran cikgu. Wangi bunga! 🌸"},
+ {v:"botol",to:[848,154],a:Math.PI,say:"Cikgu turun minum air dulu. Lepas tu baru mandi. 🚿"}];
 const akhir=[
  {v:"pintu",say:"(Pintu bilik air ditutup. Cikgu tukar baju mandi...)"},
- {v:"robe",say:"Dah siap pakai baju mandi. Masa untuk cuci rambut! 🎵"},
- {v:"tirai",say:"La la la~ Eh, syampu ni pekat betul hari ni... 🫧"},
- {v:"keras",say:"Eh?! Kenapa rambut cikgu tak boleh sikat ni?"},
+ {v:"robe",to:[895,125],say:"Dah siap pakai baju mandi. Masa untuk cuci rambut! 🎵"},
+ {v:"tirai",to:[920,75],say:"La la la~ Eh, syampu ni pekat betul hari ni... 🫧"},
+ {v:"keras",to:[890,135],say:"Eh?! Kenapa rambut cikgu tak boleh sikat ni?"},
  {v:"keras",say:"KERAS!! Rambut cikgu keras macam kayu!! 😱"},
  {v:"marah",say:"Sikat pun patah! SIAPA LETAK GAM DALAM SYAMPU CIKGU?! 😡"}];
 let A=null,go=false;
@@ -5021,47 +5042,47 @@ const E=(t,x,y,z)=>{X.font=z+"px sans-serif";X.textAlign="center";X.fillStyle="#
 const O=(x,y,rx,ry,c)=>{X.fillStyle=c;X.beginPath();X.ellipse(x,y,rx,ry,0,0,7);X.fill()};
 const line=(a,c,w)=>{X.strokeStyle=c;X.lineWidth=w;X.lineCap="round";X.beginPath();a.forEach((p,i)=>i?X.lineTo(p[0],p[1]):X.moveTo(p[0],p[1]));X.stroke()};
 
-/* Cikgu dalam baju mandi labuh */
-function cikgu(x,v,t){
- const keras=v=="keras"||v=="marah",g=keras?Math.sin(t*40)*(v=="marah"?3:1.5):0;x+=g;
- if(keras){for(let i=0;i<13;i++){const a=Math.PI*(.95+i*.092);line([[x+Math.cos(a)*40,205+Math.sin(a)*40],[x+Math.cos(a)*(i%2?96:78),205+Math.sin(a)*(i%2?96:78)]],"#3b2a20",13)}}
- else if(v=="robe0")O(x,222,56,64,"#ab7bd0");else O(x,212,52,56,"#3b2a20");
- X.fillStyle=v=="robe0"?"#8e5bb5":"#f48fb1";X.beginPath();X.moveTo(x-48,262);X.lineTo(x+48,262);X.lineTo(x+78,420);X.lineTo(x-78,420);X.fill();
- if(v!="robe0"){line([[x-22,262],[x,300],[x+22,262]],"#fff",10);X.fillStyle="#ec407a";X.fillRect(x-58,335,116,16)}
- O(x,215,40,46,v=="marah"?"#ffab91":"#f5cba7");
- X.fillStyle=v=="robe0"?"#ab7bd0":"#3b2a20";X.beginPath();X.ellipse(x,190,42,24,0,Math.PI,0);X.fill();
- line([[x-26,213],[x-8,213]],"#111",2);line([[x+8,213],[x+26,213]],"#111",2);
- [-17,17].forEach(d=>{X.strokeStyle="#111";X.lineWidth=2.5;X.beginPath();X.arc(x+d,216,11,0,7);X.stroke();O(x+d,216,keras?4:3,keras?4:3,"#111")});
- if(v=="marah"){line([[x-30,196],[x-8,204]],"#111",4);line([[x+30,196],[x+8,204]],"#111",4)}
- if(keras)O(x,244,11,v=="marah"?15:10,"#6d1b1b");else{X.strokeStyle="#6d1b1b";X.lineWidth=3;X.beginPath();X.arc(x,236,13,.3,Math.PI-.3);X.stroke()}
- if(keras){E("❗",x+100,150,40);E("💢",x-105,160,34);E("🪮",x+108,250,42)}
-}
-function scene(s,t){
- X.setTransform(1,0,0,1,0,0);rr(0,0,W,H,"#b3e5fc");
- X.strokeStyle="#ffffff88";X.lineWidth=2;for(let x=0;x<W;x+=50)line([[x,0],[x,H]],"#ffffff77",2);for(let y=0;y<H;y+=50)line([[0,y],[W,y]],"#ffffff77",2);
- rr(0,420,W,H-420,"#90a4ae");
- if(s.v=="pintu"){rr(380,90,240,340,"#8d6e63");rr(400,110,200,140,"#a1887f");rr(400,270,200,140,"#a1887f");O(585,265,9,9,"#ffd54f");E("🚪 Sedang tukar baju",500,70,26)}
- else if(s.v=="tirai"){rr(300,85,400,12,"#546e7a");for(let i=0;i<8;i++)rr(310+i*48,95,48,300,i%2?"#4dd0e1":"#80deea");rr(280,370,440,60,"#eceff1");
-  for(let i=0;i<14;i++){X.globalAlpha=.8;O(330+(i*97)%340,380-((t*60+i*31)%290),7+i%4*3,7+i%4*3,"#fff");X.globalAlpha=1}E("🚿",500,70,44);E("🎵",730,180+Math.sin(t*5)*10,36)}
- else{rr(640,90,200,170,"#eceff1");rr(652,102,176,146,"#e1f5fe");rr(120,300,200,22,"#eceff1");rr(190,322,60,100,"#cfd8dc");
-  if(s.v=="botol"){rr(196,240,48,62,"#ab47bc");rr(210,222,20,18,"#4a148c");E("🌸",220,280,24);cikgu(520,"robe0",t)}
-  else cikgu(500,s.v,t)}
-}
-function begin(list,done){A={list,i:0,t:0,all:0,done};st="cs"}
+/* Cutscene TOP DOWN: guna peta rumah sebenar (sama gaya Level 6-9) */
+let rupa="";
+const dot=(x,y,r,c)=>O(x,y,r,r,c);
+/* lukisan Cikgu dari atas bila pakai baju mandi / rambut keras */
+const _dT=drawT;drawT=function(){
+ if(lv!=N||!(rupa=="robe"||rupa=="keras"))return _dT.apply(this,arguments);
+ const t=performance.now()/1000,keras=rupa=="keras",body=tpTeachBody,x0=T.x;
+ tpTeachBody=()=>{O(-2,0,12,15,"#f48fb1");line([[-11,0],[8,0]],"#ec407a",3);dot(6,-13,3.5,"#f5cba7");dot(6,13,3.5,"#f5cba7");
+  if(keras){const h=!window.SANGGUL;for(let i=0;i<11;i++){const g=Math.PI*(.35+i*.13),r=i%2?25:20;line([[0,0],[Math.cos(g)*r,Math.sin(g)*r]],h&&i%3?"#8e24aa":"#3b2a20",h?5:4)}}};
+ if(keras)T.x+=Math.sin(t*40)*1.5;
+ try{_dT.apply(this,arguments)}finally{tpTeachBody=body;T.x=x0}
+ if(keras&&mine()&&x0){E("❗",T.x,T.y-28-Math.abs(Math.sin(t*9))*6,22);E("💢",T.x-30,T.y-10,18)}};
+/* [x,y] = tempat Cikgu berjalan dalam bilik air */
+function pose(s,dt){
+ rupa=s.v=="keras"||s.v=="marah"?"keras":s.v=="robe"?"robe":"";
+ const to=s.to||[895,125],dx=to[0]-T.x,dy=to[1]-T.y,d=D(dx,dy);
+ if(d>2){const m=Math.min(d,70*dt);T.x+=dx/d*m;T.y+=dy/d*m;T.a=Math.atan2(dy,dx)}else T.a=s.a!=null?s.a:Math.PI/2}
+function hiasan(s,t){
+ const k=SINK();E("🧴",k.x+k.w/2,k.y+14,20);
+ if(s.v=="pintu"){rr(842,52,126,136,"#8d6e63");E("🚪",905,112,40);txt("Tukar baju...",905,150,14,"#fff")}
+ if(s.v=="tirai"){for(let i=0;i<6;i++)rr(874+i*15,50,15,46,i%2?"#4dd0e1":"#80deea");for(let i=0;i<9;i++)dot(876+(i*37)%86,96+(t*30+i*13)%50,3+i%3,"rgba(255,255,255,.9)");E("🚿",950,120,24);E("🎵",858,100+Math.sin(t*5)*5,20)}
+ if(s.v=="marah")E("🪮",T.x+28,T.y+16,20)}
+function begin(list,done){A={list,i:0,t:0,all:0,done};st="cs";T.fl=1;T.x=list[0].from?list[0].from[0]:895;T.y=list[0].from?list[0].from[1]:125;T.pth=[];T.st="patrol";TK.on=0}
 function end(){if(!A)return;const d=A.done;A=null;st="play";d()}
 function next(){if(!A)return;A.t=0;if(++A.i>=A.list.length){A.i--;end()}else tone(A.list[A.i].v=="keras"?200:620,.12,"triangle",.14,760)}
 const mine=()=>st=="cs"&&A&&lv==N;
 const _dr=draw;draw=function(){if(!mine())return _dr.apply(this,arguments);
- A.t+=FDT;A.all+=FDT;const s=A.list[A.i];
- X.save();scene(s,A.all);
- rr(90,H-168,W-180,120,"#fff8e1");txt("Cikgu Salmah",130,H-138,16,"#c62828","left");wrap(s.say,130,H-106,W-260,24,19,"#222");txt("Ketik / Enter untuk seterusnya ▶▶",W/2,H-16,14,"#222");X.restore();
+ A.t+=FDT;A.all+=FDT;const s=A.list[A.i];pose(s,FDT);
+ const o={fl:pl.fl,x:pl.x,y:pl.y},c0=cam,h0=cln;cam=0;cln=true;pl.fl=1;pl.x=pl.y=-999;setF(1);
+ try{_dr.apply(this,arguments)}finally{cam=c0;cln=h0;Object.assign(pl,o);setF(pl.fl)}
+ X.save();X.setTransform(1,0,0,1,0,0);
+ X.save();hiasan(s,A.all);X.restore();
+ rr(0,0,W,44,"#000");rr(0,H-150,W,150,"#000");rr(90,H-138,W-180,104,"#fff8e1");CIKGU(148,H-86,0,2.4);
+ txt("Cikgu Salmah",200,H-108,16,"#c62828","left");wrap(s.say,200,H-78,W-320,24,19,"#222");txt("Ketik / Enter untuk seterusnya ▶▶",W/2,H-12,13,"#ccc");X.restore();
  if(A.t>3.6)next()};
 const tap=e=>{if(!mine())return;e.preventDefault();e.stopImmediatePropagation();if(A.t>.5&&!e.repeat)next()};
 addEventListener("pointerdown",tap,true);
 addEventListener("keydown",e=>{if(["Enter"," ","Escape"].includes(e.key))tap(e)},true);
 
 const _bm=beginM;beginM=function(){_bm.apply(this,arguments);if(lv==N&&st=="play")begin(intro,()=>{T.fl=0;setF(0);T.x=483;T.y=152;T.pth=[];T.st="patrol";T.wp=0;T.wait=35;toast("Jom! Ambil gam 🩹 (Tingkat 2)")})};
-const _rs=reset;reset=function(){_rs.apply(this,arguments);A=null;go=false;if(lv==N)LV[N].ln="Rumah Cikgu Salmah — Babak Khas 10"};
+const _rs=reset;reset=function(){_rs.apply(this,arguments);A=null;go=false;rupa="";if(lv==N)LV[N].ln="Rumah Cikgu Salmah — Babak Khas 10"};
 const _ga=getAct;getAct=function(){const s=lv==N&&st=="play"&&!pl.hid&&!(trn.t>0)&&!go&&steps[Z.n];
  if(s&&(pl.fl|0)==1&&nearR(s.r(),36))return{l:s.l+" "+s.ic,f:()=>{if(s.f()!==false&&++Z.n>=steps.length){go=true;T.pth=[];T.want=null;toast("Cikgu naik nak mandi... 🚿")}}};
  return _ga.apply(this,arguments)};
@@ -5087,6 +5108,478 @@ const _bk=drawBK;drawBK=function(){_bk.apply(this,arguments);if(lv!=N||(pl.fl|0)
  X.restore()};
 })();
 </script>
+<script>
+/* pandangan cutscene halaman: muat selebar skrin, fokus fy kekal atas kotak dialog */
+window.CSVIEW=(g,fy)=>{const b=RHBY.bg,k=W/b.width,y=Math.min(44,Math.max(H-150-b.height*k,290-fy*k));g.translate(0,y);g.scale(k,k)};
+</script>
+<script>
+/* ===== BABAK KHAS: LEVEL 11 — KERUSI MALAS PATAH (level 82) ===== */
+(()=>{
+const N=82,C={x:818,y:872},SAW={x:230,y:350};
+pranks[N]=T0("Kerusi Malas Patah","🪚",{wx:-999,wy:-999,txt:"ADUH!! KERUSI CIKGU PATAH!! 😡",em:"💥",re:"🪚"});
+LV[N]={...LV[72],no:"Babak Khas: Level 11",n:"Kerusi Malas Patah",p:N,ic:"🪚",fc:"😎",
+ story:"Cikgu Salmah nak bersenam lepas tu berjemur kat tepi kolam. Jom potong kaki kerusi malas dia!",
+ obj:"Ambil GERGAJI TANGAN (Stor Lama, halaman depan) → Halaman Belakang (pintu Dapur) → gergaji kaki kerusi malas MERAH → jauhkan diri!",
+ s:["Ambil gergaji di Stor","Gergaji kaki kerusi malas"].map(l=>stp(l,{x:-999,y:-999,w:1,h:1},"🪚",()=>false))};
+LV[N].storyA=LV[N].story;
+window.BKX=Object.assign({},window.BKX,{[N]:{wtxt:"Jauhkan diri dari kerusi 🏃"}});
+let A=null,cut=0,done=false;
+const O=(g,x,y,rx,ry,c)=>{g.fillStyle=c;g.beginPath();g.ellipse(x,y,rx,ry,0,0,7);g.fill()};
+const E=(g,t,x,y,z)=>{g.font=z+"px sans-serif";g.textAlign="center";g.fillStyle="#000";g.fillText(t,x,y)};
+const ln=(g,a,b,c,d,col,w)=>{g.strokeStyle=col;g.lineWidth=w;g.lineCap="round";g.beginPath();g.moveTo(a,b);g.lineTo(c,d);g.stroke()};
+/* guna design asal; k = gerak senaman */
+function cikgu(g,x,y,k,marah,a=-Math.PI/2){
+ CIKGU(x,y,a+(k&&!marah?(k-.5)*.7:0),1.6+(k||0)*.2);
+ if(marah)E(g,"😡",x,y-34,20)}
+function patah(g,t){ /* tutup kerusi asal dengan kerusi patah */
+ rr2(g,772,820,96,110,"#cfc8bb");g.save();g.translate(C.x,C.y+8);g.rotate(.35);rr2(g,-38,-46,76,42,"#ef5350");rr2(g,-32,-40,64,30,"#ffcdd2");g.restore();
+ g.save();g.translate(C.x,C.y+22);g.rotate(-.25);rr2(g,-38,-4,76,40,"#ffcdd2");g.restore();
+ [[775,830],[862,838],[778,918],[866,912]].forEach(([x,y],i)=>ln(g,x,y,x+(i%2?14:-12),y+9,"#8d6e63",6))}
+const rr2=(g,x,y,w,h,c)=>{g.fillStyle=c;g.beginPath();g.roundRect(x,y,w,h,7);g.fill()};
+const intro=[
+ {v:"senam",say:"Satu, dua, tiga, empat! Badan kena sihat! 💪"},
+ {v:"senam",say:"Lima, enam, tujuh, lapan! Fuhh, berpeluh juga."},
+ {v:"jalan",say:"Cikgu pergi minum air dulu. Lepas ni nak berjemur kat kerusi merah kegemaran cikgu. 😎"}];
+const akhir=[
+ {v:"datang",say:"Haa, cuaca cantik! Masa untuk berjemur~ ☀️"},
+ {v:"baring",say:"Ahhh, selesanya kerusi ni..."},
+ {v:"jatuh",say:"KRAKKK!! 💥 ADOI!!"},
+ {v:"marah",say:"Kaki kerusi ni kena GERGAJI! SIAPA PUNYA KERJA NI?! 😡"}];
+function begin(list,fin){A={list,i:0,t:0,all:0,fin};st="cs"}
+function next(){if(!A)return;A.t=0;if(++A.i>=A.list.length){const f=A.fin;A=null;st="play";f()}else{const v=A.list[A.i].v;if(v=="jatuh"){nz(.6,.5,900);shk=14}else tone(620,.12,"triangle",.14,760)}}
+const mine=()=>st=="cs"&&A&&lv==N;
+const _dr=draw;draw=function(){if(!mine())return _dr.apply(this,arguments);
+ A.t+=FDT;A.all+=FDT;const s=A.list[A.i],t=A.all,u=Math.min(1,A.t/1.8),v=s.v,g=X;
+ g.save();g.setTransform(1,0,0,1,0,0);g.fillStyle="#6fae3f";g.fillRect(0,0,W,H);
+ const sh=v=="jatuh"&&A.t<.7?Math.sin(A.t*70)*8:0;
+ g.translate(sh,0);window.CSVIEW(g,940);g.drawImage(RHBY.bg,0,0);
+ if(v=="senam"){const k=(Math.sin(t*6)+1)/2;cikgu(g,900,940-k*7,k,false,Math.PI/2);E(g,"💦",928,915,14)}
+ else if(v=="jalan")cikgu(g,900-u*200,940+u*60,0,false,Math.atan2(60,-200));
+ else if(v=="datang")cikgu(g,700+u*118,1000-u*120,0,false,Math.atan2(-120,118));
+ else if(v=="baring"){cikgu(g,C.x,C.y,0,false,Math.PI/2);E(g,"☀️",885,830+Math.sin(t*3)*3,28);E(g,"💤",850,845,14)}
+ else{patah(g,t);cikgu(g,C.x+(v=="marah"?38:0),C.y+14+(v=="marah"?Math.sin(t*18)*3:0),0,true,Math.PI/2);
+  if(v=="jatuh")E(g,"💥",C.x-8,C.y-28,42);else{E(g,"💢",C.x+70,C.y-12,24);E(g,"🪚",C.x-48,C.y+52,26)}}
+ g.restore();g.save();g.setTransform(1,0,0,1,0,0);
+ rr(0,0,W,44,"#000");rr(0,H-150,W,150,"#000");rr(90,H-138,W-180,104,"#fff8e1");CIKGU(148,H-86,0,2.4);
+ txt("Cikgu Salmah",200,H-108,16,"#c62828","left");wrap(s.say,200,H-78,W-320,24,19,"#222");txt("Ketik / Enter untuk seterusnya ▶▶",W/2,H-12,13,"#ccc");g.restore();
+ if(A.t>3.6)next()};
+const tap=e=>{if(!mine())return;e.preventDefault();e.stopImmediatePropagation();if(A.t>.5&&!e.repeat)next()};
+addEventListener("pointerdown",tap,true);
+addEventListener("keydown",e=>{if(["Enter"," ","Escape"].includes(e.key))tap(e)},true);
+
+/* gergaji di dalam Stor Lama */
+const _sh=window.KH4shed;window.KH4shed=(g,px,py)=>{if(_sh)_sh(g,px,py);if(lv!=N||Z.n)return;g.save();
+ O(g,SAW.x,SAW.y,30+Math.sin(performance.now()/200)*4,30,"#ffd54f66");E(g,"🪚",SAW.x,SAW.y+13,38);g.font="bold 14px sans-serif";g.fillStyle="#fff";g.fillText("Gergaji Tangan",SAW.x,SAW.y-36);g.restore();
+ if(Math.hypot(px-SAW.x,py-SAW.y)<52&&zp("Gergaji Tangan","🪚")!==false){Z.n=1;toast("Dapat gergaji! Pergi Halaman Belakang (pintu Dapur) 🪚")}};
+/* kerusi malas di Halaman Belakang */
+window.BYFX=(g,px,py,dt)=>{if(lv!=N||done||!Z.n)return;const d=Math.hypot(px-C.x,py-C.y);g.save();
+ if(Z.n==1){O(g,C.x,C.y,62+Math.sin(performance.now()/200)*4,66,"#ffd54f44");
+  const dekat=d<80;cut=dekat?cut+dt:0;
+  g.font="bold 15px sans-serif";g.textAlign="center";rr2(g,C.x-90,C.y-100,180,26,"#000c");g.fillStyle="#fff";g.fillText(dekat?"Menggergaji... jangan gerak jauh":"Dekati kerusi merah 🪚",C.x,C.y-82);
+  if(dekat){E(g,"🪚",C.x+Math.sin(cut*22)*14,C.y+40,30);rr2(g,C.x-50,C.y-70,100,10,"#333");rr2(g,C.x-50,C.y-70,100*Math.min(1,cut/3),10,"#76ff03");
+   if(Math.floor(cut*4)!=Math.floor((cut-dt)*4))nz(.12,.2,4000)}
+  if(cut>=3){Z.n=2;zr();toast("Kaki kerusi dah dipotong! Jauhkan diri 🏃")}}
+ else{ln(g,C.x-42,C.y+40,C.x-30,C.y+44,"#5d4037",4);ln(g,C.x+30,C.y+44,C.x+42,C.y+40,"#5d4037",4);
+  g.font="bold 15px sans-serif";g.textAlign="center";rr2(g,px-80,py-56,160,24,"#000c");g.fillStyle="#fff";g.fillText("Lari jauh dari kerusi!",px,py-39);
+  if(d>260){done=true;begin(akhir,()=>{pranks[N].set=true;pranks[N].done=true;winG()})}}
+ g.restore()};
+const _bm=beginM;beginM=function(){_bm.apply(this,arguments);if(lv==N&&st=="play")begin(intro,()=>toast("Ambil gergaji di Stor Lama, halaman depan 🏚"))};
+const _rs=reset;reset=function(){_rs.apply(this,arguments);A=null;cut=0;done=false;if(lv==N)LV[N].ln="Rumah Cikgu Salmah — Babak Khas 11"};
+const _tg=tgt;tgt=function(){if(lv!=N||esc)return _tg.apply(this,arguments);
+ if(pl.fl|0){const q=nst(pl.x,pl.y);return{x:q.x,y:q.y,l:"🪜 Turun ke bawah"}}
+ return Z.n?{x:542,y:40,l:"🌳 Halaman Belakang"}:{x:480,y:628,l:"🏚 Stor Lama (halaman depan)"}};
+})();
+</script>
+<script>
+/* ===== BABAK KHAS: LEVEL 12 — FIREPLACE MELETUP (level 83) ===== */
+(()=>{
+const N=83,P={x:825,y:1000},PT={x:230,y:350},BOX={n:"Perapian",x:783,y:972,w:84,h:54};
+pranks[N]=T0("Fireplace Meletup","🔥",{wx:-999,wy:-999,txt:"APA DAH JADI NI?! MUKA CIKGU HITAM!! 😡",em:"💨",re:"💨"});
+LV[N]={...LV[72],no:"Babak Khas: Level 12",n:"Fireplace Meletup",p:N,ic:"🔥",fc:"🥶",
+ story:"Cikgu Salmah kesejukan dan nak hidupkan fireplace kat luar dapur. Jom kenakan dia!",
+ obj:"Ambil SEJAG AIR (Meja Dapur) + SEBOTOL PETROL (Stor Lama) → Fireplace (kanan pintu, luar Dapur) → tuang AIR DULU, baru petrol → jauhkan diri. Petrol dulu = MELETUP, game over!",
+ s:["Ambil sejag air & petrol","Tuang air, lepas tu petrol"].map(l=>stp(l,{x:-999,y:-999,w:1,h:1},"🔥",()=>false))};
+LV[N].storyA=LV[N].story;
+window.BKX=Object.assign({},window.BKX,{[N]:{wtxt:"Jauhkan diri dari fireplace 🏃"}});
+let A=null,has={},tuang=null,prog=0,air=false,petrol=false,seen=0,dekat=false;
+const O=(g,x,y,rx,ry,c)=>{g.fillStyle=c;g.beginPath();g.ellipse(x,y,rx,ry,0,0,7);g.fill()};
+const E=(g,t,x,y,z)=>{g.font=z+"px sans-serif";g.textAlign="center";g.fillStyle="#000";g.fillText(t,x,y)};
+const R=(g,x,y,w,h,c,r=4)=>{g.fillStyle=c;g.beginPath();g.roundRect(x,y,w,h,r);g.fill()};
+const buang=n=>{pl.inv=pl.inv.filter(t=>!String(t).startsWith("z"+n+"|"));pl.sel=0};
+function api(g,mode){ /* fireplace dari atas */
+ R(g,BOX.x+6,BOX.y+8,BOX.w,BOX.h,"#0004");R(g,BOX.x,BOX.y,BOX.w,BOX.h,"#8d4a35",6);
+ for(let i=0;i<6;i++){R(g,BOX.x+2+i*14,BOX.y+2,12,9,"#a1553b");R(g,BOX.x+2+i*14,BOX.y+BOX.h-11,12,9,"#a1553b")}
+ R(g,BOX.x+10,BOX.y+13,BOX.w-20,BOX.h-26,"#1b1411");
+ g.strokeStyle="#6d4c41";g.lineWidth=6;g.beginPath();g.moveTo(P.x-24,P.y-8);g.lineTo(P.x+24,P.y+8);g.moveTo(P.x+24,P.y-8);g.lineTo(P.x-24,P.y+8);g.stroke();
+ if(mode=="nyala")for(let i=0;i<3;i++)E(g,"🔥",P.x-20+i*20,P.y+6+Math.sin(performance.now()/90+i)*3,24)}
+
+/* lukisan watak KITA (pemain), top down */
+const KITA=(x,y,a,sz)=>{X.save();X.translate(x,y);X.scale(sz,sz);X.rotate(a);tpPlBody();X.restore()};
+const intro=[
+ {v:"sejuk",say:"Brrr... sejuklah malam ni! 🥶"},
+ {v:"sejuk",say:"Sejuk betul... Nasib baik ada fireplace kat luar dapur ni."},
+ {v:"pergi",say:"Cikgu ambil selimut dulu, lepas tu baru nyalakan api."}];
+const akhir=[
+ {v:"datang",say:"Brrr, sejuknya! Dah ada selimut, jom nyalakan api."},
+ {v:"nyala",say:"Cetuskan mancis... satu, dua, tiga!"},
+ {v:"letup",say:"BOOOMM!! 💥"},
+ {v:"hitam",say:"Uhuk uhuk! Muka cikgu hitam!! SIAPA MAIN-MAIN DENGAN FIREPLACE NI?! 😡"}];
+const salah=[
+ {v:"letup",kita:1,say:"BOOOMM!! 💥 Alamak, petrol kena bara sebelum disiram air!"},
+ {v:"gosong",kita:1,say:"Uhuk uhuk! Muka saya hitam! 😵 Game over! Ingat, air dulu. (Di dunia sebenar, JANGAN sekali-kali main petrol dengan api.)"}];
+function begin(list,fin){A={list,i:0,t:0,all:0,fin};st="cs";if(list[0].v=="letup")bum()}
+function bum(){nz(.9,.6,700);tone(120,.6,"sawtooth",.3,50);shk=18}
+function next(){if(!A)return;A.t=0;if(++A.i>=A.list.length){const f=A.fin;A=null;st="play";f()}else if(A.list[A.i].v=="letup")bum();else tone(620,.12,"triangle",.14,760)}
+const mine=()=>st=="cs"&&A&&lv==N;
+const _dr=draw;draw=function(){if(!mine())return _dr.apply(this,arguments);
+ A.t+=FDT;A.all+=FDT;const s=A.list[A.i],t=A.all,u=Math.min(1,A.t/1.8),v=s.v,g=X;
+ g.save();g.setTransform(1,0,0,1,0,0);g.fillStyle="#6fae3f";g.fillRect(0,0,W,H);
+ const sh=v=="letup"&&A.t<.8?Math.sin(A.t*70)*10:0;
+ g.translate(sh,0);window.CSVIEW(g,985);g.drawImage(RHBY.bg,0,0);api(g,v=="nyala"?"nyala":"");
+ const Q=Math.PI/2;
+if(s.kita){const y=P.y-52-(v=="letup"?Math.min(1,A.t*3)*16:14);
+  if(v=="letup")E(g,"💥",P.x,P.y+18,90);
+  KITA(P.x,y,Q,2.4);
+  if(v=="gosong"){O(g,P.x,y+4,13,11,"rgba(20,15,12,.72)");O(g,P.x-5,y+7,3,3,"#fff");O(g,P.x+5,y+7,3,3,"#fff");
+   for(let i=0;i<7;i++)O(g,P.x-36+i*12,y-20-((t*26+i*9)%40),7+i%3*2,7+i%3*2,"rgba(70,70,70,.5)");E(g,"😵",P.x+38,y-4,22)}}
+ else if(v=="sejuk"){const x=P.x+Math.sin(t*45)*1.5;CIKGU(x,P.y-52,Q,1.7);E(g,"🥶",x+34,P.y-66,20);E(g,"❄️",x-40,P.y-70+Math.sin(t*3)*5,18)}
+ else if(v=="pergi"){CIKGU(P.x-u*140,P.y-52+u*30,Math.atan2(30,-140),1.7)}
+ else if(v=="datang"){CIKGU(P.x-140+u*140,P.y-22-u*30,Math.atan2(-30,140),1.7);E(g,"🧣",P.x-118+u*140,P.y-20-u*30,18)}
+ else if(v=="nyala"){CIKGU(P.x,P.y-52,Q,1.7);E(g,"✨",P.x,P.y-24,20)}
+ else if(v=="letup"){E(g,"💥",P.x,P.y+18,90);CIKGU(P.x,P.y-52-Math.min(1,A.t*3)*16,Q,1.7)}
+ else{const y=P.y-68;CIKGU(P.x,y,Q,1.7);O(g,P.x,y+6,13,12,"rgba(20,15,12,.78)");O(g,P.x-5,y+7,3,3,"#fff");O(g,P.x+5,y+7,3,3,"#fff");
+  for(let i=0;i<7;i++)O(g,P.x-36+i*12,y-20-((t*26+i*9)%40),7+i%3*2,7+i%3*2,"rgba(70,70,70,.5)");E(g,"💢",P.x+38,y-4,22)}
+ g.restore();g.save();g.setTransform(1,0,0,1,0,0);
+ rr(0,0,W,44,"#000");rr(0,H-150,W,150,"#000");rr(90,H-138,W-180,104,"#fff8e1");if(s.kita)KITA(148,H-86,0,3);else CIKGU(148,H-86,0,2.4);
+ txt(s.kita?"Awak":"Cikgu Salmah",200,H-108,16,s.kita?"#1565c0":"#c62828","left");wrap(s.say,200,H-78,W-320,24,19,"#222");txt("Ketik / Enter untuk seterusnya ▶▶",W/2,H-12,13,"#ccc");g.restore();
+ if(A.t>3.8)next()};
+const tap=e=>{if(!mine())return;e.preventDefault();e.stopImmediatePropagation();if(A.t>.5&&!e.repeat)next()};
+addEventListener("pointerdown",tap,true);
+addEventListener("keydown",e=>{if(["Enter"," ","Escape"].includes(e.key))tap(e)},true);
+
+/* botol petrol di Stor Lama */
+const _sh=window.KH4shed;window.KH4shed=(g,px,py)=>{if(_sh)_sh(g,px,py);if(lv!=N||has.petrol)return;g.save();
+ O(g,PT.x,PT.y,30+Math.sin(performance.now()/200)*4,30,"#ffd54f66");R(g,PT.x-12,PT.y-14,24,34,"#c62828",6);R(g,PT.x-5,PT.y-24,10,11,"#212121",2);E(g,"⛽",PT.x,PT.y+11,16);
+ g.font="bold 14px sans-serif";g.fillStyle="#fff";g.fillText("Botol Petrol",PT.x,PT.y-36);g.restore();
+ if(Math.hypot(px-PT.x,py-PT.y)<52&&zp("Petrol","⛽")!==false){has.petrol=true;toast(has.air?"Dapat petrol! Pergi Fireplace — AIR DULU! 💧":"Dapat petrol! Jangan lupa sejag air kat Dapur 💧")}};
+/* sejag air di Dapur */
+const meja=()=>FL[0].F.find(o=>o.n=="Meja Dapur");
+const _ga=getAct;getAct=function(){if(lv==N&&st=="play"&&!has.air&&!pl.hid&&!(trn.t>0)&&!(pl.fl|0)&&nearR(meja(),36))
+  return{l:"Ambil sejag air 💧",f:()=>{if(zp("Sejag Air","💧")!==false)has.air=true}};return _ga.apply(this,arguments)};
+const _bk=drawBK;drawBK=function(){_bk.apply(this,arguments);if(lv!=N||(pl.fl|0)||has.air)return;const m=meja(),x=m.x+m.w/2,y=m.y+m.h/2;X.save();O(X,x,y,24,24,"#ffd54f66");E(X,"🫗",x,y+9,24);X.restore()};
+/* butang pilih tuang di Fireplace */
+const bar=document.createElement("div");bar.style.cssText="position:fixed;left:0;right:0;top:64px;z-index:70;display:none;gap:10px;justify-content:center";document.body.appendChild(bar);
+const btn=(k,label,c)=>{const b=document.createElement("button");b.textContent=label;b.dataset.tuang=k;b.style.cssText="font:bold 16px sans-serif;padding:12px 16px;border:0;border-radius:12px;color:#fff;background:"+c;
+ b.onpointerdown=e=>{e.preventDefault();e.stopPropagation();pilih(k)};bar.appendChild(b);return b};
+const bAir=btn("air","💧 Tuang air (1)","#1e88e5"),bPet=btn("petrol","⛽ Tuang petrol (2)","#c62828");
+function pilih(k){if(lv!=N||st!="play"||!dekat||tuang||!has[k])return;
+ if(k=="petrol"&&!air){has={};zr();begin(salah,()=>lose());return}
+ if((k=="air"&&air)||(k=="petrol"&&petrol))return;tuang=k;prog=0;nz(.3,.2,k=="air"?2500:900)}
+addEventListener("keydown",e=>{if(!e.repeat&&(e.key=="1"||e.key=="2"))pilih(e.key=="1"?"air":"petrol")},true);
+setInterval(()=>{const on=lv==N&&st=="play"&&dekat&&!tuang&&!petrol&&performance.now()-seen<200;
+ bar.style.display=on?"flex":"none";bAir.style.display=has.air&&!air?"":"none";bPet.style.display=has.petrol?"":"none"},60);
+
+const _by=window.BYFX;window.BYFX=(g,px,py,dt)=>{if(_by)_by(g,px,py,dt);if(lv!=N)return;g.save();api(g,"");seen=performance.now();
+ const d=Math.hypot(px-P.x,py-P.y);dekat=d<95;g.textAlign="center";g.font="bold 15px sans-serif";
+ const tag=(t,x,y)=>{const w=g.measureText(t).width+18;R(g,x-w/2,y-17,w,24,"#000c");g.fillStyle="#fff";g.fillText(t,x,y)};
+ if(!petrol){O(g,P.x,P.y,60+Math.sin(performance.now()/200)*4,46,"#ffd54f33");
+  tag(!has.air&&!air?"Fireplace — ambil air & petrol dulu":air&&!has.petrol?"Sekarang ambil petrol di Stor":air?"Tuang petrol ⛽":"Tuang yang mana dulu?",P.x,P.y-42);
+  if(tuang){if(!dekat)tuang=null;else{prog+=dt;E(g,tuang=="air"?"💧":"⛽",P.x+Math.sin(prog*20)*8,P.y-6,26);R(g,P.x-50,P.y-70,100,10,"#333");R(g,P.x-50,P.y-70,100*Math.min(1,prog/1.8),10,"#76ff03");
+    if(prog>=1.8){if(tuang=="air"){air=true;buang("Sejag Air");has.air=false;toast("Fireplace dah disiram 💧")}else{petrol=true;buang("Petrol");toast("Siap! Jauhkan diri 🏃")}tuang=null}}}}
+ else{tag("Lari jauh dari fireplace!",px,py-40);if(d>260){petrol=false;air=false;has={air:true,petrol:true};dekat=false;begin(akhir,()=>{pranks[N].set=true;pranks[N].done=true;winG()})}}
+ g.restore()};
+/* fireplace jadi halangan hanya untuk level ni */
+const HAL={n:"Fireplace",x:BOX.x,y:BOX.y,w:BOX.w,h:BOX.h};
+const _bm=beginM;beginM=function(){_bm.apply(this,arguments);if(lv==N&&st=="play")begin(intro,()=>toast("Ambil sejag air (Dapur) & petrol (Stor Lama)"))};
+const _rs=reset;reset=function(){_rs.apply(this,arguments);A=null;has={};tuang=null;prog=0;air=petrol=dekat=false;
+ const S=window.RHBY&&RHBY.SOLID;if(S){const i=S.indexOf(HAL);if(i>=0)S.splice(i,1);if(lv==N)S.push(HAL)}
+ if(lv==N)LV[N].ln="Rumah Cikgu Salmah — Babak Khas 12"};
+const _tg=tgt;tgt=function(){if(lv!=N||esc)return _tg.apply(this,arguments);
+ if(pl.fl|0){const q=nst(pl.x,pl.y);return{x:q.x,y:q.y,l:"🪜 Turun ke bawah"}}
+ if(!has.air&&!air){const m=meja();return{x:m.x+m.w/2,y:m.y+m.h/2,l:"💧 Sejag air"}}
+ return has.petrol?{x:542,y:40,l:"🔥 Fireplace (belakang Dapur)"}:{x:480,y:628,l:"⛽ Stor Lama (halaman depan)"}};
+})();
+</script>
+<script>
+/* ===== BABAK KHAS: LEVEL 13 — MANDI JELO (level 84) ===== */
+(()=>{
+const N=84,TUB=()=>RH2.F.find(o=>o.n=="Tab Mandi 2");
+pranks[N]=T0("Mandi Jelo","🍮",{wx:-999,wy:-999,txt:"EEEE!! APA YANG LEMBIK NI?! JELOOO!! 😱",em:"😱",re:"🍮"});
+const steps=[
+ {l:"Ambil jelo",ic:"🍮",fl:0,r:()=>FL[0].F.find(o=>o.n=="Peti Sejuk"),f:()=>zp("Jelo","🍮")},
+ {l:"Ambil sabun",ic:"🧼",fl:1,r:()=>RH2.F.find(o=>o.n=="Cermin dan Sink 1"),f:()=>zp("Sabun","🧼")},
+ {l:"Tuang jelo dalam bathtub",ic:"🍮",fl:1,r:TUB,f:()=>{buang("Jelo");tone(200,.3,"sine",.2,90);toast("Jelo dah masuk! Sekarang tutup dengan sabun 🧼")}},
+ {l:"Tutup jelo dengan sabun",ic:"🧼",fl:1,r:TUB,f:()=>{buang("Sabun");tone(700,.2,"sine",.15,1200);toast("Buih sabun dah tutup jelo! Lari jauh 🏃")}}];
+const buang=n=>{pl.inv=pl.inv.filter(t=>!String(t).startsWith("z"+n+"|"));pl.sel=0};
+LV[N]={...LV[72],no:"Babak Khas: Level 13",n:"Mandi Jelo",p:N,ic:"🛁",fc:"😌",
+ story:"Cikgu Salmah nak berendam dalam bathtub sebelah biliknya. Jom ganti air mandi dia dengan jelo!",
+ obj:"Ambil JELO (Peti Sejuk, Dapur) + SABUN (Sink Bilik Air 1) → tuang jelo dalam BATHTUB (Bilik Air 2) → tutup dengan sabun → jauhkan diri!",
+ s:steps.map(s=>stp(s.l,{x:-999,y:-999,w:1,h:1},s.ic,()=>false))};
+LV[N].storyA=LV[N].story;
+window.BKX=Object.assign({},window.BKX,{[N]:{wtxt:"Jauhkan diri dari bilik air 🏃"}});
+let A=null,done=false;
+const O=(x,y,rx,ry,c)=>{X.fillStyle=c;X.beginPath();X.ellipse(x,y,rx,ry,0,0,7);X.fill()};
+const E=(t,x,y,z)=>{X.font=z+"px sans-serif";X.textAlign="center";X.fillStyle="#000";X.fillText(t,x,y)};
+function jelo(t,goyang){const k=TUB(),x=k.x+k.w/2,y=k.y+k.h/2,g=goyang?Math.sin(t*14)*2:Math.sin(t*3)*.6;
+ O(x,y,k.w/2-3+g,k.h/2-3-g,"rgba(236,64,122,.85)");O(x-k.w/5+g,y-4,6,3,"rgba(255,255,255,.6)")}
+function buih(t){const k=TUB();for(let i=0;i<60;i++){const x=k.x+6+((i*.618034)%1)*(k.w-12),y=k.y+6+((i*.754877)%1)*(k.h-12);O(x+Math.sin(t*2+i)*1.2,y,5+i%3*2,5+i%3*2,i%3?"#fff":"#e1f5fe")}}
+/* Cikgu pakai baju mandi (kepala ikut setting hijab/sanggul) */
+function robe(x,y,a,sz){const b=tpTeachBody;tpTeachBody=()=>{O(-2,0,12,15,"#f48fb1");X.fillStyle="#ec407a";X.fillRect(-11,-2,19,4);O(6,-13,3.5,3.5,"#f5cba7");O(6,13,3.5,3.5,"#f5cba7")};
+ try{CIKGU(x,y,a,sz)}finally{tpTeachBody=b}}
+const Q=Math.PI/2;
+const intro=[
+ {v:"masuk",say:"Penatnya mengajar hari ni..."},
+ {v:"tengok",say:"Nanti cikgu nak berendam lama-lama dalam bathtub ni. 🛁"},
+ {v:"keluar",say:"Cikgu pergi ambil tuala dulu."}];
+const akhir=[
+ {v:"pintu",say:"(Pintu ditutup. Cikgu tukar baju mandi...)"},
+ {v:"datang",say:"Wah, banyaknya buih! Cantik betul. 🫧"},
+ {v:"rendam",say:"Ahhh... eh? Kenapa air ni lembik semacam?"},
+ {v:"jelo",say:"EEEE!! JELO?! Satu badan cikgu melekit!! 😱"},
+ {v:"marah",say:"SIAPA ISI BATHTUB CIKGU DENGAN JELO?! 😡"}];
+function begin(list,fin){A={list,i:0,t:0,all:0,fin};st="cs"}
+function next(){if(!A)return;A.t=0;if(++A.i>=A.list.length){const f=A.fin;A=null;st="play";f()}else{if(A.list[A.i].v=="jelo"){tone(180,.5,"sine",.3,70);shk=12}else tone(620,.12,"triangle",.14,760)}}
+const mine=()=>st=="cs"&&A&&lv==N;
+const _dr=draw;draw=function(){if(!mine())return _dr.apply(this,arguments);
+ A.t+=FDT;A.all+=FDT;const s=A.list[A.i],t=A.all,v=s.v,u=Math.min(1,A.t/1.8),k=TUB(),cx=k.x+k.w/2,cy=k.y+k.h/2;
+ /* lukis peta tingkat 2 tanpa watak, lepas tu zoom ke Bilik Air 2 */
+ const o={fl:pl.fl,x:pl.x,y:pl.y},o2={x:T.x,y:T.y,fl:T.fl},c0=cam,h0=cln;cam=0;cln=true;pl.fl=1;pl.x=pl.y=-999;T.x=T.y=-999;setF(1);
+ try{_dr.apply(this,arguments)}finally{cam=c0;cln=h0;Object.assign(pl,o);Object.assign(T,o2);setF(pl.fl)}
+ const z=1,x0=0,f=X.canvas.width/W;
+ X.save();X.setTransform(1,0,0,1,0,0);X.drawImage(X.canvas,x0*f,0,W/z*f,H/z*f,0,0,X.canvas.width,X.canvas.height);X.restore();
+ X.save();X.setTransform(f*z,0,0,f*z,-x0*z*f,0);
+ if(v!="masuk"&&v!="tengok"&&v!="keluar"){jelo(t,v=="jelo");if(v=="datang"||v=="rendam"||v=="pintu")buih(t)}
+ if(v=="masuk")CIKGU(850+u*45,150-u*30,Math.atan2(-30,45),1.3);
+ else if(v=="tengok"){CIKGU(cx,cy+42,-Q,1.3);E("💭",cx+28,cy+30,16)}
+ else if(v=="keluar")CIKGU(895-u*48,120+u*34,Math.atan2(34,-48),1.3);
+ else if(v=="pintu"){rr(842,52,126,136,"#8d6e63");E("🚪",905,112,38);txt("Tukar baju...",905,148,13,"#fff")}
+ else if(v=="datang"){robe(848+u*48,154-u*38,Math.atan2(-38,48),1.3);E("🎵",870,100+Math.sin(t*5)*4,16)}
+ else if(v=="rendam"){robe(cx,cy+2,Q,1.15);buih(t+1);CIKGU(cx,cy,Q,1.15);E("❓",cx+30,cy-4,20)}
+ else if(v=="jelo"){const g=Math.sin(t*30)*2;robe(cx+g,cy,Q,1.3);for(let i=0;i<14;i++)O(cx+Math.cos(i*.9+t*4)*(22+i*2),cy+Math.sin(i*.9+t*4)*(14+i),4,4,"#ec407a");E("❗",cx+34,cy,22)}
+ else{robe(cx,cy+46,Q,1.35);[[-6,44],[7,52],[0,34],[-10,58],[12,40]].forEach(([a,b])=>O(cx+a,cy+b,4,3,"rgba(236,64,122,.9)"));E("💢",cx+30,cy+34,20);E("😡",cx,cy+20,14)}
+ X.restore();X.save();X.setTransform(f,0,0,f,0,0);
+ rr(0,0,W,44,"#000");rr(0,H-150,W,150,"#000");rr(90,H-138,W-180,104,"#fff8e1");CIKGU(148,H-86,0,2.4);
+ txt("Cikgu Salmah",200,H-108,16,"#c62828","left");wrap(s.say,200,H-78,W-320,24,19,"#222");txt("Ketik / Enter untuk seterusnya ▶▶",W/2,H-12,13,"#ccc");X.restore();
+ if(A.t>3.8)next()};
+const tap=e=>{if(!mine())return;e.preventDefault();e.stopImmediatePropagation();if(A.t>.5&&!e.repeat)next()};
+addEventListener("pointerdown",tap,true);
+addEventListener("keydown",e=>{if(["Enter"," ","Escape"].includes(e.key))tap(e)},true);
+const _bm=beginM;beginM=function(){_bm.apply(this,arguments);if(lv==N&&st=="play")begin(intro,()=>toast("Ambil jelo (Dapur) & sabun (Bilik Air 1) 🍮🧼"))};
+const _rs=reset;reset=function(){_rs.apply(this,arguments);A=null;done=false;if(lv==N)LV[N].ln="Rumah Cikgu Salmah — Babak Khas 13"};
+const _ga=getAct;getAct=function(){const s=lv==N&&st=="play"&&!pl.hid&&!(trn.t>0)&&steps[Z.n];
+ if(s&&(pl.fl|0)==s.fl&&nearR(s.r(),36))return{l:s.l+" "+s.ic,f:()=>{if(s.f()!==false)Z.n++}};
+ return _ga.apply(this,arguments)};
+/* lepas siap: jauhkan diri → babak akhir */
+const _ut=updT;updT=function(dt){_ut.apply(this,arguments);
+ if(lv!=N||st!="play"||done||Z.n<steps.length)return;const k=TUB();
+ if(!(pl.fl|0)||D(pl.x-k.x-k.w/2,pl.y-k.y-k.h/2)>300){done=true;begin(akhir,()=>{pranks[N].set=true;pranks[N].done=true;winG()})}};
+const _tg=tgt;tgt=function(){const s=lv==N&&!esc&&steps[Z.n];if(!s)return _tg.apply(this,arguments);
+ if((pl.fl|0)!=s.fl){const q=nst(pl.x,pl.y);return{x:q.x,y:q.y,l:s.fl?"🪜 Naik ke Tingkat 2":"🪜 Turun ke bawah"}}
+ const r=s.r();return{x:r.x+r.w/2,y:r.y+r.h/2,l:s.ic+" "+s.l}};
+const _bk=drawBK;drawBK=function(){_bk.apply(this,arguments);if(lv!=N)return;const t=performance.now()/1000,s=steps[Z.n];X.save();
+ if((pl.fl|0)==1){if(Z.n>=3)jelo(t);if(Z.n>=4)buih(t)}
+ if(s&&(pl.fl|0)==s.fl){const r=s.r(),x=r.x+r.w/2,y=r.y+r.h/2;O(x,y,26+Math.sin(t*5)*4,24,"#ffd54f66");E(s.ic,x,y+8,22)}
+ X.restore()};
+})();
+</script>
+<script>
+/* ===== BABAK KHAS: LEVEL 14 — SAUNA BUSUK (level 85) ===== */
+(()=>{
+const N=85,BOM={x:600,y:450},CH={x:296,y:279};
+pranks[N]=T0("Sauna Busuk","💣",{wx:-999,wy:-999,txt:"BUSUKNYA!! SIAPA CAMPAK BOM BUSUK NI?! 🤢",em:"🤢",re:"💨"});
+LV[N]={...LV[72],no:"Babak Khas: Level 14",n:"Sauna Busuk",p:N,ic:"💣",fc:"😌",
+ story:"Cikgu Salmah bersenam dekat sauna. Jom sediakan bom busuk untuk dia!",
+ obj:"Ambil BOM BUSUK (Basement, pintu tersembunyi belakang Tangga Kiri) → Halaman Belakang → naik tangga ke ATAS SAUNA → campak bom!",
+ s:["Ambil bom busuk di Basement","Naik atas sauna & campak bom"].map(l=>stp(l,{x:-999,y:-999,w:1,h:1},"💣",()=>false))};
+LV[N].storyA=LV[N].story;
+window.BKX=Object.assign({},window.BKX,{[N]:{wtxt:"Tunggu Cikgu kena bau 🤢"}});
+let A=null,seen=0;
+const O=(g,x,y,rx,ry,c)=>{g.fillStyle=c;g.beginPath();g.ellipse(x,y,rx,ry,0,0,7);g.fill()};
+const E=(g,t,x,y,z)=>{g.font=z+"px sans-serif";g.textAlign="center";g.fillStyle="#000";g.fillText(t,x,y)};
+const bom=(g,x,y,r)=>{O(g,x,y,r,r,"#37474f");O(g,x-r*.3,y-r*.3,r*.25,r*.25,"#90a4ae");g.strokeStyle="#76ff03";g.lineWidth=3;g.beginPath();g.moveTo(x+r*.5,y-r*.7);g.quadraticCurveTo(x+r,y-r*1.6,x+r*1.5,y-r*1.2);g.stroke();E(g,"🤢",x,y+r*.4,r)};
+const gas=(g,x,y,t,n,s)=>{for(let i=0;i<n;i++){const u=(t*.35+i/n)%1;O(g,x+Math.sin(i*2.4+t)*s*u,y+Math.cos(i*1.7+t)*s*.7*u,9+u*20,9+u*20,"rgba(124,179,66,"+(.6*(1-u)).toFixed(2)+")")}};
+const KITA=(g,x,y,a,sz)=>{g.save();g.translate(x,y);g.scale(sz,sz);g.rotate(a);tpPlBody();g.restore()};
+const intro=[
+ {v:"senam",say:"Satu, dua, tiga, empat! Sihat badan, segar otak! 💪"},
+ {v:"senam",say:"Lima, enam, tujuh, lapan! Fuhh, berpeluh sungguh."}];
+const pergi=[
+ {v:"cakap",say:"Lenguh pula badan lepas bersenam. Cikgu nak masuk sauna lah! 🧖"},
+ {v:"masuk",say:"Ahhh, masa untuk berehat dalam sauna~"}];
+const akhir=[
+ {v:"campak",say:"Hup! Bom busuk masuk ikut lubang atas bumbung!"},
+ {v:"bau",say:"Hmm? Bau apa ni... 🤨"},
+ {v:"keluar",say:"Uwekk!! Busuknya!! Tak boleh tahan!! 🤢"},
+ {v:"marah",say:"SIAPA CAMPAK BOM BUSUK DALAM SAUNA NI?! 😡"}];
+function begin(list,fin){A={list,i:0,t:0,all:0,fin};st="cs"}
+function next(){if(!A)return;A.t=0;if(++A.i>=A.list.length){const f=A.fin;A=null;st="play";f()}else{if(A.list[A.i].v=="bau")nz(.6,.4,500);else tone(620,.12,"triangle",.14,760)}}
+const mine=()=>st=="cs"&&A&&lv==N;
+const _dr=draw;draw=function(){if(!mine())return _dr.apply(this,arguments);
+ A.t+=FDT;A.all+=FDT;const s=A.list[A.i],t=A.all,v=s.v,u=Math.min(1,A.t/2),g=X;
+ g.save();g.setTransform(1,0,0,1,0,0);g.fillStyle="#6fae3f";g.fillRect(0,0,W,H);
+ window.CSVIEW(g,375);g.drawImage(RHBY.bg,0,0);
+ if(v=="senam"){const k=(Math.sin(t*6)+1)/2;CIKGU(505,420-k*8,Math.PI/2+(k-.5)*.7,1.7+k*.2);E(g,"💦",540,398,18)}
+ else if(v=="cakap"){CIKGU(505,420,Math.PI,1.7);E(g,"🧖",540,385,24)}
+ else if(v=="masuk"){if(u<.95)CIKGU(505-u*150,420-u*45,Math.atan2(-45,-150),1.7);else gas(g,200,300,0,0,0)}
+ else if(v=="campak"){KITA(g,320,360,Math.atan2(-81,-24),1.8);if(u<.75){const k=u/.75;bom(g,320+(CH.x-320)*k,340+(CH.y-340)*k-Math.sin(k*Math.PI)*55,13*(1+Math.sin(k*Math.PI)*.4))}else E(g,"💨",CH.x,CH.y+8,30)}
+ else if(v=="bau"){KITA(g,320,360,-Math.PI/2,1.8);gas(g,CH.x,CH.y,t,9,50);E(g,"❓",175,330,30)}
+ else{gas(g,233,350,t,18,130);gas(g,352,378,t+.5,8,60);
+  if(v=="keluar"){const x=355+u*150;CIKGU(x,385+u*30+Math.sin(t*25)*2,0,1.7);E(g,"🤢",x+8,350,24)}
+  else{CIKGU(505,415+Math.sin(t*18)*2,Math.PI,1.9);E(g,"😡",505,378,24);E(g,"💢",545,400,22)}}
+ g.restore();g.save();g.setTransform(1,0,0,1,0,0);
+ rr(0,0,W,44,"#000");rr(0,H-150,W,150,"#000");rr(90,H-138,W-180,104,"#fff8e1");CIKGU(148,H-86,0,2.4);
+ txt("Cikgu Salmah",200,H-108,16,"#c62828","left");wrap(s.say,200,H-78,W-320,24,19,"#222");txt("Ketik / Enter untuk seterusnya ▶▶",W/2,H-12,13,"#ccc");g.restore();
+ if(A.t>3.6)next()};
+const tap=e=>{if(!mine())return;e.preventDefault();e.stopImmediatePropagation();if(A.t>.5&&!e.repeat)next()};
+addEventListener("pointerdown",tap,true);
+addEventListener("keydown",e=>{if(["Enter"," ","Escape"].includes(e.key))tap(e)},true);
+/* bom busuk dalam Basement */
+window.KHBS=(g,px,py)=>{if(lv!=N||Z.n)return;g.save();O(g,BOM.x,BOM.y,34+Math.sin(performance.now()/200)*4,34,"#ffd54f66");bom(g,BOM.x,BOM.y+2,17);
+ g.font="bold 14px sans-serif";g.fillStyle="#fff";g.fillText("Bom Busuk",BOM.x,BOM.y-40);g.restore();
+ if(Math.hypot(px-BOM.x,py-BOM.y)<52&&zp("Bom Busuk","💣")!==false){Z.n=1;begin(pergi,()=>toast("Cikgu dah masuk sauna! Pergi Halaman Belakang & naik tangga sauna 🪜"))}};
+/* butang campak (atas bumbung) */
+const bar=document.createElement("div");bar.style.cssText="position:fixed;left:0;right:0;top:64px;z-index:70;display:none;justify-content:center";
+const b=document.createElement("button");b.textContent="💣 Campak bom busuk (1)";b.style.cssText="font:bold 17px sans-serif;padding:13px 18px;border:0;border-radius:12px;color:#fff;background:#558b2f";bar.appendChild(b);document.body.appendChild(bar);
+const boleh=()=>lv==N&&st=="play"&&window.BYROOF&&Z.n==1&&performance.now()-seen<200;
+function campak(){if(!boleh())return;Z.n=2;zr();begin(akhir,()=>{pranks[N].set=true;pranks[N].done=true;winG()})}
+b.onpointerdown=e=>{e.preventDefault();e.stopPropagation();campak()};
+addEventListener("keydown",e=>{if(!e.repeat&&e.key=="1")campak()},true);
+setInterval(()=>{bar.style.display=boleh()?"flex":"none"},60);
+let spr=null,gaya;
+function sprite(){if(spr&&gaya===!!window.SANGGUL)return spr;gaya=!!window.SANGGUL;
+ const ambil=c=>{X.save();X.setTransform(1,0,0,1,0,0);X.globalAlpha=1;X.fillStyle=c;X.fillRect(0,0,120,120);CIKGU(60,60,Math.PI/2,1.6);const d=X.getImageData(0,0,120,120);X.restore();return d};
+ const k=ambil("#000"),w=ambil("#fff").data,q=k.data;for(let i=0;i<q.length;i+=4){const al=255-(w[i+1]-q[i+1]);q[i+3]=al;if(al)for(let j=0;j<3;j++)q[i+j]=q[i+j]*255/al}
+ spr=document.createElement("canvas");spr.width=spr.height=120;spr.getContext("2d").putImageData(k,0,0);return spr}
+const _by=window.BYFX;window.BYFX=(g,px,py,dt)=>{if(_by)_by(g,px,py,dt);if(lv!=N)return;seen=performance.now();g.save();
+ const tag=(t,x,y)=>{g.font="bold 15px sans-serif";g.textAlign="center";const w=g.measureText(t).width+18;g.fillStyle="#000c";g.fillRect(x-w/2,y-17,w,24);g.fillStyle="#fff";g.fillText(t,x,y)};
+ if(!Z.n){const t=performance.now()/1000,k=(Math.sin(t*6)+1)/2;const y=420-k*8,z=1.3+k*.15;
+  O(g,505,420,70,70,"rgba(255,23,68,.18)");g.save();g.translate(505,y);g.rotate((k-.5)*.7);g.drawImage(sprite(),-37.5*z,-37.5*z,75*z,75*z);g.restore();E(g,"💦",535,398,16);
+  if(Math.hypot(px-505,py-420)<70&&st=="play"){toast("Cikgu nampak awak! 😡");lose()}}
+ if(Z.n==1&&!window.BYROOF){O(g,402,366,52+Math.sin(performance.now()/200)*4,56,"#ffd54f55");tag("🪜 Naik atas sauna",402,300);
+  if(px>358&&px<446&&py>318&&py<418){window.BYSET=[320,380];window.BYROOF=true;tone(300,.2,"triangle",.15,600)}}
+ if(window.BYROOF&&Z.n==1){O(g,CH.x,CH.y,30+Math.sin(performance.now()/200)*4,30,"#ffd54f77");tag("Cikgu ada kat bawah... campak bom!",233,225)}
+ if(Z.n&&!window.BYROOF||window.BYROOF)E(g,"🧖",170,300,26);
+ g.restore()};
+/* Level ni Cikgu ada kat LUAR (senaman → sauna), jadi dia tiada dalam rumah */
+const keluar=()=>Object.assign(T,{x:-999,y:-999,fl:0,st:"patrol",seenT:0,pth:[],want:null});
+const _ut=updT;updT=function(dt){if(lv!=N)return _ut.apply(this,arguments);keluar()};
+const _dT=drawT;drawT=function(){if(lv==N&&T.x<-500)return;return _dT.apply(this,arguments)};
+const _bm=beginM;beginM=function(){_bm.apply(this,arguments);if(lv==N)keluar();if(lv==N&&st=="play")begin(intro,()=>toast("Ambil bom busuk di Basement (belakang Tangga Kiri) 💣"))};
+const _rs=reset;reset=function(){_rs.apply(this,arguments);A=null;window.BYROOF=false;window.BYSET=null;if(lv==N)LV[N].ln="Rumah Cikgu Salmah — Babak Khas 14"};
+const _tg=tgt;tgt=function(){if(lv!=N||esc)return _tg.apply(this,arguments);
+ if(pl.fl|0){const q=nst(pl.x,pl.y);return{x:q.x,y:q.y,l:"🪜 Turun ke bawah"}}
+ return Z.n?{x:542,y:40,l:"🧖 Sauna (belakang Dapur)"}:{x:383,y:358,l:"🕳 Basement"}};
+})();
+</script>
+<script>
+/* ===== BABAK KHAS: LEVEL 15 — KOSTUM HALOWIN BERSENGAT (level 86) ===== */
+(()=>{
+const N=86,BOX={x:462,y:448,w:40,h:30},POKOK={x:160,y:900},STAND={x:482,y:505};
+pranks[N]=T0("Kostum Halowin","🎃",{wx:-999,wy:-999,txt:"TEBUAN!! DALAM KOSTUM HALOWIN AKU!! TOLONGGG!! 🐝😱",em:"😱",re:"🐝"});
+LV[N]={...LV[72],no:"Babak Khas: Level 15",n:"Kostum Halowin",p:N,ic:"🎃",fc:"😍",
+ story:"Kostum helowin Cikgu Salmah dah sampai! Jom masukkan sarang tebuan dalam bungkusan tu sebelum dia buka.",
+ obj:"Ambil BOXCUTTER (Kabinet Kecil Dapur), SELLO TAPE (Meja Laptop, Ofis T2), SARUNG TANGAN (Kabinet Dapur Kiri) → ambil SARANG TEBUAN di pokok halaman depan (WAJIB pakai sarung tangan!) → buka kotak, masukkan sarang, tampal balik.",
+ s:["Ambil boxcutter, tape & sarung tangan","Ambil sarang tebuan di pokok","Buka kotak & masukkan sarang","Tampal balik kotak"].map(l=>stp(l,{x:-999,y:-999,w:1,h:1},"📦",()=>false))};
+LV[N].storyA=LV[N].story;
+window.BKX=Object.assign({},window.BKX,{[N]:{wtxt:"Tunggu Cikgu buka kotak 📦",win:"Cikgu Salmah kena serbu tebuan!"}});
+const ALAT={cutter:{n:"Boxcutter",ic:"🔪",fl:0,r:()=>zk("Kabinet Kecil Dapur")},
+ tape:{n:"Sello Tape",ic:"🧻",fl:1,r:()=>RH2.F.find(o=>o.n=="Meja Laptop Ofis")},
+ glove:{n:"Sarung Tangan",ic:"🧤",fl:0,r:()=>zk("Kabinet Dapur Kiri")}};
+let got={},box="luar",go=false,eat=0,A=null,sting=false,amaran=0;
+const E=(t,x,y,z)=>{X.font=z+"px sans-serif";X.textAlign="center";X.fillStyle="#000";X.fillText(t,x,y)};
+const kira=()=>{Z.n=box=="siap"?4:box=="isi"||box=="buka"&&got.nest?3:got.nest?2:got.cutter&&got.tape&&got.glove?1:0};
+/* tindakan di kotak */
+function kotak(){if(box=="tutup")return got.cutter?{l:"Buka kotak 🔪",f:()=>{box="buka";tone(1500,.1,"square",.2,400);nz(.2,.2,3500);toast("Kotak dah dibuka! ✂️")}}:{l:"Perlu boxcutter 🔪",f:()=>toast("Cari boxcutter di Kabinet Kecil Dapur 🔪")};
+ if(box=="buka")return got.nest?{l:"Masukkan sarang tebuan 🐝",f:()=>{box="isi";tone(180,.6,"sawtooth",.15,220);toast("Bzzz... sarang dah masuk! Tampal balik cepat 🧻")}}:{l:"Perlu sarang tebuan 🐝",f:()=>toast("Sarang tebuan ada di pokok halaman depan 🌳")};
+ if(box=="isi")return got.tape?{l:"Tampal balik dengan tape 🧻",f:()=>{box="siap";zr();go=true;eat=0;T.pth=[];nz(.3,.25,2500);toast("Siap! Sorok (Q) & tunggu Cikgu buka kotak 🤫")}}:{l:"Perlu sello tape 🧻",f:()=>toast("Sello tape ada di Meja Laptop, Ofis Rumah (T2) 🧻")};
+ return null}
+const _ga=getAct;getAct=function(){if(lv==N&&st=="play"&&!pl.hid&&!(trn.t>0)&&!go){
+  for(const k in ALAT){const a=ALAT[k];if(!got[k]&&(pl.fl|0)==a.fl&&nearR(a.r(),36))return{l:"Ambil "+a.n+" "+a.ic,f:()=>{if(zp(a.n,a.ic)!==false){got[k]=1;kira()}}}}
+  if(!(pl.fl|0)&&nearR(BOX,36)){const a=kotak();if(a)return{l:a.l,f:()=>{a.f();kira()}}}}
+ return _ga.apply(this,arguments)};
+/* sarang tebuan di pokok halaman depan */
+const _pot=window.KH2pot;window.KH2pot=(g,px,py)=>{if(_pot)_pot(g,px,py);if(lv!=N||got.nest)return;const{x,y}=POKOK,t=performance.now()/200;g.save();g.textAlign="center";g.fillStyle="#000";
+ for(let i=0;i<5;i++){g.fillStyle=i%2?"#a1887f":"#8d6e63";g.beginPath();g.ellipse(x+18,y-12+i*8,[9,15,18,15,9][i],6,0,0,7);g.fill()}g.fillStyle="#3e2723";g.beginPath();g.arc(x+18,y+10,4,0,7);g.fill();g.font="18px sans-serif";for(let i=0;i<4;i++)g.fillText("🐝",x+18+Math.cos(t+i*1.6)*34,y+4+Math.sin(t*1.3+i*1.6)*26);
+ g.font="bold 16px sans-serif";g.fillStyle="#fff";g.fillText(got.glove?"Ambil sarang tebuan 🧤":"⚠️ Perlu sarung tangan!",x+30,y-70);g.restore();
+ if(st!="play"||Math.hypot(px-x,py-y)>105)return;
+ if(!got.glove){if(performance.now()<amaran)return;amaran=performance.now()+3000;sting=true;pl.iv=0;toast("ADUH! Kena sengat! 🐝");nz(.8,.4,3000);lose();return}
+ if(zp("Sarang Tebuan","🐝")!==false){got.nest=1;kira();toast("Dapat sarang tebuan! Masuk rumah, pergi ke kotak 📦")}};
+const _ov=over;over=function(t,c,l){if(lv==N&&sting&&st=="lose"){t="KENA SENGAT! 🐝";l=["Tangan kosong ambil sarang tebuan? Ambil SARUNG TANGAN dulu!","R: Ulang  |  Esc: Pilih Level"]}return _ov.call(this,t,c,l)};
+const _tg=tgt;tgt=function(){if(lv!=N||go||esc)return _tg.apply(this,arguments);
+ let k=["cutter","tape","glove"].find(k=>!got[k]);
+ if(k||got.nest){const a=k?ALAT[k]:null,r=k?a.r():BOX,fl=k?a.fl:0;
+  if((pl.fl|0)!=fl){const q=nst(pl.x,pl.y);return{x:q.x,y:q.y,l:"🪜 "+(fl?"Naik ke Tingkat 2":"Turun ke Tingkat 1")}}
+  return{x:r.x+r.w/2,y:r.y+r.h/2,l:k?a.ic+" "+a.n:"📦 Kotak kostum"}}
+ if(pl.fl|0){const q=nst(pl.x,pl.y);return{x:q.x,y:q.y,l:"🪜 Turun ke Tingkat 1"}}
+ return{x:500,y:650,l:"🌳 Pokok halaman depan"}};
+/* Cikgu datang buka kotak */
+const _ut=updT;updT=function(dt){if(lv!=N||st!="play")return _ut.apply(this,arguments);const p=pranks[N];
+ if(T.st=="reaksi"&&T.rt<=.25){T.st="patrol";winG();return}
+ if(go&&!p.set){T.st="patrol";
+  try{setF(T.fl);doors.forEach(o=>{if(!o.open&&D(T.x-o.x-o.w/2,T.y-o.y-o.h/2)<40)o.open=true});
+   const q=T.fl?nst(T.x,T.y):STAND;
+   if(D(T.x-q.x,T.y-q.y)>(T.fl?24:14)){if(!T.pth.length)T.pth=path(T.x,T.y,q.x,q.y);if(T.pth.length)walk(100,dt);else{T.x=q.x;T.y=q.y}}
+   else if(T.fl){T.fl=0;T.pth=[]}
+   else{if(!eat)toast("Cikgu: Haa, jom tengok kostum baru! 🎃");T.pth=[];T.a=-Math.PI/2;const b=eat;eat+=dt;if((eat/.5|0)!=(b/.5|0))tone(300,.08,"square",.1,200);
+    if(eat>2.5){box="meletup";p.set=true;p.wx=T.x;p.wy=T.y;tone(200,1,"sawtooth",.25,260)}}
+  }finally{setF(pl.fl)}return}
+ return _ut.apply(this,arguments)};
+const lebah=(x,y,n,r)=>{for(let i=0;i<n;i++)E("🐝",x+Math.cos(fx*6+i*1.9)*(r+i%3*9),y+Math.sin(fx*7+i*2.3)*(r+i%2*8),15)};
+const _bk=drawBK;drawBK=function(){_bk.apply(this,arguments);if(lv!=N)return;const fl=pl.fl|0;X.save();
+ if(!go&&!A)for(const k in ALAT){const a=ALAT[k];if(got[k]||fl!=a.fl)continue;const r=a.r(),x=r.x+r.w/2,y=r.y+r.h/2;X.fillStyle="#ffd54f66";X.beginPath();X.arc(x,y,24+Math.sin(performance.now()/200)*4,0,7);X.fill();E(a.ic,x,y+8,22)}
+ if(!fl&&box!="luar"){const x=BOX.x+BOX.w/2,y=BOX.y+BOX.h/2;rr(BOX.x,BOX.y,BOX.w,BOX.h,"#c8955a");rr(x-3,BOX.y,6,BOX.h,box=="tutup"||box=="siap"?"#fff59d":"#5d4037");E("🎃",x-10,y+5,13);
+  if(box=="buka"||box=="isi"||box=="meletup")rr(BOX.x+5,BOX.y-7,BOX.w-10,9,"#3e2723");if(box=="isi"||box=="meletup")lebah(x,y-8,box=="meletup"?7:2,14)}
+ if(pranks[N].done&&T.st=="reaksi")lebah(T.x,T.y,9,24);
+ X.restore()};
+/* ---- cutscene: telefon -> van -> bawa kotak ---- */
+const CS=[
+ {v:"call",say:"Hello? Saya Salmah. Kostum helowin saya tu dah lama tak sampai-sampai! 📱"},
+ {v:"call",say:"Apa? Dah dekat? Baik, saya tunggu kat rumah. Cepat sikit ya!"},
+ {v:"van",say:"Pip pip! Bungkusan untuk Cikgu Salmah! 🚚"},
+ {v:"bawa",say:"Yeay, sampai pun! Cikgu letak kat hall dulu."},
+ {v:"letak",say:"Jap lagi baru buka. Nak tengok TV sekejap. 📺"}];
+function scene(){const v=CS[A.i].v,f=v=="call"?1:0;pl.fl=f;setF(f);T.fl=f;T.st="patrol";T.pth=[];
+ if(v=="call"){T.x=494;T.y=565;T.a=-Math.PI/2}
+ if(v=="bawa"){T.x=500;T.y=635;T.a=-Math.PI/2;box="luar"}
+ if(v=="letak"){box="tutup";T.x=STAND.x;T.y=STAND.y}
+ tone(v=="van"?440:620,.15,"triangle",.14,760)}
+function begin(){A={i:0,t:0,all:0};st="cs";TK.on=0;scene()}
+function next(){if(!A)return;A.t=0;if(++A.i>=CS.length)end();else scene()}
+function end(){if(!A)return;A=null;box="tutup";pl.fl=0;setF(0);T.fl=0;T.x=695;T.y=480;T.a=0;T.st="patrol";T.pth=[];T.wp=0;T.wait=60;st="play";toast("Cari boxcutter 🔪, sello tape 🧻 & sarung tangan 🧤!")}
+function van(t){const u=Math.min(1,t/1.8),vx=W+200-u*(W-160);X.setTransform(1,0,0,1,0,0);rr(0,0,W,H,"#9bd3f0");rr(0,330,W,H-330,"#6fae3f");rr(0,430,W,130,"#4a5258");
+ for(let x=20;x<W;x+=42)if(x<380||x>600){rr(x,270,14,90,"#f5efe2");}rr(360,250,20,120,"#8d6e63");rr(600,250,20,120,"#8d6e63");
+ rr(vx,350,250,120,"#eceff1");rr(vx-70,390,80,80,"#cfd8dc");rr(vx-58,400,48,30,"#4ba3c7");txt("KURIER",vx+125,410,30,"#c62828");E("⚫",vx-30,488,44);E("⚫",vx+200,488,44);
+ if(t>2.1){const k=Math.min(1,(t-2.1)/.7);E("📦",vx+90-(vx+90-490)*k,420-Math.sin(k*Math.PI)*90-k*40,60)}}
+const _dr=draw;draw=function(){if(!(st=="cs"&&A&&lv==N))return _dr.apply(this,arguments);
+ A.t+=FDT;A.all+=FDT;const v=CS[A.i].v;
+ if(v=="bawa"){setF(0);if(!T.pth.length&&D(T.x-STAND.x,T.y-STAND.y)>14)T.pth=path(T.x,T.y,STAND.x,STAND.y);if(T.pth.length)walk(75,FDT)}
+ if(v=="van")van(A.t);
+ else{const c0=cam,h0=cln;cam=0;cln=true;_dr.apply(this,arguments);cam=c0;cln=h0;X.setTransform(1,0,0,1,0,0);
+  if(v=="call")E("📱",T.x+22,T.y-18,22);if(v=="bawa")E("📦",T.x,T.y-20,30)}
+ rr(0,0,W,54,"#000");rr(0,H-150,W,150,"#000");rr(90,H-138,W-180,104,"#fff8e1");CIKGU(148,H-86,0,2.4);
+ txt(v=="van"?"Penghantar Barang":"Cikgu Salmah",200,H-108,16,"#c62828","left");wrap(CS[A.i].say,200,H-78,W-320,24,19,"#222");txt("Ketik / Enter untuk seterusnya ▶▶",W/2,H-12,13,"#ccc");
+ if(A.t>3.8)next()};
+const tap=e=>{if(st!="cs"||!A||lv!=N)return;e.preventDefault();e.stopImmediatePropagation();if(A.t>.5&&!e.repeat)next()};
+addEventListener("pointerdown",tap,true);
+addEventListener("keydown",e=>{if(["Enter"," ","Escape"].includes(e.key))tap(e)},true);
+const _bm=beginM;beginM=function(){_bm.apply(this,arguments);if(lv==N&&st=="play")begin()};
+const _rs=reset;reset=function(){_rs.apply(this,arguments);got={};box="luar";go=false;eat=0;A=null;sting=false;amaran=0;if(lv==N)LV[N].ln="Rumah Cikgu Salmah — Babak Khas 15"};
+})();
+</script>
+<script>
+/* ===== v23: lengkapkan terjemahan Inggeris (Babak Khas & lain-lain) ===== */
+(()=>{
+const NEW={"👀 TUNGGU CIKGU...": "👀 WAIT FOR TEACHER...", "Panggil pengawal keselamatan! Budak ni kena bawa jumpa pengetua!": "Call security! This kid is going to see the principal!", "Naik bas sekarang! Duduk depan sebelah Cikgu sampai balik sekolah!": "Get on the bus now! You sit in front next to me until we reach school!", "Cikgu Salmah dah kena perangkap!": "Teacher Salmah walked into the trap!", "Cikgu Salmah dah kena prank cereal!": "Teacher Salmah got cereal pranked!", "TV Cikgu Salmah dah kena!": "Teacher Salmah's TV got pranked!", "Tunggu Cikgu balik tengok TV 📺": "Wait for Teacher to come back to the TV 📺", "Tunggu Cikgu makan cereal 🥣": "Wait for Teacher to eat the cereal 🥣", "Tunggu Cikgu buka surat khabar 👀": "Wait for Teacher to open the newspaper 👀", "Taklimat malam di tepi unggun api! Cikgu Salmah akan berucap panjang tentang \"disiplin kadet\" sambil menghidu bau hutan yang segar. Sayang sekali, ada stokin lama yang sudah bertahun tak dibasuh. Bantu bau itu berhijrah ke api!": "Evening briefing by the campfire! Teacher Salmah will give a long speech on \"cadet discipline\" while sniffing the fresh forest air. Too bad there's an old sock that hasn't been washed in years. Help that smell migrate to the fire!", "Babak Khas • Level 2 (buka selepas Level 1)": "Special Chapter • Level 2 (unlocks after Level 1)", "Babak Khas • Level 3 (buka selepas Level 2)": "Special Chapter • Level 3 (unlocks after Level 2)", "Babak Khas • Level 4 (buka selepas Level 3)": "Special Chapter • Level 4 (unlocks after Level 3)", "Babak Khas • Level 5 (buka selepas Level 4)": "Special Chapter • Level 5 (unlocks after Level 4)", "Kunci ": "Key ", " KUNCI|JANGAN KENA LAMPU": " KEYS|AVOID THE LIGHTS", " kunci": " keys", "Eh. Apa awak buat ni?": "Hey. What are you doing?", "CIKGU ZALEHA: Saya dengar kelas ni nakal. Kita tengok siapa lagi laju.": "TEACHER ZALEHA: I heard this class is naughty. Let's see who's faster.", "HAH! Saya dah balik.": "HAH! I'm back.", "Berani awak padam cikgu sendiri?! Berdiri atas kerusi!": "You dare delete your own teacher?! Stand on your chair!", "Pak Guard: \"Lah, saya kena berhenti ke?\"": "Guard: \"Huh, do I have to stop?\"", "Pagar sekolah sekarang tak berjaga...": "Nobody guards the school gate now...", "Oyen balik, tapi dia merajuk.": "Oyen is back, but he's sulking.", "Mana rotan saya?!": "Where's my cane?!", "Takpe. Saya ada pembaris panjang.": "Never mind. I have a long ruler.", "Rotan sudah kembali. Semua murid mengeluh.": "The cane is back. Every student sighs.", " secara kekal dari game?": " permanently from the game?", "Sekarang dah tak ada sesiapa.": "Now there's nobody left.", "Tolong buka Tong Sampah.": "Please open the Recycle Bin.", "Bilik Guru": "Staff Room", "Kepada diri sendiri: kunci komputer. Murid tu licik.": "Note to self: lock the computer. That student is sneaky.", "Tempahan sos cili ekstra pedas awak... eh, bukan awak ke yang order?": "Your extra spicy chilli sauce order... wait, wasn't it you who ordered?", "Saya tahu awak yang padam. Jumpa di kelas. Jangan lambat.": "I know you deleted it. See you in class. Don't be late.", "Siapa guna komputer saya?!": "Who used my computer?!", "Kucing, cikgu": "A cat, teacher", "Jangan tipu. Kerja rumah dah siap?": "Don't lie. Is your homework done?", "Dah siap!": "It's done!", "Kerja rumah apa?": "What homework?", "Hmph. Esok berdiri atas kerusi.": "Hmph. Tomorrow you stand on your chair.", "Sayang cikgu": "We love you, teacher", " sudah offline)": " is offline)", "Awak: ": "You: ", "Guru ganti: Cikgu Zaleha. Dia LAGI garang!": "Relief teacher: Teacher Zaleha. She's EVEN stricter!", "Tangga Naik": "Rising Stairs", "Tamat Mengejut": "Surprise Ending", "808 Masuk": "808 Enters", "Kereta Luncur ⬆": "Coaster Climb ⬆", "tamat": "done", "Kotak Muzik": "Music Box", "Naik Tangga": "Going Upstairs", " • Kena ": " • Hit ", "Muzik Latar: Intip & Kejar": "Background Music: Sneak & Chase", "Muzik Ceria (tema pastel)": "Cheerful Music (pastel theme)", "REMIX: Muzik Ceria": "REMIX: Cheerful Music", "EXTENDED: Muzik Ceria": "EXTENDED: Cheerful Music", "EXTENDED REMIX: Muzik Ceria": "EXTENDED REMIX: Cheerful Music", "Salji turun, pesta, pediangan & korus akhir": "Falling snow, party, fireplace & final chorus", "🪙 Semua level 10000 🪙 & item kedai dibuka": "🪙 10000 🪙 on every level & all shop items unlocked", "Tampal kod cheat di sini:\n(taip \"senarai\" untuk lihat semua kod)": "Paste a cheat code here:", "\" hanya boleh semasa bermain": "\" only works during gameplay", "Pintu depan": "Front door", "Pokok": "Tree", "Pagar kereta": "Car gate", "Ke backyard": "To backyard", "Tingkap (ke bilik tv)": "Window (to TV room)", "Tingkap (ke bilik sebelah kiri bilik piano)": "Window (to the room left of the piano room)", "Tangga(ladder ke tingkat 2)": "Ladder (to floor 2)", "Tangga": "Stairs", "📍 Halaman Depan": "📍 Front Yard", "BILIK TIDUR 1": "BEDROOM 1", "RUANG ATAS": "UPSTAIRS", "BILIK CIKGU SALMAH": "TEACHER SALMAH'S ROOM", "DEWAN TINGKAT 2": "FLOOR 2 HALL", "BILIK SEKSA": "TORTURE ROOM", "BILIK PATUNG": "STATUE ROOM", "BILIK GIM": "GYM", "OFIS RUMAH": "HOME OFFICE", "BILIK TIDUR 3": "BEDROOM 3", "BILIK TIDUR 4": "BEDROOM 4", "Naik ke Tingkat 2": "Go up to Floor 2", "ADOIII!! JARI AKU KENA PERANGKAP TIKUS! 🪤😭": "OWWW!! MY FINGER IS IN A MOUSE TRAP! 🪤😭", "Cikgu Salmah nak rehat sambil baca surat khabar. Dia tak tahu ada perangkap tikus tersimpan dalam pasu bunga di depan pintu. Masa dia buat teh... giliran awak!": "Teacher Salmah wants to relax with the newspaper. She doesn't know there's a mouse trap hidden in the flower pot by the front door. While she makes tea... it's your turn!", "Cikgu Salmah nak rehat sambil baca surat khabar. Jom sediakan kejutan kecil sementara dia buat teh!": "Teacher Salmah wants to relax with the newspaper. Let's set up a little surprise while she makes tea!", "Ambil perangkap tikus di pasu bunga depan pintu (sebelah kanan) → letak atas meja antara dua tangga → tutup dengan surat khabar → sorok (Q) & tunggu!": "Take the mouse trap from the flower pot by the front door (right side) → put it on the table between the two staircases → cover it with the newspaper → hide (Q) & wait!", "Ambil Perangkap Tikus (pasu depan pintu)": "Take the Mouse Trap (front door pot)", "Perangkap ada di luar, pasu bunga sebelah kanan pintu 🌷": "The trap is outside, in the flower pot right of the door 🌷", "Letak perangkap atas meja": "Put the trap on the table", "Perangkap atas meja! Sekarang tutup 📰": "The trap is on the table! Now cover it 📰", "Tutup dengan surat khabar": "Cover it with the newspaper", "Siap! Sorok (Q) & tunggu Cikgu 🤫": "Done! Hide (Q) & wait for Teacher 🤫", "Dapat perangkap tikus! Masuk rumah, pergi ke meja 🤫": "Got the mouse trap! Go inside to the table 🤫", "Haaa... penatnya! Hari ni cikgu nak rehat puas-puas.": "Haaa... so tired! Today I'm going to rest properly.", "Eh, surat khabar pagi tadi cikgu belum baca lagi!": "Oh, I haven't read this morning's newspaper!", "Ha, ni pun dia. 📰": "Ah, here it is. 📰", "Letak atas meja dulu...": "I'll put it on the table first...", "Jap lagi baru baca. Nak buat teh dulu. ☕": "I'll read it in a bit. Tea first. ☕", "Teh panas, surat khabar... sempurna!": "Hot tea, a newspaper... perfect!", "Cari perangkap tikus di pasu depan pintu 🌷": "Find the mouse trap in the pot by the front door 🌷", "Pagi ni Cikgu Salmah nak sarapan cereal di tempat dia letak surat khabar. Tapi cermin matanya tertinggal di Bilik Buku... inilah peluang awak!": "This morning Teacher Salmah wants cereal where she left the newspaper. But her glasses are still in the Study... here's your chance!", "Cikgu Salmah nak sarapan cereal. Jom beri dia 'perasa' kejutan masa dia cari cermin mata!": "Teacher Salmah wants cereal. Let's add a surprise 'flavour' while she looks for her glasses!", "Ambil GARAM (kabinet dapur kiri) atau SOS PEDAS (kabinet dapur sudut) → masukkan dalam cereal di meja antara dua tangga → tunggu Cikgu makan!": "Take SALT (left kitchen cabinet) or CHILLI SAUCE (corner kitchen cabinet) → put it in the cereal on the table between the stairs → wait for Teacher to eat!", " dah masuk! Cikgu datang balik... 🤫": " is in! Teacher is coming back... 🤫", "Lapar pula pagi-pagi ni. Cikgu nak makan cereal!": "So hungry this morning. I want cereal!", "Makan kat tempat surat khabar tu lah, selesa sikit.": "I'll eat where the newspaper is, it's comfier.", "Eh, cermin mata cikgu mana? Tak nampak nak baca ni!": "Huh, where are my glasses? I can't read without them!", "Mesti tertinggal kat Bilik Buku. Jap, cikgu ambil dulu.": "I must have left them in the Study. Let me get them.", "Cikgu cari cermin mata. Cepat, pergi dapur! 🧂🌶️": "Teacher is looking for her glasses. Quick, to the kitchen! 🧂🌶️", "KENAPA TV TAK HIDUP?! WAYAR PUTUS!! ✂️😫": "WHY WON'T THE TV TURN ON?! THE WIRE IS CUT!! ✂️😫", "PRANGG!! 💥 Cikgu dengar... dia datang!": "CRASH!! 💥 Teacher heard that... she's coming!", "Ktak! Wayar dah putus ✂️ Cikgu datang balik...": "Snap! The wire is cut ✂️ Teacher is coming back...", "Cikgu Salmah nak tonton rancangan kegemarannya di Bilik TV. Sementara dia pergi buat snek, awak ada masa untuk ambil alat di Stor Lama...": "Teacher Salmah wants to watch her favourite show in the TV Room. While she makes a snack, you can grab a tool from the Old Store...", "Cikgu Salmah nak tonton TV. Jom beri dia kejutan sementara dia buat snek!": "Teacher Salmah wants to watch TV. Let's surprise her while she makes a snack!", "Pergi ke Stor Lama (halaman depan, kiri) → ambil CROWBAR atau PEMOTONG WAYAR → pergi Bilik TV & prank TV → tunggu Cikgu!": "Go to the Old Store (front yard, left) → take the CROWBAR or WIRE CUTTER → go to the TV Room & prank the TV → wait for Teacher!", "Ambil crowbar / pemotong wayar di Stor": "Take the crowbar / wire cutter from the Store", "Stor Lama ada di halaman depan, sebelah kiri 🏚": "The Old Store is in the front yard, on the left 🏚", "Prank TV di Bilik TV": "Prank the TV in the TV Room", "! Sekarang pergi Bilik TV 📺": "! Now go to the TV Room 📺", "Haa, rancangan kegemaran cikgu dah nak mula! 📺": "Ah, my favourite show is about to start! 📺", "TV besar ni memang cikgu sayang betul.": "I really do love this big TV.", "Eh, tengok TV tak sah kalau tak ada snek. Jap!": "Watching TV isn't complete without snacks. One moment!", "Keropok mana pula cikgu simpan ni...": "Now where did I put the crackers...", "Cikgu sibuk cari snek. Pergi Stor Lama! 🏚": "Teacher is busy looking for snacks. Go to the Old Store! 🏚", "Cikgu ambil remote... 📺": "Teacher picks up the remote... 📺", "BAJU PARTY AKU!! KENAPA KOYAK RABAK?! ✂️😭👗": "MY PARTY DRESS!! WHY IS IT TORN TO BITS?! ✂️😭👗", "Potong baju dalam almari ✂️": "Cut the dress in the wardrobe ✂️", "BAJU PARTY AKU HANGUS!! SIAPA BAKAR NI?! 🔥😱👗": "MY PARTY DRESS IS BURNT!! WHO DID THIS?! 🔥😱👗", "Bakar baju dalam almari 🔥": "Burn the dress in the wardrobe 🔥", "Snip snip! ✂️ Baju dah koyak rabak... Cikgu akan naik tak lama lagi 🤫": "Snip snip! ✂️ The dress is in shreds... Teacher will be up soon 🤫", "Fwooosh! 🔥 Baju dah hangus... Cikgu akan naik tak lama lagi 🤫": "Fwooosh! 🔥 The dress is burnt... Teacher will be up soon 🤫", "! Sekarang ke almari Bilik Cikgu Salmah (Tingkat 2) 👗": "! Now go to the wardrobe in Teacher Salmah's Room (Floor 2) 👗", "Hmm... ada mesej baru masuk. Kawan cikgu hantar gambar. 📱": "Hmm... a new message. My friend sent a photo. 📱", "Cikgu sibuk balas mesej party. Cari GUNTING ✂️ (Ofis T2) atau MANCIS 🔥 (Dapur)!": "Teacher is busy replying. Find SCISSORS ✂️ (Office F2) or MATCHES 🔥 (Kitchen)!", "Cikgu buka almari... 👗": "Teacher opens the wardrobe... 👗", "ADUHHH!! PUNGGUNG CIKGU KENA PAKU!! 📌😭": "OUCHHH!! I SAT ON NAILS!! 📌😭", "Cikgu Salmah nak minum teh sambil berehat atas sofa di tengah dua tangga. Jom letak paku dan tutup dengan kain!": "Teacher Salmah wants to drink tea on the sofa between the two staircases. Let's put nails there and cover them with a cloth!", "Ambil PAKU (Rak Permainan) → ambil KAIN (Almari Bilik 2) → letak paku atas sofa → tutup dengan kain → sorok & tunggu!": "Take NAILS (Game Shelf) → take CLOTH (Bedroom 2 Wardrobe) → put nails on the sofa → cover with cloth → hide & wait!", "Ambil paku": "Take the nails", "Kotak Paku": "Box of Nails", "Ambil kain": "Take the cloth", "Kain Alas": "Cloth", "Letak paku atas sofa": "Put nails on the sofa", "Paku dah siap! Tutup dengan kain 🧣": "Nails are set! Cover them with the cloth 🧣", "Tutup paku dengan kain": "Cover the nails with the cloth", "Siap! Sorok (Q), Cikgu datang minum teh 🤫": "Done! Hide (Q), Teacher is coming for tea 🤫", "Cikgu bawa teh ke sofa... 🍵": "Teacher carries her tea to the sofa... 🍵", "Tunggu Cikgu duduk di sofa 🍵": "Wait for Teacher to sit on the sofa 🍵", "Cikgu Salmah dah kena paku!": "Teacher Salmah sat on the nails!", "Hmm, sedapnya kalau minum teh petang-petang ni. ☕": "Mmm, evening tea is lovely. ☕", "Air dah masak. Masukkan uncang teh...": "The water has boiled. In goes the tea bag...", "Jap, biar teh sejuk dulu. Lepas tu cikgu duduk kat sofa! 🛋️": "I'll let the tea cool. Then I'll sit on the sofa! 🛋️", "OREN!! KUCING CIKGU LARI KELUAR RUMAH!! BALIK SINI!! 🐱😱": "OREN!! MY CAT RAN OUT OF THE HOUSE!! COME BACK!! 🐱😱", "Si Oren, kucing kesayangan Cikgu Salmah, ada dalam sangkar di Bilik Seksa. Cari kunci dan buka sangkar tu!": "Oren, Teacher Salmah's beloved cat, is in a cage in the Torture Room. Find the key and open the cage!", "Ambil KUNCI (Meja Solek, Bilik Cikgu Salmah T2) → buka sangkar di Bilik Seksa (T2) → tengok Si Oren lari keluar!": "Take the KEY (Dressing Table, Teacher's Room F2) → open the cage in the Torture Room (F2) → watch Oren run outside!", "Ambil kunci sangkar": "Take the cage key", "Kunci Sangkar": "Cage Key", "Buka sangkar kucing": "Open the cat cage", "Sangkar terbuka! Si Oren merayau... 🐱 Meow!": "The cage is open! Oren is wandering... 🐱 Meow!", "Cikgu nampak sesuatu kat pintu... 👀": "Teacher spots something at the door... 👀", "Tunggu Si Oren keluar rumah 🐾": "Wait for Oren to leave the house 🐾", "Si Oren dah lari keluar rumah!": "Oren has run out of the house!", "Oren sayang, meh makan. Cikgu letak ikan sikit. 🐟": "Oren dear, come and eat. Here's some fish. 🐟", "Kamu duduk diam dalam sangkar tu ya. Semalam dah koyak langsir cikgu!": "Stay quietly in your cage. You tore my curtains last night!", "Kunci sangkar cikgu simpan kat bilik. Jangan nakal! 🔑": "I keep the cage key in my room. Don't be naughty! 🔑", "Cikgu turun bawah dulu. Bye Oren! 👋": "I'm going downstairs. Bye Oren! 👋", "KEK HARI JADI AKU MELETUP!! SIAPA TUKAR LILIN NI?! 🎆😱": "MY BIRTHDAY CAKE EXPLODED!! WHO SWAPPED THE CANDLE?! 🎆😱", "Hari ni hari jadi Cikgu Salmah! Dia dah siapkan kek di dapur. Tukar lilin tu dengan bunga api!": "It's Teacher Salmah's birthday! She has a cake ready in the kitchen. Swap the candle for a firework!", "Ambil BUNGA API (Rak Fail, Ofis Rumah T2) → tukar lilin atas kek di Meja Dapur → sorok & tunggu!": "Take the FIREWORK (File Rack, Home Office F2) → swap the candle on the cake at the Kitchen Table → hide & wait!", "Tukar lilin dengan bunga api": "Swap the candle for a firework", "Lilin dah jadi bunga api! Sorok cepat 🤫": "The candle is now a firework! Hide quickly 🤫", "Cikgu nyalakan lilin... 🔥": "Teacher lights the candle... 🔥", "Tunggu Cikgu nyalakan lilin 🎂": "Wait for Teacher to light the candle 🎂", "Kek Cikgu Salmah dah meletup!": "Teacher Salmah's cake exploded!", "Hari ni hari jadi cikgu! 🥳": "Today is my birthday! 🥳", "Kek coklat dah siap. Cantiknya! 🎂": "The chocolate cake is ready. So pretty! 🎂", "Letak lilin kat atas... siap! 🕯️": "Candle on top... done! 🕯️", "Jap, cikgu nak tengok TV sekejap sebelum tiup lilin.": "I'll watch some TV before blowing out the candle.", "Si Oren turun tangga! 🐱": "Oren went down the stairs! 🐱", "MEOW! Si Oren dah keluar rumah! 🐾": "MEOW! Oren is out of the house! 🐾", "Jom! ": "Go! ", "Syampu Bergam": "Glue Shampoo", "RAMBUT CIKGU KERAS MACAM KAYU!! SIAPA LETAK GAM?! 😱🧴": "MY HAIR IS AS HARD AS WOOD!! WHO PUT GLUE IN IT?! 😱🧴", "Ambil gam": "Take the glue", "Gam": "Glue", "Letak gam dalam syampu": "Put glue in the shampoo", "Syampu dah bercampur gam! Sorok (Q) 🤫": "The shampoo is full of glue! Hide (Q) 🤫", "Cikgu Salmah nak mandi dan cuci rambut kat bilik air sebelah biliknya. Jom letak gam dalam syampu dia!": "Teacher Salmah is going to wash her hair in the bathroom next to her room. Let's put glue in her shampoo!", "Ambil GAM (Meja Laptop, Ofis Rumah T2) → letak dalam SYAMPU (Bilik Air 2, sebelah bilik Cikgu) → sorok & tunggu!": "Take GLUE (Laptop Desk, Home Office F2) → put it in the SHAMPOO (Bathroom 2, next to Teacher's room) → hide & wait!", "Tunggu Cikgu mandi 🚿": "Wait for Teacher to shower 🚿", "Fuhh, panasnya hari ni. Rambut cikgu pun dah melekit.": "Phew, it's hot today. My hair is all sticky.", "Ni dia syampu kegemaran cikgu. Wangi bunga! 🌸": "Here's my favourite shampoo. Smells of flowers! 🌸", "Cikgu turun minum air dulu. Lepas tu baru mandi. 🚿": "I'll get a drink downstairs, then shower. 🚿", "(Pintu bilik air ditutup. Cikgu tukar baju mandi...)": "(The bathroom door closes. Teacher changes...)", "Dah siap pakai baju mandi. Masa untuk cuci rambut! 🎵": "Bathrobe on. Time to wash my hair! 🎵", "La la la~ Eh, syampu ni pekat betul hari ni... 🫧": "La la la~ Huh, this shampoo is really thick today... 🫧", "Eh?! Kenapa rambut cikgu tak boleh sikat ni?": "Huh?! Why can't I comb my hair?", "KERAS!! Rambut cikgu keras macam kayu!! 😱": "HARD!! My hair is as hard as wood!! 😱", "Sikat pun patah! SIAPA LETAK GAM DALAM SYAMPU CIKGU?! 😡": "The comb snapped! WHO PUT GLUE IN MY SHAMPOO?! 😡", "Tukar baju...": "Changing...", "Jom! Ambil gam 🩹 (Tingkat 2)": "Go! Take the glue 🩹 (Floor 2)", "Cikgu naik nak mandi... 🚿": "Teacher is coming up to shower... 🚿", "🪜 Naik ke Tingkat 2": "🪜 Go up to Floor 2", "Cikgu dah naik tangga! 👣": "Teacher is on the stairs! 👣", "ADUH!! KERUSI CIKGU PATAH!! 😡": "OUCH!! MY CHAIR BROKE!! 😡", "Cikgu Salmah nak bersenam lepas tu berjemur kat tepi kolam. Jom potong kaki kerusi malas dia!": "Teacher Salmah will exercise, then sunbathe by the pool. Let's saw the leg of her lounge chair!", "Ambil GERGAJI TANGAN (Stor Lama, halaman depan) → Halaman Belakang (pintu Dapur) → gergaji kaki kerusi malas MERAH → jauhkan diri!": "Take the HAND SAW (Old Store, front yard) → Backyard (Kitchen door) → saw the leg of the RED lounge chair → move away!", "Ambil gergaji di Stor": "Take the saw from the Store", "Gergaji kaki kerusi malas": "Saw the lounge chair leg", "Jauhkan diri dari kerusi 🏃": "Move away from the chair 🏃", "Satu, dua, tiga, empat! Badan kena sihat! 💪": "One, two, three, four! Stay healthy! 💪", "Cikgu pergi minum air dulu. Lepas ni nak berjemur kat kerusi merah kegemaran cikgu. 😎": "I'll get a drink, then sunbathe on my favourite red chair. 😎", "Ahhh, selesanya kerusi ni...": "Ahhh, this chair is so comfy...", "Kaki kerusi ni kena GERGAJI! SIAPA PUNYA KERJA NI?! 😡": "This chair leg was SAWN! WHO DID THIS?! 😡", "Dapat gergaji! Pergi Halaman Belakang (pintu Dapur) 🪚": "Got the saw! Go to the Backyard (Kitchen door) 🪚", "Dekati kerusi merah 🪚": "Get closer to the red chair 🪚", "Kaki kerusi dah dipotong! Jauhkan diri 🏃": "The chair leg is sawn! Move away 🏃", "Lari jauh dari kerusi!": "Run far from the chair!", "Ambil gergaji di Stor Lama, halaman depan 🏚": "Take the saw from the Old Store, front yard 🏚", "🪜 Turun ke bawah": "🪜 Go downstairs", "🌳 Halaman Belakang": "🌳 Backyard", "🏚 Stor Lama (halaman depan)": "🏚 Old Store (front yard)", "APA DAH JADI NI?! MUKA CIKGU HITAM!! 😡": "WHAT HAPPENED?! MY FACE IS BLACK!! 😡", "Cikgu Salmah kesejukan dan nak hidupkan fireplace kat luar dapur. Jom kenakan dia!": "Teacher Salmah is cold and wants to light the fireplace outside the kitchen. Let's get her!", "Ambil SEJAG AIR (Meja Dapur) + SEBOTOL PETROL (Stor Lama) → Fireplace (kanan pintu, luar Dapur) → tuang AIR DULU, baru petrol → jauhkan diri. Petrol dulu = MELETUP, game over!": "Take a JUG OF WATER (Kitchen Table) + a BOTTLE OF PETROL (Old Store) → Fireplace (right of the door, outside the Kitchen) → pour the WATER FIRST, then the petrol → move away. Petrol first = BOOM, game over!", "Ambil sejag air & petrol": "Take the water jug & petrol", "Tuang air, lepas tu petrol": "Pour water, then petrol", "Jauhkan diri dari fireplace 🏃": "Move away from the fireplace 🏃", "sejuk": "cold", "Sejuk betul... Nasib baik ada fireplace kat luar dapur ni.": "So cold... Luckily there's a fireplace outside the kitchen.", "pergi": "go", "Cikgu ambil selimut dulu, lepas tu baru nyalakan api.": "I'll get a blanket first, then light the fire.", "Brrr, sejuknya! Dah ada selimut, jom nyalakan api.": "Brrr, freezing! I have my blanket, let's light it.", "Uhuk uhuk! Muka cikgu hitam!! SIAPA MAIN-MAIN DENGAN FIREPLACE NI?! 😡": "Cough cough! My face is black!! WHO MESSED WITH THE FIREPLACE?! 😡", "BOOOMM!! 💥 Alamak, petrol kena bara sebelum disiram air!": "BOOOMM!! 💥 Oh no, the petrol hit the embers before the water!", "Uhuk uhuk! Muka saya hitam! 😵 Game over! Ingat, air dulu. (Di dunia sebenar, JANGAN sekali-kali main petrol dengan api.)": "Cough cough! My face is black! 😵 Game over! Remember, water first. (In real life, NEVER play with petrol and fire.)", "Awak": "You", "Dapat petrol! Pergi Fireplace — AIR DULU! 💧": "Got the petrol! To the Fireplace — WATER FIRST! 💧", "Dapat petrol! Jangan lupa sejag air kat Dapur 💧": "Got the petrol! Don't forget the water jug in the Kitchen 💧", "Ambil sejag air 💧": "Take the water jug 💧", "Sejag Air": "Water Jug", "air": "water", "💧 Tuang air (1)": "💧 Pour water (1)", "Fireplace — ambil air & petrol dulu": "Fireplace — get water & petrol first", "Sekarang ambil petrol di Stor": "Now get the petrol from the Store", "Tuang yang mana dulu?": "Which do you pour first?", "Fireplace dah disiram 💧": "The fireplace is doused 💧", "Siap! Jauhkan diri 🏃": "Done! Move away 🏃", "Lari jauh dari fireplace!": "Run far from the fireplace!", "Ambil sejag air (Dapur) & petrol (Stor Lama)": "Take the water jug (Kitchen) & petrol (Old Store)", "💧 Sejag air": "💧 Water jug", "🔥 Fireplace (belakang Dapur)": "🔥 Fireplace (behind the Kitchen)", "⛽ Stor Lama (halaman depan)": "⛽ Old Store (front yard)", "Mandi Jelo": "Jelly Bath", "EEEE!! APA YANG LEMBIK NI?! JELOOO!! 😱": "EEEE!! WHAT IS THIS SQUISHY STUFF?! JELLYYY!! 😱", "Ambil sabun": "Take the soap", "Sabun": "Soap", "Jelo dah masuk! Sekarang tutup dengan sabun 🧼": "The jelly is in! Now cover it with soap 🧼", "Tutup jelo dengan sabun": "Cover the jelly with soap", "Buih sabun dah tutup jelo! Lari jauh 🏃": "Soap suds cover the jelly! Run far away 🏃", "Cikgu Salmah nak berendam dalam bathtub sebelah biliknya. Jom ganti air mandi dia dengan jelo!": "Teacher Salmah wants to soak in the bathtub next to her room. Let's swap her bath water for jelly!", "Ambil JELO (Peti Sejuk, Dapur) + SABUN (Sink Bilik Air 1) → tuang jelo dalam BATHTUB (Bilik Air 2) → tutup dengan sabun → jauhkan diri!": "Take JELLY (Fridge, Kitchen) + SOAP (Bathroom 1 Sink) → pour jelly into the BATHTUB (Bathroom 2) → cover with soap → move away!", "Jauhkan diri dari bilik air 🏃": "Move away from the bathroom 🏃", "masuk": "enter", "Nanti cikgu nak berendam lama-lama dalam bathtub ni. 🛁": "I'm going to have a long soak in this bathtub. 🛁", "Cikgu pergi ambil tuala dulu.": "I'll go and get a towel first.", "(Pintu ditutup. Cikgu tukar baju mandi...)": "(The door closes. Teacher changes...)", "Ahhh... eh? Kenapa air ni lembik semacam?": "Ahhh... huh? Why is this water so squishy?", "EEEE!! JELO?! Satu badan cikgu melekit!! 😱": "EEEE!! JELLY?! I'm sticky all over!! 😱", "SIAPA ISI BATHTUB CIKGU DENGAN JELO?! 😡": "WHO FILLED MY BATHTUB WITH JELLY?! 😡", "Ambil jelo (Dapur) & sabun (Bilik Air 1) 🍮🧼": "Take jelly (Kitchen) & soap (Bathroom 1) 🍮🧼", "BUSUKNYA!! SIAPA CAMPAK BOM BUSUK NI?! 🤢": "IT STINKS!! WHO THREW THIS STINK BOMB?! 🤢", "Cikgu Salmah bersenam dekat sauna. Jom sediakan bom busuk untuk dia!": "Teacher Salmah is exercising by the sauna. Let's get a stink bomb ready for her!", "Ambil BOM BUSUK (Basement, pintu tersembunyi belakang Tangga Kiri) → Halaman Belakang → naik tangga ke ATAS SAUNA → campak bom!": "Take the STINK BOMB (Basement, hidden door behind the Left Stairs) → Backyard → climb the ladder ONTO THE SAUNA → drop the bomb!", "Naik atas sauna & campak bom": "Climb the sauna & drop the bomb", "Tunggu Cikgu kena bau 🤢": "Wait for Teacher to smell it 🤢", "Lenguh pula badan lepas bersenam. Cikgu nak masuk sauna lah! 🧖": "I'm sore after exercising. Time for the sauna! 🧖", "Hup! Bom busuk masuk ikut lubang atas bumbung!": "Hup! The stink bomb goes in through the roof hole!", "Uwekk!! Busuknya!! Tak boleh tahan!! 🤢": "Ewww!! It stinks!! I can't take it!! 🤢", "SIAPA CAMPAK BOM BUSUK DALAM SAUNA NI?! 😡": "WHO THREW A STINK BOMB INTO MY SAUNA?! 😡", "Cikgu dah masuk sauna! Pergi Halaman Belakang & naik tangga sauna 🪜": "Teacher is in the sauna! Go to the Backyard & climb the sauna ladder 🪜", "Cikgu nampak awak! 😡": "Teacher saw you! 😡", "🪜 Naik atas sauna": "🪜 Climb onto the sauna", "Cikgu ada kat bawah... campak bom!": "Teacher is right below... drop the bomb!", "Ambil bom busuk di Basement (belakang Tangga Kiri) 💣": "Take the stink bomb in the Basement (behind the Left Stairs) 💣", "🧖 Sauna (belakang Dapur)": "🧖 Sauna (behind the Kitchen)", "Kostum helowin Cikgu Salmah dah sampai! Jom masukkan sarang tebuan dalam bungkusan tu sebelum dia buka.": "Teacher Salmah's Halloween costume has arrived! Let's put a hornet nest in the parcel before she opens it.", "Ambil BOXCUTTER (Kabinet Kecil Dapur), SELLO TAPE (Meja Laptop, Ofis T2), SARUNG TANGAN (Kabinet Dapur Kiri) → ambil SARANG TEBUAN di pokok halaman depan (WAJIB pakai sarung tangan!) → buka kotak, masukkan sarang, tampal balik.": "Take the BOXCUTTER (Small Kitchen Cabinet), STICKY TAPE (Laptop Desk, Office F2), GLOVES (Left Kitchen Cabinet) → take the HORNET NEST from the front yard tree (gloves REQUIRED!) → open the box, put the nest in, tape it shut.", "Ambil sarang tebuan di pokok": "Take the hornet nest from the tree", "Buka kotak & masukkan sarang": "Open the box & insert the nest", "Tampal balik kotak": "Tape the box shut", "Tunggu Cikgu buka kotak 📦": "Wait for Teacher to open the box 📦", "Cikgu Salmah kena serbu tebuan!": "Teacher Salmah got swarmed by hornets!", "Buka kotak 🔪": "Open the box 🔪", "Kotak dah dibuka! ✂️": "The box is open! ✂️", "Perlu boxcutter 🔪": "You need the boxcutter 🔪", "Bzzz... sarang dah masuk! Tampal balik cepat 🧻": "Bzzz... the nest is in! Tape it shut quickly 🧻", "Perlu sarang tebuan 🐝": "You need the hornet nest 🐝", "Sarang tebuan ada di pokok halaman depan 🌳": "The hornet nest is in the front yard tree 🌳", "Tampal balik dengan tape 🧻": "Seal it with tape 🧻", "Siap! Sorok (Q) & tunggu Cikgu buka kotak 🤫": "Done! Hide (Q) & wait for Teacher to open the box 🤫", "Perlu sello tape 🧻": "You need the sticky tape 🧻", "Sello tape ada di Meja Laptop, Ofis Rumah (T2) 🧻": "The sticky tape is on the Laptop Desk, Home Office (F2) 🧻", "⚠️ Perlu sarung tangan!": "⚠️ You need gloves!", "ADUH! Kena sengat! 🐝": "OUCH! You got stung! 🐝", "Dapat sarang tebuan! Masuk rumah, pergi ke kotak 📦": "Got the hornet nest! Go inside to the box 📦", "KENA SENGAT! 🐝": "YOU GOT STUNG! 🐝", "Tangan kosong ambil sarang tebuan? Ambil SARUNG TANGAN dulu!": "Grabbing a hornet nest bare-handed? Get the GLOVES first!", "🌳 Pokok halaman depan": "🌳 Front yard tree", "Cikgu: Haa, jom tengok kostum baru! 🎃": "Teacher: Right, let's see my new costume! 🎃", "Hello? Saya Salmah. Kostum helowin saya tu dah lama tak sampai-sampai! 📱": "Hello? This is Salmah. My Halloween costume still hasn't arrived! 📱", "Apa? Dah dekat? Baik, saya tunggu kat rumah. Cepat sikit ya!": "What? Nearly here? Good, I'm waiting at home. Hurry up!", "Yeay, sampai pun! Cikgu letak kat hall dulu.": "Yay, it's here! I'll leave it in the hall.", "letak": "place", "Jap lagi baru buka. Nak tengok TV sekejap. 📺": "I'll open it later. A bit of TV first. 📺", "✅=tamat  🔓=terbuka  🔒=kunci  (nombor di kiri = nombor untuk \"⏭ Lompat ke Level\")": "✅=done  🔓=unlocked  🔒=locked  (the number on the left is for \"⏭ Jump to Level\")", "📍 Papar Waypoint Cikgu: ": "📍 Show Teacher's Waypoints: ", " (buka)": " (open)", " (tutup)": " (closed)", "🧱 Bilik: ": "🧱 Room: ", "Cikgu: waypoint ": "Teacher: waypoint ", "Ekspresi JS (boleh akses pembolehubah game, cth: pl, T, lv, doors.length, pl.x=300):": "JS expression (game variables available, e.g. pl, T, lv, doors.length, pl.x=300):", "Cikgu: ": "Teacher: ", " (buka ": " (open ", "(belum ada peristiwa — mainkan dahulu)": "(no events yet — play first)", "• 👁 Noclip dibaiki: boleh menembusi dinding & pintu (F8)": "• 👁 Noclip fixed: pass through walls & doors (F8)", "• 🥶 Bekukan Cikgu Kekal • 🧲 Panggil Cikgu • 🎯 Teleport Cikgu ke Prank": "• 🥶 Freeze Teacher Forever • 🧲 Summon Teacher • 🎯 Teleport Teacher to Prank", "• 🚪 Buka Semua Pintu": "• 🚪 Open All Doors", " • pintu ": " • door ", "PINTU DAPUR": "KITCHEN DOOR", "📍 Halaman Belakang": "📍 Backyard", "🧑‍🏫 Gaya Cikgu": "🧑‍🏫 Teacher Style", "Ambil Boxcutter 🔪": "Take Boxcutter 🔪", "Ambil Sello Tape 🧻": "Take Sticky Tape 🧻", "Ambil Sarung Tangan 🧤": "Take Gloves 🧤", "Ambil Gunting ✂️": "Take Scissors ✂️", "Ambil Mancis 🔥": "Take Matches 🔥", "Ambil Garam 🧂": "Take Salt 🧂", "Ambil Sos Pedas 🌶️": "Take Chilli Sauce 🌶️", "Ambil paku 📌": "Take the nails 📌", "Ambil kain 🧣": "Take the cloth 🧣", "Ambil kunci sangkar 🔑": "Take the cage key 🔑", "Ambil bunga api 🎆": "Take the firework 🎆", "Dapat: Sello Tape": "Got: Sticky Tape", "Dapat: Sarung Tangan": "Got: Gloves", "Ambil boxcutter, tape & sarung tangan": "Take the boxcutter, tape & gloves", "Cari boxcutter 🔪, sello tape 🧻 & sarung tangan 🧤!": "Find the boxcutter 🔪, sticky tape 🧻 & gloves 🧤!", "Cari boxcutter di Kabinet Kecil Dapur 🔪": "Find the boxcutter in the Small Kitchen Cabinet 🔪", "Penghantar Barang": "Courier", "Pip pip! Bungkusan untuk Cikgu Salmah! 🚚": "Beep beep! Parcel for Teacher Salmah! 🚚", "KURIER": "COURIER", "Tukar lilin atas kek": "Swap the candle on the cake"};
+Object.assign(TRD,NEW);
+TRD["NAMA: Pak Guard\nSTATUS: mengantuk\nHOBI: minum teh tarik"]="NAME: Guard\nSTATUS: sleepy\nHOBBY: drinking pulled tea";
+for(const k of Object.keys(NEW))if(k.trim().length>=8&&/\s/.test(k.trim())&&trFrag.indexOf(k)<0)trFrag.push(k);
+trFrag.sort((a,b)=>b.length-a.length);trC.clear();try{trL.clear()}catch(e){}
+/* teks di kanvas lain (halaman depan/belakang, stor, basement) pun diterjemah */
+const P=CanvasRenderingContext2D.prototype,fill=P.fillText,ukur=P.measureText;
+P.fillText=function(t,...a){return fill.call(this,this.canvas===X.canvas?t:tr(t),...a)};
+P.measureText=function(t){return ukur.call(this,this.canvas===X.canvas?t:tr(t))};
+})();
+</script>
+
 <script>if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 </body></html>
 
@@ -5265,7 +5758,7 @@ const SOLID=[
  {n:'Semak',x:440,y:48,w:780,h:70},{n:'Semak',x:40,y:1112,w:236,h:62},
  {n:'Kayu api',x:58,y:262,w:46,h:112},{n:'Pancuran',x:562,y:722,w:52,h:52},
  {n:'Pasu',x:616,y:990,w:34,h:34},{n:'Pasu',x:730,y:990,w:34,h:34}];
-const hit=(x,y)=>x<16||y<30||x>1584||y>1184||SOLID.some(b=>Math.hypot(x-Math.max(b.x,Math.min(x,b.x+b.w)),y-Math.max(b.y,Math.min(y,b.y+b.h)))<14);
+const hit=(x,y)=>window.BYROOF?x<128||x>338||y<248||y>458:x<16||y<30||x>1584||y>1184||SOLID.some(b=>Math.hypot(x-Math.max(b.x,Math.min(x,b.x+b.w)),y-Math.max(b.y,Math.min(y,b.y+b.h)))<14);
 const bg=document.createElement('canvas');bg.width=1600;bg.height=1200;
 (()=>{const g=bg.getContext('2d');let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
 const R=(x,y,w,h,c,r=0)=>{g.fillStyle=c;g.beginPath();g.roundRect(x,y,w,h,r);g.fill()},O=(x,y,r,c)=>{g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,7);g.fill()},EL=(x,y,rx,ry,c,rot=0)=>{g.fillStyle=c;g.beginPath();g.ellipse(x,y,rx,ry,rot,0,7);g.fill()};
@@ -5359,14 +5852,15 @@ function loop(t){if(lv<72||['menu','sel','brief','lose','win'].includes(st))retu
  if(window.RH_IN){last=0;return}
  const dt=Math.min(.05,(t-(last||t))/1000);last=t;
  let dx=((keys.d||keys.arrowright)|0)-((keys.a||keys.arrowleft)|0)+(Math.abs(jx)>.2?jx:0),dy=((keys.s||keys.arrowdown)|0)-((keys.w||keys.arrowup)|0)+(Math.abs(jy)>.2?jy:0);
+ if(window.BYSET){[px,py]=BYSET;window.BYSET=null}
  const m=Math.hypot(dx,dy);if(m){dir=Math.atan2(dy,dx);const v=(tcRun||keys.shift?340:220)*dt/Math.max(1,m);if(!hit(px+dx*v,py))px+=dx*v;if(!hit(px,py+dy*v))py+=dy*v}
  if(py>1034&&px>655&&px<725){close();pl.x=542;pl.y=66;return}
- if(px>360&&px<392&&py>325&&py<415&&!window.RH_IN){window.RH_ENTER('sauna',()=>{px=424;py=372;dir=0;keys={}});return}
+ if(lv!=85&&px>360&&px<392&&py>325&&py<415&&!window.RH_IN){window.RH_ENTER('sauna',()=>{px=424;py=372;dir=0;keys={}});return}
  {const h=pl.hid,v=pl.iv;pl.hid={x:pl.x,y:pl.y,w:1,h:1};pl.iv=1;try{updT(dt)}catch(e){}pl.hid=h;pl.iv=v}
  if(cached!==(window.SANGGUL?2:1)){cached=window.SANGGUL?2:1;snap(sp,80,()=>{X.scale(2,2);tpPlBody()})}
  const W=innerWidth,H=innerHeight,d=Math.min(1.5,devicePixelRatio||1),s=Math.max(W,H)/750;if(cv.width!=W*d||cv.height!=H*d){cv.width=W*d;cv.height=H*d}
  const Y=cv.getContext('2d'),vw=W/s,vh=H/s,ox=vw>=1600?(1600-vw)/2:Math.max(0,Math.min(1600-vw,px-vw/2)),oy=Math.max(0,Math.min(Math.max(0,1200-vh+220),py-vh*.45));
- Y.setTransform(d,0,0,d,0,0);Y.fillStyle='#33691e';Y.fillRect(0,0,W,H);Y.setTransform(d*s,0,0,d*s,-d*s*ox,-d*s*oy);Y.drawImage(bg,0,0);
+ Y.setTransform(d,0,0,d,0,0);Y.fillStyle='#33691e';Y.fillRect(0,0,W,H);Y.setTransform(d*s,0,0,d*s,-d*s*ox,-d*s*oy);Y.drawImage(bg,0,0);if(window.BYFX)BYFX(Y,px,py,dt);
  Y.fillStyle='#0004';Y.beginPath();Y.ellipse(px+4,py+6,17,13,0,0,7);Y.fill();Y.save();Y.translate(px,py);Y.rotate(dir);Y.drawImage(sp,-32,-32,64,64);Y.restore();
  Y.setTransform(d,0,0,d,0,0);Y.fillStyle='#000a';Y.fillRect(8,8,W-80,44);Y.fillRect(W-60,8,52,44);Y.fillStyle='#fff';Y.font='bold 14px sans-serif';Y.textAlign='left';Y.fillText('📍 Halaman Belakang',18,35);Y.textAlign='center';Y.fillText('⏸',W-34,36);
  const mw=112,mx=8,my=58,k=mw/1600,mh=16+1200*k;
