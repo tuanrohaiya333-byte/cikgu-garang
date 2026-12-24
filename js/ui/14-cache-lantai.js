@@ -259,81 +259,31 @@
     for (let i = 0; i < n.length; i++) if (sg[i] !== n[i]) return false;
     return true;
   }
-  function tile(dst, paint) {
-    const c = dst.getContext("2d");
+  /* lukis terus ke kanvas cache (tanpa getImageData, jadi tak sangkut masa tukar tingkat) */
+  function layer(dst, paint) {
+    const c = dst.getContext("2d"),
+      main = X;
     c.setTransform(1, 0, 0, 1, 0, 0);
     c.clearRect(0, 0, CW, CH);
-    for (let y = 0; y < H; y += 350)
-      for (let x = 0; x < W; x += 500) {
-        X.save();
-        X.setTransform(1, 0, 0, 1, 0, 0);
-        X.clearRect(0, 0, W, H);
-        X.setTransform(S, 0, 0, S, -S * x, -S * y);
-        X.globalAlpha = 1;
-        X.shadowColor = "transparent";
-        X.shadowBlur = 0;
-        paint();
-        if (RSP) {
-          X.restore();
-          RSP = 0;
-        }
-        X.setTransform(1, 0, 0, 1, 0, 0);
-        c.drawImage(C, 0, 0, Math.round(500 * S), Math.round(350 * S), Math.round(S * x), Math.round(S * y), Math.round(500 * S), Math.round(350 * S));
-        X.restore();
+    c.save();
+    c.setTransform(S, 0, 0, S, 0, 0);
+    X = c;
+    try {
+      paint();
+    } finally {
+      if (RSP) {
+        c.restore();
+        RSP = 0;
       }
-  }
-  /* lapisan lutsinar: X ialah kanvas tanpa alfa, jadi lukis atas hitam & putih lalu kira alfa */
-  function tileAlpha(dst, paint) {
-    const c = dst.getContext("2d");
-    c.setTransform(1, 0, 0, 1, 0, 0);
-    c.clearRect(0, 0, CW, CH);
-    const tw = Math.round(500 * S),
-      th = Math.round(350 * S);
-    for (let y = 0; y < H; y += 350)
-      for (let x = 0; x < W; x += 500) {
-        const pass = (bg) => {
-          X.save();
-          X.setTransform(1, 0, 0, 1, 0, 0);
-          X.fillStyle = bg;
-          X.fillRect(0, 0, W, H);
-          X.setTransform(S, 0, 0, S, -S * x, -S * y);
-          X.globalAlpha = 1;
-          X.shadowColor = "transparent";
-          X.shadowBlur = 0;
-          paint();
-          if (RSP) {
-            X.restore();
-            RSP = 0;
-          }
-          X.setTransform(1, 0, 0, 1, 0, 0);
-          const d = X.getImageData(0, 0, tw, th);
-          X.restore();
-          return d;
-        };
-        const k = pass("#000"),
-          w = pass("#fff"),
-          o = k.data,
-          q = w.data;
-        for (let i = 0; i < o.length; i += 4) {
-          const al = 255 - (q[i] - o[i] + q[i + 1] - o[i + 1] + q[i + 2] - o[i + 2]) / 3;
-          if (al <= 0.5) {
-            o[i] = o[i + 1] = o[i + 2] = o[i + 3] = 0;
-          } else {
-            const f = 255 / al;
-            o[i] = Math.min(255, o[i] * f);
-            o[i + 1] = Math.min(255, o[i + 1] * f);
-            o[i + 2] = Math.min(255, o[i + 2] * f);
-            o[i + 3] = Math.min(255, al);
-          }
-        }
-        c.putImageData(k, Math.round(S * x), Math.round(S * y));
-      }
+      c.restore();
+      X = main;
+    }
   }
   function build(n) {
     A = A || mk();
     B = B || mk();
-    tile(A, paintA);
-    tileAlpha(B, paintB);
+    layer(A, paintA);
+    layer(B, paintB);
     sg = n;
   }
   let ready = false;
@@ -368,7 +318,6 @@
           RSP = 0;
         }
         build(n);
-        X.clearRect(0, 0, W, H);
       }
       ready = true;
     },
