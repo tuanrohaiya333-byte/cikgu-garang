@@ -1,0 +1,223 @@
+:root {
+  --bg: #10131c;
+  --fg: #fff;
+  --bt: rgba(255, 255, 255, 0.18);
+  color-scheme: dark;
+}
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: radial-gradient(120% 90% at 50% 40%, #1c2340 0%, var(--bg) 62%, #07090f 100%);
+  color: var(--fg);
+  overflow: hidden;
+  font-family: system-ui, sans-serif;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+}
+body.alt {
+  --bg: #ffe3ef;
+}
+body.alt canvas {
+  filter: saturate(0.72) brightness(1.16) contrast(0.9) hue-rotate(-10deg);
+}
+canvas {
+  width: min(100vw, calc(100vh * 1.4286));
+  max-height: 100vh;
+  background: #000;
+  display: block;
+  border-radius: 14px;
+}
+@supports (height: 100dvh) {
+  canvas {
+    width: min(100vw, calc(100dvh * 1.4286));
+    max-height: 100dvh;
+  }
+}
+@media (max-width: 760px), (pointer: coarse) {
+  canvas {
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
+canvas {
+  touch-action: none;
+}
+#tc {
+  display: none;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 280px;
+  pointer-events: none;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+#js {
+  pointer-events: auto;
+  position: absolute;
+  left: 18px;
+  bottom: 18px;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: var(--bt);
+  border: 2px solid #fff6;
+}
+#kn {
+  position: absolute;
+  left: 40px;
+  top: 40px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #fffc;
+}
+#bs {
+  position: absolute;
+  right: 8px;
+  bottom: 6px;
+  width: 250px;
+  height: 250px;
+  pointer-events: none;
+}
+#tc button {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid #fff8;
+  background: var(--bt);
+  color: var(--fg);
+  font-weight: 800;
+  font-size: 12px;
+  pointer-events: auto;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+#tc button {
+  box-shadow: inset 0 1px 0 #fff3;
+  text-shadow: 0 1px 2px #000a;
+}
+#tc button:active {
+  background: #ffd54fcc;
+  transform: scale(0.92);
+  color: #201400;
+  text-shadow: none;
+}
+#js {
+  box-shadow: inset 0 0 22px #ffffff14;
+}
+#kn {
+  box-shadow: inset 0 -4px 8px #0003;
+  background: radial-gradient(circle at 35% 30%, #fff, #ffe9a8);
+}
+@media (prefers-reduced-motion: reduce) {
+  #tc button {
+    transition: none;
+  }
+}
+#bs button[data-k="E"] {
+  left: 150px;
+  top: 150px;
+  width: 92px;
+  height: 92px;
+  font-size: 16px;
+  background: rgba(255, 213, 79, 0.35);
+}
+#bs button[data-k="S"] {
+  left: 36px;
+  top: 168px;
+  width: 70px;
+  height: 70px;
+}
+#bs button[data-k="Q"] {
+  left: 60px;
+  top: 90px;
+  width: 66px;
+  height: 66px;
+}
+#bs button[data-k="F"] {
+  left: 122px;
+  top: 24px;
+  width: 64px;
+  height: 64px;
+}
+#bs button[data-k="C"] {
+  left: 196px;
+  top: 38px;
+  width: 54px;
+  height: 54px;
+}
+#tc > button[data-k="P"] {
+  left: 20px;
+  bottom: 150px;
+  width: 48px;
+  height: 48px;
+  font-size: 11px;
+}
+#tc > button[data-k="FS"] {
+  display: none !important;
+}
+#tc > button[data-k="TL"],
+#tc > button[data-k="TR"] {
+  display: none;
+  bottom: 268px;
+  width: 58px;
+  height: 58px;
+  font-size: 28px;
+}
+#tc > button[data-k="TL"] {
+  right: 88px;
+}
+#tc > button[data-k="TR"] {
+  right: 18px;
+}
+body.fp #tc > button[data-k="TL"],
+body.fp #tc > button[data-k="TR"] {
+  display: block;
+}
+body.alt {
+  background: radial-gradient(120% 90% at 50% 35%, #fff3f8 0%, #ffd6e8 55%, #f3b6d3 100%);
+}
+body.alt canvas {
+  border-radius: 18px;
+  box-shadow:
+    0 0 0 3px #fff9,
+    0 14px 50px #c2185b33,
+    0 0 80px #ff80ab55;
+}
+body.alt #tc button {
+  background: rgba(255, 255, 255, 0.5);
+  border-color: #fff;
+  color: #ad1457;
+  text-shadow: 0 1px 2px #fff8;
+  box-shadow:
+    0 4px 14px #c2185b40,
+    inset 0 1px 0 #fff;
+}
+body.alt #tc button:active {
+  background: #ff80abdd;
+  color: #fff;
+}
+body.alt #bs button[data-k="E"] {
+  background: rgba(255, 128, 171, 0.55);
+}
+body.alt #js {
+  background: rgba(255, 255, 255, 0.4);
+  border-color: #fff;
+}
+body.alt #kn {
+  background: radial-gradient(circle at 35% 30%, #fff, #ff9fc4);
+}
+@media (max-width: 760px) {
+  body.alt canvas {
+    box-shadow: none;
+  }
+}
