@@ -11,8 +11,76 @@
     IMP = null;
     return eb.apply(this, arguments);
   };
+  /* nyanyian Cikgu Salmah: ikut volume & senyap game */
+  function nyanyiSumbang() {
+    if (!AC || muted) return;
+    // nada asal merdu, hujung-hujung sumbang lari key
+    [261.6, 261.6, 392.0, 392.0, 440.0, 466.2, 370.0, 293.7, 510.0, 220.0].forEach((f, i) => {
+      const t = AC.currentTime + 0.05 + i * 0.28,
+        pecah = i > 4,
+        o = AC.createOscillator(),
+        g = AC.createGain(),
+        lfo = AC.createOscillator(),
+        dalam = AC.createGain();
+      o.type = pecah ? "sawtooth" : "triangle";
+      o.frequency.setValueAtTime(f, t);
+      o.frequency.linearRampToValueAtTime(f * (pecah ? 1.18 : 1.02), t + 0.22);
+      // suara terketar-ketar
+      lfo.frequency.value = pecah ? 11 : 6;
+      dalam.gain.value = f * (pecah ? 0.035 : 0.008);
+      lfo.connect(dalam);
+      dalam.connect(o.frequency);
+      g.gain.setValueAtTime(0.001, t);
+      g.gain.linearRampToValueAtTime(pecah ? 0.11 : 0.18, t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.27);
+      o.connect(g);
+      g.connect(MG);
+      o.start(t);
+      lfo.start(t);
+      o.stop(t + 0.28);
+      lfo.stop(t + 0.28);
+    });
+  }
+  /* format "clue / item / target" → format editor level */
+  function tukar(o) {
+    const en = LANG == "en",
+      k = (x, n) => (en && x[n + "_en"]) || x[n],
+      g = Array.from({ length: ER }, (_, j) =>
+        Array.from({ length: EC }, (_, i) =>
+          i == 0 || j == 0 || i == EC - 1 || j == ER - 1 || i == 19 || i == 37 || j == 17 ? 1 : 0,
+        ),
+      );
+    [7, 8, 9, 24, 25, 26].forEach((j) => (g[j][19] = g[j][37] = 2));
+    [8, 9, 10, 27, 28, 29, 47, 48, 49].forEach((i) => (g[17][i] = 2));
+    o.hide.forEach(([i, j]) => (g[j][i] = 3));
+    const it = o.item[0],
+      tg = o.target;
+    return {
+      t: k(o, "name"),
+      s: k(o, "act"),
+      r: k(o, "scream"),
+      g: g.map((r) => r.join("")),
+      st: o.p,
+      ex: o.p,
+      wp: [o.t, ...o.patrol],
+      ct: [],
+      it: [it.x, it.y],
+      tg: [tg.x, tg.y],
+      extra: {
+        ic: it.i,
+        lagu: o.lagu,
+        obj: en
+          ? "Find all clues → take the tape → play it → hide (Q) → go back to where you started."
+          : "Cari semua petunjuk → ambil kaset → tayangkan → sorok (Q) → balik ke tempat mula.",
+        barang: { l: k(it, "n"), ic: it.i },
+        sasaran: { l: k(tg, "n"), ic: tg.i },
+        kumpul: o.clue.map((c) => ({ l: k(c, "n"), ic: c.i, sel: [c.x, c.y], msg: k(c, "m") })),
+      },
+    };
+  }
   function muat(teks) {
-    const Q = edDec(teks),
+    const O = JSON.parse(teks),
+      Q = edDec(O.clue ? JSON.stringify(tukar(O)) : teks),
       X2 = Q.extra || {},
       K2 = X2.kumpul || [];
     if (![Q.st, Q.it, Q.tg, Q.ex].every(sah) || !K2.every((k) => sah(k.sel))) throw 0;
@@ -37,6 +105,7 @@
         zr();
         place(35);
         toast("Dah siap! Sorok (Q) & tunggu Cikgu!");
+        if (X2.lagu) nyanyiSumbang();
       };
       zf(11, "Sasaran Prank").n = X2.sasaran.l;
     }
@@ -85,7 +154,8 @@
       "position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(420px,90vw);box-sizing:border-box;background:#1b2140;border:3px solid #ffd54f;border-radius:14px;padding:14px;z-index:99;color:#fff;font:15px sans-serif;box-shadow:0 8px 40px #000a;text-align:center";
     const b = 'style="display:block;width:100%;margin:8px 0 0;padding:10px;border-radius:8px;border:0;font:bold 14px sans-serif"';
     d.innerHTML =
-      "<b>📥 Import Level</b><button id=xl1 " + b + ">📼 Main: Episod Yang Hilang</button><button id=xl2 " + b +
+      "<b>📥 Import Level</b><button id=xl1 " + b + ">📼 Main: Episod Yang Hilang</button><button id=xl4 " + b +
+      ">🧴 Main: Iklan Syampu 1996</button><button id=xl2 " + b +
       ">📂 Pilih fail .json</button><button id=xl3 " + b + ">✖ Tutup</button><input id=xlf type=file accept=.json,application/json hidden><p id=xlm></p>";
     document.body.appendChild(d);
     ["keydown", "pointerdown"].forEach((n) => d.addEventListener(n, (e) => e.stopPropagation()));
@@ -98,12 +168,14 @@
           g("xlm").textContent = "❌ Gagal: fail tiada atau format tidak sah";
         }
       };
-    g("xl1").onclick = () =>
+    const ambil = (nama) => () =>
       cuba(async () => {
-        const r = await fetch("levels/episod-hilang.json");
+        const r = await fetch("levels/" + nama + ".json");
         if (!r.ok) throw 0;
         return r.text();
       });
+    g("xl1").onclick = ambil("episod-hilang");
+    g("xl4").onclick = ambil("iklan-syampu");
     g("xl2").onclick = () => g("xlf").click();
     g("xlf").onchange = (e) => {
       const f = e.target.files[0];
