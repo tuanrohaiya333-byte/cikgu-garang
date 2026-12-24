@@ -67,9 +67,9 @@ const _R = Math.random,
 
 const $ = (id) => document.getElementById(id),
   C = $("c"),
-  X = C.getContext("2d", { alpha: false }),
   W = 1000,
   H = 700;
+let X = C.getContext("2d", { alpha: false }); /* let: cache lantai tukar sasaran lukisan sementara */
 C.width = W;
 C.height = H;
 var ALT = 0;
