@@ -483,17 +483,34 @@ selM = function () {
   });
   txt("🎯 Cabaran Khas — klik kotak atau tekan Z / X / C", W / 2, 578, 13, "#ffcc80", "center", "normal");
 };
-function darkOv(f) {
-  if (!MUT.d || !mutReg() || (st != "play" && st != "pause")) return;
-  const cx = f ? W / 2 : pl.x,
-    cy = f ? H / 2 : pl.y,
-    r = f ? 300 : 130,
-    g = X.createRadialGradient(cx, cy, r * 0.3, cx, cy, r);
+/* Lubang cahaya dilukis SEKALI sahaja, lepas tu cuma ditampal setiap frame (elak lag) */
+let darkSp = null;
+function darkSprite() {
+  if (darkSp) return darkSp;
+  const c = document.createElement("canvas");
+  c.width = c.height = 256;
+  const x = c.getContext("2d"),
+    g = x.createRadialGradient(128, 128, 128 * 0.3, 128, 128, 128);
   g.addColorStop(0, "rgba(0,0,0,0)");
   g.addColorStop(1, "rgba(0,0,0,.97)");
-  X.fillStyle = g;
-  if (f) X.fillRect(0, 0, W, H);
-  else X.fillRect(-2000, -2000, 5000, 5000);
+  x.fillStyle = g;
+  x.fillRect(0, 0, 256, 256);
+  return (darkSp = c);
+}
+function darkOv(f) {
+  if (!MUT.d || !mutReg() || (st != "play" && st != "pause")) return;
+  const r = f ? 300 : 130,
+    x = Math.round(f ? W / 2 : pl.x) - r,
+    y = Math.round(f ? H / 2 : pl.y) - r,
+    d = r * 2;
+  X.drawImage(darkSprite(), x, y, d, d);
+  /* gelapkan luar bulatan: satu fill sahaja, berlubang di tengah */
+  X.fillStyle = "rgba(0,0,0,.97)";
+  X.beginPath();
+  if (f) X.rect(0, 0, W, H);
+  else X.rect(-2000, -2000, 5000, 5000);
+  X.rect(x, y, d, d);
+  X.fill("evenodd");
 }
 const _tb7 = updT;
 updT = function (dt) {
