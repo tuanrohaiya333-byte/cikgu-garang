@@ -179,11 +179,7 @@
   };
   const _ut = updT;
   updT = function (dt) {
-    if (lv == N && st == "play" && T.st == "reaksi" && T.rt <= 0.25) {
-      T.st = "patrol";
-      winG();
-      return;
-    }
+    if (lv == N && st == "play" && habisReaksi()) return;
     return _ut.apply(this, arguments);
   };
 

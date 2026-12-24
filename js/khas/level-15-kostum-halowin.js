@@ -210,11 +210,7 @@
   updT = function (dt) {
     if (lv != N || st != "play") return _ut.apply(this, arguments);
     const p = pranks[N];
-    if (T.st == "reaksi" && T.rt <= 0.25) {
-      T.st = "patrol";
-      winG();
-      return;
-    }
+    if (habisReaksi()) return;
     if (go && !p.set) {
       T.st = "patrol";
       try {

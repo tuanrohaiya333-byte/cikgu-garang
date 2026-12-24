@@ -333,11 +333,7 @@
     const c = cur();
     if (!c || st != "play") return _ut.apply(this, arguments);
     const p = pranks[lv];
-    if (T.st == "reaksi" && T.rt <= 0.25) {
-      T.st = "patrol";
-      winG();
-      return;
-    }
+    if (habisReaksi()) return;
     if (go && lv == 78) {
       updCat(dt);
       setF(pl.fl);
