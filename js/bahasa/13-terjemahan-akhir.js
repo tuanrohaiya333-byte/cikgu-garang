@@ -14,6 +14,16 @@ try {
       "🚪 Fixed: sometimes being pushed sideways near closed doors, and the pushed-out message is removed.",
     "📱 Telefon: pencapaian boleh diskrol dan butang kawalan tidak lagi tertayang di skrin pencapaian.":
       "📱 Phone: achievements can be scrolled and the control buttons no longer show on the achievements screen.",
+    "Apa Baru dalam v23.4": "What's New in v23.4",
+    "🆕 Apa Baru dalam v23.4": "🆕 What's New in v23.4",
+    "🆕 Apa Baru? (v23.4)": "🆕 What's New? (v23.4)",
+    "VERSI 23.4 • 🎄 Krismas • 🏆 Pencapaian • ♾️ Endless • 🛠️ Editor":
+      "VERSION 23.4 • 🎄 Christmas • 🏆 Achievements • ♾️ Endless • 🛠️ Editor",
+    "Prank Cikgu Garang! v23.4 - Babak Khas": "Prank the Strict Teacher! v23.4 - Special Chapter",
+    "⚡ Game lebih ringan: lantai, bilik dan perabot kini disimpan sekali sahaja (cache), jadi CPU/GPU lebih jimat.": "⚡ Lighter game: floors, rooms and furniture are now cached once, so it uses less CPU/GPU.",
+    "✨ Butang dan lencana kekunci dilukis tanpa kesan bayang yang berat, lebih lancar di Chromebook dan telefon.": "✨ Buttons and key badges are drawn without heavy shadow effects, smoother on Chromebook and phones.",
+    "🔋 Bateri telefon dan kipas Chromebook lebih tenang bila bermain.": "🔋 Easier on phone battery and a quieter Chromebook fan while playing.",
+    "🏠 Babak Khas, pencapaian, Latihan dan pilihan Rakam kekal seperti v23.3.": "🏠 Special Chapter, achievements, Tutorial and the Record option stay the same as v23.3.",
     "Apa Baru dalam v23.3": "What's New in v23.3",
     "🆕 Apa Baru dalam v23.3": "🆕 What's New in v23.3",
     "🆕 Apa Baru? (v23.3)": "🆕 What's New? (v23.3)",
