@@ -516,8 +516,11 @@
   }
   function devWN() {
     DV = {
-      t: "🆕 Apa Baru — Mod Developer (v22.3)",
+      t: "🆕 Apa Baru — Mod Developer (v23.6)",
       l: dwr([
+        "• 👥 Kawan Palsu (Halaman 3): bot 🪰 otak lalat atau 🫥 otak bayang",
+        "• 🫥 Bayang: kekal 3 minit, lari menyorok, pecut ke pagar, elak lampu Advance",
+        "• 👮 Bayang abaikan pengawas/penjaga kecuali awak berlari atau pasang prank",
         "• 👁 Noclip dibaiki: boleh menembusi dinding & pintu (F8)",
         "• 🥶 Bekukan Cikgu Kekal • 🧲 Panggil Cikgu • 🎯 Teleport Cikgu ke Prank",
         "• 🚪 Buka Semua Pintu",
@@ -530,8 +533,8 @@
     };
   }
   setInterval(() => {
-    if (st == "dat" && DEV.on && DEV.wnv != "22.3" && !DV) {
-      DEV.wnv = "22.3";
+    if (st == "dat" && DEV.on && DEV.wnv != "23.6" && !DV) {
+      DEV.wnv = "23.6";
       dsv();
       devWN();
     }
@@ -692,7 +695,7 @@
   Object.assign(TRD, {
     "▶ Halaman 3: Alat Pro": "▶ Page 3: Pro Tools",
     "🆕 Apa Baru (Mod Developer)": "🆕 What's New (Developer Mode)",
-    "🆕 Apa Baru — Mod Developer (v22.3)": "🆕 What's New — Developer Mode (v22.3)",
+    "🆕 Apa Baru — Mod Developer (v23.6)": "🆕 What's New — Developer Mode (v23.6)",
     "◀ Halaman 2: Alat Lanjutan": "◀ Page 2: Advanced Tools",
     "🥶 Bekukan Cikgu Kekal: ON": "🥶 Freeze Teacher Permanently: ON",
     "🥶 Bekukan Cikgu Kekal: OFF": "🥶 Freeze Teacher Permanently: OFF",
