@@ -2,13 +2,13 @@
 (() => {
   /* Edit senarai ini bila ada kemas kini baru. Naikkan "ver" supaya popup muncul sekali lagi. */
   const WN = {
-    ver: "23.4",
-    tajuk: "Apa Baru dalam v23.4",
+    ver: "23.5",
+    tajuk: "Apa Baru dalam v23.5",
     item: [
-      "⚡ Game lebih ringan: lantai, bilik dan perabot kini disimpan sekali sahaja (cache), jadi CPU/GPU lebih jimat.",
-      "✨ Butang dan lencana kekunci dilukis tanpa kesan bayang yang berat, lebih lancar di Chromebook dan telefon.",
-      "🔋 Bateri telefon dan kipas Chromebook lebih tenang bila bermain.",
-      "🏠 Babak Khas, pencapaian, Latihan dan pilihan Rakam kekal seperti v23.3.",
+      "🫥 Bayang Pintar: kini kekal 2 minit, tahu di mana Cikgu Salmah berada dan mencari jalan lain tanpa menembusi dinding.",
+      "🙈 Bila Cikgu mengejar, bayang membawa anda ke tempat sorok terbaik. Selepas prank, ia menunjuk tempat sorok yang selamat.",
+      "🗝️ Dibaiki: Bayang kini berfungsi di Level Tambahan dan Advance, termasuk mencari kunci, mengelak lampu pengesan dan mengambil jam.",
+      "⚡ Game lebih ringan: lantai dan perabot dicache, lagu ambien lebih kecil.",
     ],
   };
   window.WN_open = () => wn;
