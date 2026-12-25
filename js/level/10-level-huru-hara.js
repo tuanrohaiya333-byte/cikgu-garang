@@ -142,14 +142,12 @@
     document.body.appendChild(e);
     return e;
   };
-  const bM = buat("left:6px;bottom:6px", mula),
-    bU = buat("left:6px;top:calc(35% + 96px)", umpan),
+  window.HH_mula = mula;
+  const bU = buat("left:6px;top:calc(35% + 96px)", umpan),
     hud = buat("left:50%;transform:translateX(-50%);top:4px;pointer-events:none;max-width:70vw");
-  bM.textContent = "🌀 Level Khas: Huru-Hara";
   setInterval(() => {
     if (H && (st == "menu" || st == "sel")) tamat();
     const main = H && st == "play";
-    bM.style.display = st == "menu" && !window.WNOPEN ? "block" : "none";
     bU.style.display = hud.style.display = main ? "block" : "none";
     if (!main) return;
     bU.textContent = H.cd > 0 ? "📻 " + Math.ceil(H.cd) : "📻 ]";
