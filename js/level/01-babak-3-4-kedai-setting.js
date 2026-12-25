@@ -1424,56 +1424,101 @@ function shGoal() {
     (lv >= 15 && !XM() && (p.set || p.done) && !pl.hid) || (T.st == "kejar" && T.fl == pl.fl && !esc && !p.done);
   return sembunyi ? { x: g.x, y: g.y, l: g.l, hide: 1 } : g;
 }
-/* lampu pengesan (Level Advance) bergerak: semak kedudukannya sekarang dan sekejap lagi */
-function shKenaLampu(x, y) {
+/* lampu pengesan (Level Advance) bergerak: adakah (x,y) kena lampu pada masa sekarang+off (saat)? */
+function shKenaLampu(x, y, off = 0, r = 30, sampel = [0, 0.2, 0.4]) {
   const XA = window.XA_info && lv == 35 ? XA_info() : null;
   if (!XA) return null;
   const t = XA.A.t;
   let kena = null;
-  for (const s of [0, 0.2, 0.4]) {
-    XA.A.t = t + s;
+  for (const s of sampel) {
+    XA.A.t = t + off + s;
     for (const o of XA.A.lampu) {
       const q = XA.pos(o);
-      if (D(x - q.x, y - q.y) < 30) kena = q;
+      if (D(x - q.x, y - q.y) < r) kena = q;
     }
     if (kena) break;
   }
   XA.A.t = t;
   return kena;
 }
-/* bayang tak akan melintas lampu: tunggu di luar, atau undur kalau lampu datang kepadanya */
+/* titik-titik ~10px sepanjang laluan bayang, sehingga jarak `jauh` */
+function shDepan(h, jauh) {
+  const o = [];
+  let px = h.x,
+    py = h.y,
+    len = 0;
+  for (const n of h.pth) {
+    const sg = D(n.x - px, n.y - py);
+    for (let u = 10; u <= sg && len + u <= jauh; u += 10) o.push({ x: px + ((n.x - px) * u) / sg, y: py + ((n.y - py) * u) / sg, d: len + u });
+    len += sg;
+    px = n.x;
+    py = n.y;
+    if (len >= jauh) break;
+  }
+  return o;
+}
+/* ada tetingkap masa (dalam 3.5 saat) bila 45px di depan bayang bebas lampu sepanjang ia melintas? -> masa tunggu, atau -1 */
+function shTingkap(h) {
+  const d = shDepan(h, 45);
+  if (!d.length) return 0;
+  for (let w = 0; w <= 3.5; w += 0.15)
+    if (!shKenaLampu(h.x, h.y, w, 28, [0]) && d.every((q) => !shKenaLampu(q.x, q.y, w + q.d / 100, 28, [0]))) return w;
+  return -1;
+}
+/* bayang tak akan melintas lampu: tunggu tetingkap selamat. Kalau lampu bertindih/laju sampai tiada ruang,
+   bayang (hantu, lampu tak mengesannya) melintas sendiri supaya pemain tahu arah & tak tersekat. */
 function updShadow(dt) {
   const h = shd,
     lama = h && { x: h.x, y: h.y, f: h.f, pth: h.pth.slice() };
   shGerak(dt);
   if (!shd || shd !== h || h.f != lama.f) return;
-  const L = shKenaLampu(lama.x, lama.y);
+  if (h.gh > 0) {
+    h.gh -= dt;
+    h.w = "🫥 Lampu rapat! Ikut saya, laju!";
+    return;
+  }
+  const n = h.pth[0],
+    dd = n ? D(n.x - h.x, n.y - h.y) : 0,
+    k = dd ? Math.min(1, 12 / dd) : 0,
+    L = shKenaLampu(lama.x, lama.y);
   if (L) {
     const a = Math.atan2(lama.y - L.y, lama.x - L.x);
-    for (const b of [0, 0.8, -0.8, 1.6, -1.6]) {
+    let ok = false;
+    for (const b of [0, 0.8, -0.8, 1.6, -1.6, 2.4, -2.4, Math.PI]) {
       const x = lama.x + Math.cos(a + b) * 100 * dt,
         y = lama.y + Math.sin(a + b) * 100 * dt,
         [i, j] = [(x / 10) | 0, (y / 10) | 0];
-      if (i >= 0 && j >= 0 && i < GW && j < GH && !bl[j * GW + i]) {
+      if (i >= 0 && j >= 0 && i < GW && j < GH && !bl[j * GW + i] && !shKenaLampu(x, y, dt, 24, [0])) {
         h.x = x;
         h.y = y;
         h.pth = [];
         h.rp = 0;
         h.w = "🔴 Elak lampu!";
+        ok = true;
         break;
       }
     }
+    h.lh = (h.lh || 0) + dt;
+    if (!ok || h.lh > 2.5) {
+      h.x = lama.x;
+      h.y = lama.y;
+      h.gh = 1.4;
+      h.lh = 0;
+    }
     return;
   }
-  const n = h.pth[0],
-    dd = n ? D(n.x - h.x, n.y - h.y) : 0,
-    k = dd ? Math.min(1, 12 / dd) : 0;
   if (shKenaLampu(h.x, h.y) || (n && shKenaLampu(h.x + (n.x - h.x) * k, h.y + (n.y - h.y) * k))) {
     h.x = lama.x;
     h.y = lama.y;
     h.pth = lama.pth;
-    h.w = "🔴 Tunggu lampu lalu";
-  }
+    h.lh = (h.lh || 0) + dt;
+    const w = shTingkap(h);
+    if (w < 0 || h.lh > 4) {
+      h.gh = 1.4;
+      h.lh = 0;
+      h.w = "🫥 Lampu rapat! Ikut saya, laju!";
+    } else h.w = "🔴 Tunggu lampu lalu" + (w > 0.3 ? " (" + w.toFixed(1) + "s)" : "");
+  } else h.lh = 0;
 }
 function shGerak(dt) {
   shCd = Math.max(0, shCd - dt);
@@ -1653,7 +1698,7 @@ function shGerak(dt) {
       dd = D(dx, dy);
     if (dd < 3) h.pth.shift();
     else {
-      const m = Math.min(dd, (T.st == "kejar" || esc ? 115 : 90) * dt);
+      const m = Math.min(dd, (shd.gh > 0 ? 170 : T.st == "kejar" || esc ? 115 : 90) * dt);
       h.x += (dx / dd) * m;
       h.y += (dy / dd) * m;
       h.a = Math.atan2(dy, dx);
@@ -1694,4 +1739,15 @@ function drawShd() {
   X.restore();
   txt("🫥", h.x, h.y - 16, 16);
   if (h.w || h.m) txt(h.w || h.m, h.x, h.y + 28, 10, "#90caf9");
+  if (h.pth.length) {
+    let px = h.x,
+      py = h.y,
+      len = 0;
+    for (const n of h.pth) {
+      len += D(n.x - px, n.y - py);
+      px = n.x;
+      py = n.y;
+    }
+    txt("📍 " + Math.max(1, Math.round(len / 10)) + " m", h.x, h.y + (h.w || h.m ? 41 : 28), 9, "#b3e5fc");
+  }
 }
