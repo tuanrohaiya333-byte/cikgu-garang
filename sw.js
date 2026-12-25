@@ -1,4 +1,4 @@
-const CACHE = 'cikgu-garang-v90';
+const CACHE = 'cikgu-garang-v91';
 // Wajib ada supaya game boleh dimainkan luar talian.
 const CORE = [
   './',
