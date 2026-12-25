@@ -196,7 +196,7 @@
     const m = hampir();
     if (!m || m.on) return;
     const jarak = D(T.x - pl.x, T.y - pl.y);
-    if (m.dekat && jarak > 280) return toast("Cikgu jauh lagi... tunggu dia dekat 👀");
+    if (m.dekat && T.x > -999 && jarak > 280) return toast("Cikgu jauh lagi... tunggu dia dekat 👀");
     if (m.jauh && jarak < 280) return toast("Cikgu dekat sangat! Tunggu dia pergi 🤫");
     H.ms.forEach((x) => (x.on = x.k = 0));
     m.on = 1;
