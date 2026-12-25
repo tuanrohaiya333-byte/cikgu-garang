@@ -14,6 +14,16 @@ try {
       "🚪 Fixed: sometimes being pushed sideways near closed doors, and the pushed-out message is removed.",
     "📱 Telefon: pencapaian boleh diskrol dan butang kawalan tidak lagi tertayang di skrin pencapaian.":
       "📱 Phone: achievements can be scrolled and the control buttons no longer show on the achievements screen.",
+    "Apa Baru dalam v23.6": "What's New in v23.6",
+    "🆕 Apa Baru dalam v23.6": "🆕 What's New in v23.6",
+    "🆕 Apa Baru? (v23.6)": "🆕 What's New? (v23.6)",
+    "VERSI 23.6 • 🎄 Krismas • 🏆 Pencapaian • ♾️ Endless • 🛠️ Editor":
+      "VERSION 23.6 • 🎄 Christmas • 🏆 Achievements • ♾️ Endless • 🛠️ Editor",
+    "Prank Cikgu Garang! v23.6 - Babak Khas": "Prank the Strict Teacher! v23.6 - Special Chapter",
+    "🌐 Bahasa lalai kini English. Tekan O untuk buka menu dan kembali ke Bahasa Melayu bila-bila masa.": "🌐 English is now the default language. Press O to open the menu and switch back to Bahasa Melayu any time.",
+    "🫥 Bayang Pintar lebih bijak: 3 minit, lari dari Cikgu ke tempat sorok, mengelak lampu Advance, dan berhenti menunggu bila ada yang lalu.": "🫥 Smarter Shadow: 3 minutes, runs from the teacher to a hiding spot, avoids Advance lamps, and waits when someone passes.",
+    "⚡ Lebih lancar: butang dicache, kelip-kelip lebih ringan, dan Auto-prestasi kini benar-benar mengurangkan kesan visual bila game perlahan.": "⚡ Smoother: buttons are cached, sparkles are lighter, and Auto-performance now really reduces visual effects when the game is slow.",
+    "⚙ Auto-prestasi: kesan visual dikurangkan (": "⚙ Auto-performance: visual effects reduced (",
     "Apa Baru dalam v23.5": "What's New in v23.5",
     "🆕 Apa Baru dalam v23.5": "🆕 What's New in v23.5",
     "🆕 Apa Baru? (v23.5)": "🆕 What's New? (v23.5)",

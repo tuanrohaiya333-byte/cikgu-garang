@@ -2025,9 +2025,9 @@ Object.assign(TRD, {
   "Sekarang: ": "Now: ",
   ". Ketik lagu untuk pilih dan dengar.": ". Tap a track to select and preview.",
 });
-let LANG = "ms";
+let LANG = "en";
 try {
-  LANG = localStorage.getItem("pcg_lang") === "en" ? "en" : "ms";
+  LANG = localStorage.getItem("pcg_lang") === "ms" ? "ms" : "en"; /* lalai: English */
 } catch (e) {}
 const trL = new Map();
 function trCI(s) {
@@ -2915,9 +2915,16 @@ rr = function (x, y, w, h, c) {
   }
   return _fr(x, y, w, h, c);
 };
+const _mw = new Map(); /* lebar teks dicache (measureText mahal pada Chromebook) */
 function fitW(t, x, y) {
   const a = X.textAlign,
+    mk = X.font + "|" + t;
+  let w = _mw.get(mk);
+  if (w === undefined) {
     w = _cp.measureText.call(X, t).width;
+    if (_mw.size > 3000) _mw.clear();
+    _mw.set(mk, w);
+  }
   let L = 4,
     R = W - 4;
   for (let i = boxes.length - 1; i >= 0; i--) {
