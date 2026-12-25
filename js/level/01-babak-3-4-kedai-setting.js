@@ -1134,10 +1134,32 @@ function shadowOn() {
     toast("Bayang sedang sejuk " + Math.ceil(shCd) + "s ⏳");
     return;
   }
-  shd = { x: pl.x, y: pl.y, f: pl.fl, t: SH_DUR, pth: [], rp: 0, a: pl.dir || 0, m: "", g: null };
+  shd = { x: pl.x, y: pl.y, f: pl.fl, t: SH_DUR, pth: [], rp: 0, a: pl.dir || 0, m: "", g: null, ign: 0, hold: 0, w: "" };
   shCd = SH_CD;
   tone(300, 0.5, "sine", 0.15, 700);
   toast("🫥 BAYANG PINTAR 2 minit! Ia mengelak Cikgu & tahu jalan lain. Ikut bayang itu!");
+}
+/* semua yang boleh nampak/dengar bayang di tingkat semasa: Cikgu, pengawal, kucing */
+function shThreats() {
+  const o = [];
+  if (T.fl == pl.fl && T.st != "lari") {
+    const ch = T.st == "kejar" || esc;
+    o.push({ x: T.x, y: T.y, a: T.a, R: ch ? 270 : 210, fov: 1.5, near: 55, k: "T" });
+  }
+  if (typeof NP != "undefined")
+    NP.forEach((n) => {
+      if (n.t == "g" && n.f == pl.fl) o.push({ x: n.x, y: n.y, a: n.a, R: gR(n) + 10, fov: 2, near: 45, k: "g" });
+    });
+  if (lv >= 2 && lv < 5 && !pl.fl && typeof Kt != "undefined" && Kt) o.push({ x: Kt.x, y: Kt.y, a: 0, R: 100, fov: 7, near: 30, k: "c" });
+  if (lv == 35 && typeof CUC != "undefined") CUC.forEach((c) => o.push({ x: c.x, y: c.y, a: 0, R: 60, fov: 7, near: 30, k: "c" }));
+  return o;
+}
+function shSeen(t, x, y) {
+  const d = D(x - t.x, y - t.y);
+  if (d < t.near) return true;
+  if (d > t.R) return false;
+  if (t.fov < 6 && Math.abs(ad(Math.atan2(y - t.y, x - t.x), t.a)) > t.fov / 2) return false;
+  return los(t.x, t.y, x, y);
 }
 /* medan bahaya (kos tambahan setiap petak) untuk tingkat semasa */
 function shDanger() {
@@ -1176,6 +1198,23 @@ function shDanger() {
       add(T.x + Math.cos(T.a) * 90, T.y + Math.sin(T.a) * 90, 70, 40);
     }
   }
+  shThreats().forEach((t) => {
+    if (t.k == "T") return;
+    if (t.fov > 6) {
+      add(t.x, t.y, t.R + 25, 70);
+      return;
+    }
+    add(t.x, t.y, 60, 50);
+    for (let k = 0; k <= 16; k++) {
+      const a = t.a - t.fov / 2 + (k * t.fov) / 16,
+        d = ray(t.x, t.y, a, t.R);
+      for (let r = 12; r <= d; r += 8) {
+        const i = ((t.x + Math.cos(a) * r) / 10) | 0,
+          j = ((t.y + Math.sin(a) * r) / 10) | 0;
+        if (i >= 0 && j >= 0 && i < GW && j < GH) c[j * GW + i] += 14;
+      }
+    }
+  });
   const XA = window.XA_info && lv == 35 ? XA_info() : null;
   if (XA)
     XA.A.lampu.forEach((o) => {
@@ -1351,6 +1390,7 @@ function updShadow(dt) {
         r = shDij(si, sj, cost, goalN);
       }
       h.pth = shTrace(r.par, goalN, h.x, h.y);
+      if (!h.pth.length && D(h.x - tx, h.y - ty) > 30) h.pth = path(h.x, h.y, tx, ty);
       h.g = { x: tx, y: ty };
       if (!h.m && T.fl == pl.fl && h.pth.length) {
         const plain = path(h.x, h.y, tx, ty);
@@ -1361,13 +1401,23 @@ function updShadow(dt) {
       h.pth = path(h.x, h.y, shd.x, shd.y);
     }
   }
-  /* Cikgu terlalu dekat dengan bayang: bayang berhenti dan menunggu pemain */
-  const dT = T.fl == h.f ? D(T.x - h.x, T.y - h.y) : 999;
-  if (dT < 70 && T.st != "reaksi") {
-    h.m = "⚠ Cikgu dekat!";
-    return;
+  h.w = "";
+  if (!h.pth.length && D(h.x - (h.g ? h.g.x : h.x), h.y - (h.g ? h.g.y : h.y)) > 30) h.w = "❓ Tiada jalan";
+  /* berhenti sebentar bila ada Cikgu/pengawal/kucing yang melihat petak di depan bayang */
+  if (h.ign > 0) h.ign -= dt;
+  if (h.pth.length && h.ign <= 0) {
+    let la = h.pth[Math.min(3, h.pth.length - 1)];
+    const th = shThreats();
+    if (th.some((t) => shSeen(t, la.x, la.y) && (!shSeen(t, h.x, h.y) || D(la.x - t.x, la.y - t.y) < D(h.x - t.x, h.y - t.y) - 1))) {
+      h.hold = (h.hold || 0) + dt;
+      if (h.hold < 8) {
+        h.w = "⏸ Tunggu, ada yang lalu";
+        return;
+      }
+      h.ign = 3;
+    } else h.hold = 0;
   }
-  if (h.pth.length && D(pl.x - h.x, pl.y - h.y) < 120) {
+  if (h.pth.length && D(pl.x - h.x, pl.y - h.y) < 150) {
     const n = h.pth[0],
       dx = n.x - h.x,
       dy = n.y - h.y,
@@ -1379,7 +1429,7 @@ function updShadow(dt) {
       h.y += (dy / dd) * m;
       h.a = Math.atan2(dy, dx);
     }
-  }
+  } else if (h.pth.length) h.w = "⏳ Menunggu awak";
 }
 function drawShd() {
   const h = shd;
@@ -1414,5 +1464,5 @@ function drawShd() {
   X.fill();
   X.restore();
   txt("🫥", h.x, h.y - 16, 16);
-  if (h.m) txt(h.m, h.x, h.y + 28, 10, "#90caf9");
+  if (h.w || h.m) txt(h.w || h.m, h.x, h.y + 28, 10, "#90caf9");
 }
