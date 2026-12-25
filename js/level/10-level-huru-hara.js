@@ -1,7 +1,8 @@
 /* ===== LEVEL KHAS: HURU-HARA DIMENSI =====
    15 misi prank; setiap 3 misi portal tukar peta (Babak 1-10); mekanik unik: 📻 radio umpan. */
 (() => {
-  const BABAK = [[0, 4], [5, 9], [10, 14], [15, 19], [20, 24], [25, 29], [30, 34], [41, 45], [46, 50], [51, 55], [56, 60]],
+  /* hanya level yang petanya benar-benar lain antara satu sama lain */
+  const PETA = [0, 10, 12, 15, 16, 17, 18, 20, 25, 41, 46, 51, 56],
     JENIS = [
       { ik: "🎒", t: "Ambil barang prank", s: 0 },
       { ik: "🪤", t: "Diam di sini & pasang perangkap", s: 1.5 },
@@ -21,21 +22,21 @@
     pulih();
     const g = H.urut[H.p];
     lv = g;
-    start();
+    reset(); /* muat peta baharu (dulu panggil start(), jadi peta tak bertukar) */
     st = "play";
-    setF(pl.fl);
     /* matikan misi asal level ini supaya ia tak boleh ditamatkan */
-    const q = pranks[LV[lv].p];
-    if (q) {
-      q.got = true;
-      q.set = q.done = false;
-    }
+    pranks.forEach((p) => {
+      p.got = true;
+      p.set = p.done = false;
+    });
+    Z.n = 99;
     (LV[lv].s || []).forEach((s) => {
       asalF.push([s, s.f]);
       s.f = () => (toast("Fokus misi Huru-Hara! 🌀"), false);
     });
     H.m = null;
-    big = { t: 3.5, l: ["🌀 DIMENSI " + (H.p + 1) + "/5", String(LV[lv].no || "Babak " + (lv < 5 ? 1 : 2))] };
+    big = { t: 3.5, l: ["🌀 DIMENSI " + (H.p + 1) + "/5", String(LV[lv].n || LV[lv].no || "Peta Baharu")] };
+    tone(200, 0.6, "sawtooth", 0.15, 900);
   }
   function misiBaru() {
     const [si, sj] = shCell(pl.x, pl.y),
@@ -46,7 +47,7 @@
     H.m = { ...pilih(JENIS), x: (n % GW) * 10 + 5, y: ((n / GW) | 0) * 10 + 5, f: pl.fl, k: 0 };
   }
   function mula() {
-    H = { urut: BABAK.map(([a, b]) => a + ((Math.random() * (b - a + 1)) | 0)).sort(() => Math.random() - 0.5).slice(0, 5), p: 0, n: 0, cd: 0, lx: 0, ly: 0 };
+    H = { urut: PETA.slice().sort(() => Math.random() - 0.5).slice(0, 5), p: 0, n: 0, cd: 0, lx: 0, ly: 0, t0: performance.now() };
     peta();
   }
   function umpan() {
@@ -70,9 +71,10 @@
     H.ly = pl.y;
     if (H.n >= N) {
       if (!pl.fl && pin(pl.x, pl.y, [GATE])) {
-        big = { t: 6, l: ["🏆 HURU-HARA SELESAI!", "Cikgu Salmah: AKU PENCEN LA MACAM NI!! 😭"] };
+        const saat = ((performance.now() - H.t0) / 1000) | 0;
         tamat();
         st = "menu";
+        menang(saat);
       }
       return;
     }
@@ -95,6 +97,21 @@
       H.p++;
       peta();
     } else H.m = null;
+  }
+  function menang(saat) {
+    const d = document.createElement("div");
+    d.id = "hhwin";
+    d.style.cssText = "position:fixed;inset:0;z-index:120;background:#140028e6;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:20px;font:16px system-ui";
+    d.innerHTML = '<div style="font-size:28px;font-weight:900;color:#ffd54f">🏆 HURU-HARA SELESAI!</div><div>Cikgu Salmah: AKU PENCEN LA MACAM NI!! 😭</div><div>15 misi • 5 dimensi • ' + Math.floor(saat / 60) + ":" + String(saat % 60).padStart(2, "0") + "</div>";
+    [["🔁 Main lagi", mula], ["🏠 Menu", () => {}]].forEach(([t, f]) => {
+      const b = document.createElement("button");
+      b.textContent = t;
+      b.style.cssText = "font:bold 16px system-ui;border-radius:999px;border:2px solid #ffd54f;background:#4a148c;color:#fff;padding:10px 26px";
+      b.onclick = () => (d.remove(), f());
+      d.appendChild(b);
+    });
+    document.body.appendChild(d);
+    tone(660, 0.5, "triangle", 0.2, 1320);
   }
   function tamat() {
     pulih();
@@ -142,6 +159,22 @@
     document.body.appendChild(e);
     return e;
   };
+  /* ulang selepas kalah: sambung dari permulaan dimensi semasa */
+  const _sl = startLevel;
+  startLevel = function (i) {
+    if (H && i == H.urut[H.p] && st != "sel" && st != "menu") {
+      H.n = H.p * 3;
+      H.radio = null;
+      return peta();
+    }
+    if (H) tamat();
+    return _sl.apply(this, arguments);
+  };
+  /* sembunyikan senarai misi level asal (misi Huru-Hara ada di atas skrin) */
+  const _mis = mis;
+  mis = function () {
+    if (!H) return _mis.apply(this, arguments);
+  };
   window.HH_mula = mula;
   const bU = buat("left:6px;top:calc(35% + 96px)", umpan),
     hud = buat("left:50%;transform:translateX(-50%);top:4px;pointer-events:none;max-width:70vw");
@@ -150,7 +183,7 @@
     const main = H && st == "play";
     bU.style.display = hud.style.display = main ? "block" : "none";
     if (!main) return;
-    bU.textContent = H.cd > 0 ? "📻 " + Math.ceil(H.cd) : "📻 ]";
+    bU.textContent = H.cd > 0 ? "📻 " + Math.ceil(H.cd) + "s" : "📻 Umpan";
     hud.textContent = H.n >= N ? "🏁 Lari ke pagar!" : "Misi " + (H.n + 1) + "/" + N + (H.m ? " • " + H.m.ik + " " + H.m.t : "") + (musicOn && window.PCG_mash ? " • 🎵 " + window.PCG_mash : "");
   }, 250);
   addEventListener("keydown", (e) => {
