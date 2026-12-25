@@ -440,9 +440,10 @@ addEventListener(
         lvl++;
         NC = lvl == 1 ? 125 : 100;
         CW = W / NC;
+        window.LOWQ = lvl;
         cool = 2;
         try {
-          toast("⚙ Auto-prestasi: kualiti Orang Pertama dikurangkan (" + Math.round(1000 / avg) + " fps)");
+          toast("⚙ Auto-prestasi: kesan visual dikurangkan (" + Math.round(1000 / avg) + " fps)");
         } catch (e) {}
       }
     }

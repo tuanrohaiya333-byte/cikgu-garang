@@ -53,7 +53,7 @@
         this.restore();
         return r;
       }
-      return o.apply(this, arguments);
+      return arguments.length > 3 ? o.call(this, t, x, y, arguments[3]) : o.call(this, t, x, y);
     };
   });
   const _fl = frame;

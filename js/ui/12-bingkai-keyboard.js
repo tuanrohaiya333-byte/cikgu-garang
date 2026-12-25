@@ -31,7 +31,7 @@
       if (t.a >= 1 && t.e <= 0) __bp.list.length = 0;
       __bp.from = 0;
     }
-    return fr.apply(this, arguments);
+    return fr.call(this, x, y, w, h);
   };
   const sm = setM;
   setM = function () {

@@ -2,14 +2,12 @@
 (() => {
   /* Edit senarai ini bila ada kemas kini baru. Naikkan "ver" supaya popup muncul sekali lagi. */
   const WN = {
-    ver: "23.5",
-    tajuk: "Apa Baru dalam v23.5",
+    ver: "23.6",
+    tajuk: "Apa Baru dalam v23.6",
     item: [
-      "🫥 Bayang Pintar: kini kekal 2 minit, tahu di mana Cikgu Salmah berada dan mencari jalan lain tanpa menembusi dinding.",
-      "🙈 Bila Cikgu mengejar, bayang membawa anda ke tempat sorok terbaik. Selepas prank, ia menunjuk tempat sorok yang selamat.",
-      "🗝️ Dibaiki: Bayang kini berfungsi di Level Tambahan dan Advance, termasuk mencari kunci, mengelak lampu pengesan dan mengambil jam.",
-      "⏸ Bayang berhenti menunggu bila Cikgu, pengawal atau kucing lalu di depannya, dan menunjukkan sebab ia berhenti.",
-      "⚡ Game lebih ringan: lantai dan perabot dicache, lagu ambien lebih kecil.",
+      "🌐 Bahasa lalai kini English. Tekan O untuk buka menu dan kembali ke Bahasa Melayu bila-bila masa.",
+      "🫥 Bayang Pintar lebih bijak: 3 minit, lari dari Cikgu ke tempat sorok, mengelak lampu Advance, dan berhenti menunggu bila ada yang lalu.",
+      "⚡ Lebih lancar: butang dicache, kelip-kelip lebih ringan, dan Auto-prestasi kini benar-benar mengurangkan kesan visual bila game perlahan.",
     ],
   };
   window.WN_open = () => wn;
