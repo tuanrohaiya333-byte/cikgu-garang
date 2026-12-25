@@ -26,6 +26,8 @@ try {
     "⏸ Bayang berhenti menunggu bila Cikgu, pengawal atau kucing lalu di depannya, dan menunjukkan sebab ia berhenti.": "⏸ The Shadow now waits when the teacher, a guard or a cat passes in front of it, and shows why it stopped.",
     "⚡ Game lebih ringan: lantai dan perabot dicache, lagu ambien lebih kecil.": "⚡ Lighter game: floors and furniture are cached, and the ambient track is smaller.",
     "🤫 Menyorok...": "🤫 Hiding...",
+    "🏃💨 Ke pagar! Ikut saya!": "🏃💨 To the gate! Follow me!",
+    "🚪 Cepat ke sini!": "🚪 Hurry, over here!",
     "💨 Cikgu nampak! Lari!": "💨 Teacher sees me! Run!",
     "🫥 BAYANG PINTAR 3 minit! Ia mengelak Cikgu & tahu jalan lain. Ikut bayang itu!": "🫥 SMART SHADOW for 3 minutes! It avoids the teacher and knows other routes. Follow it!",
     "🙈 Sorok (Q) di sini!": "🙈 Hide (Q) here!",
