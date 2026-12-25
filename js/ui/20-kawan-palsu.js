@@ -180,7 +180,7 @@
   b.textContent = "🛠";
   b.title = "Mod Developer (\\)";
   b.style.cssText =
-    "position:fixed;left:6px;top:35%;z-index:98;width:40px;height:40px;border-radius:50%;border:2px solid #69f0ae;background:rgba(0,0,0,.6);font-size:20px;display:none";
+    "position:fixed;left:calc(24px + env(safe-area-inset-left,0px));bottom:calc(206px + env(safe-area-inset-bottom,0px));z-index:98;width:40px;height:40px;border-radius:50%;border:2px solid #69f0ae;background:rgba(0,0,0,.6);font-size:20px;display:none";
   b.onclick = () => {
     b.blur();
     buka();
