@@ -50,15 +50,50 @@
       k.y = y;
     }
   }
+  /* kerja menolong: kunci Level Advance, atau item prank (level 1-10) */
+  function kerja() {
+    const XA = window.XA_info && lv == 35 ? XA_info() : null;
+    if (XA) {
+      const o = XA.A.kunci.find((q) => q.ada);
+      if (o) return { x: o.x, y: o.y, buat: () => ((o.ada = false), "dapat kunci! 🗝️") };
+    }
+    const i = LV[lv].p,
+      p = pranks[i];
+    if (lv < 10 && p && !p.got && !p.set && (p.sf | 0) == pl.fl && pl.inv.length + pl.gd.length < 5)
+      return { x: p.ix, y: p.iy, buat: () => (pick(i), "nah, aku ambilkan! " + p.ic) };
+    return null;
+  }
+  /* Cikgu dekat dengan awak: buat bunyi di belah sana supaya dia pergi periksa */
+  function alih(dt) {
+    k.cd = Math.max(0, (k.cd || 0) - dt);
+    if (k.cd > 0 || pl.hid || esc || T.fl != pl.fl || T.st == "kejar" || T.st == "reaksi" || T.st == "lari") return;
+    const d = D(T.x - pl.x, T.y - pl.y);
+    if (d > 170 || d < 1 || pranks[LV[lv].p].set) return;
+    const x = cl(T.x + ((T.x - pl.x) / d) * 220, 20, GW * 10 - 20),
+      y = cl(T.y + ((T.y - pl.y) / d) * 220, 20, GH * 10 - 20);
+    callT(x, y, pl.fl);
+    rings.push({ x, y, r: 10 });
+    k.cd = 25;
+    k.c = "aku alih perhatian dia! 📢";
+    k.ct = 3;
+  }
   function bayang(dt, ancam, pagar) {
+    const j = !ancam && !pagar ? kerja() : null;
     k.rp -= dt;
     if (k.rp <= 0) {
       k.rp = 0.4;
       const lari = ancam && !pagar ? shLari(k, shDanger()) : null,
-        g = pagar ? tgt() : pl;
+        g = pagar ? tgt() : j || pl;
       k.pth = lari ? lari.pth : path(k.x, k.y, g.x, g.y);
     }
-    if (!pagar && !ancam && D(k.x - pl.x, k.y - pl.y) < 40) return;
+    if (j && D(k.x - j.x, k.y - j.y) < 55 && los(k.x, k.y, j.x, j.y)) {
+      k.c = j.buat();
+      k.ct = 3;
+      k.pth = [];
+      k.rp = 0;
+      return;
+    }
+    if (!j && !pagar && !ancam && D(k.x - pl.x, k.y - pl.y) < 40) return;
     const n = k.pth[0];
     if (!n) return;
     gerak(n.x, n.y, ancam || pagar ? 140 : 90, dt);
@@ -70,7 +105,7 @@
       return;
     }
     /* "sambung semula" kalau baru masuk, tukar level/tingkat, atau tertinggal jauh */
-    if (!k || k.lv != lv || k.f != pl.fl || D(k.x - pl.x, k.y - pl.y) > 450) {
+    if (!k || k.lv != lv || k.f != pl.fl || (DEV.kw == 1 && D(k.x - pl.x, k.y - pl.y) > 450)) {
       k = { x: pl.x, y: pl.y, a: 0, f: pl.fl, lv, pth: [], rp: 0, c: "dah join!", ct: 3, ping: 30 };
       mod = "";
     }
@@ -79,6 +114,7 @@
     const ancam = shCikguNampak(k.x, k.y),
       pagar = lv < 15 && esc && T.st == "kejar";
     cakap(pagar ? "pagar" : ancam ? "takut" : T.st == "reaksi" ? "prank" : "ikut");
+    if (DEV.kw == 2) alih(dt);
     if (DEV.kw == 2 || pagar) bayang(dt, ancam, pagar);
     else lalat(dt, ancam);
   }
@@ -130,4 +166,28 @@
     });
     return a;
   };
+})();
+/* ===== pintasan Mod Developer: butang 🛠 (atau kekunci \) terus ke skrin Data semasa bermain ===== */
+(() => {
+  const buka = () => {
+    if (!DEV.on || (st != "play" && st != "pause")) return;
+    setRet = "pause";
+    datRet = "set";
+    datSel = 0;
+    st = "dat";
+  };
+  const b = document.createElement("button");
+  b.textContent = "🛠";
+  b.title = "Mod Developer (\\)";
+  b.style.cssText =
+    "position:fixed;left:6px;top:35%;z-index:98;width:40px;height:40px;border-radius:50%;border:2px solid #69f0ae;background:rgba(0,0,0,.6);font-size:20px;display:none";
+  b.onclick = () => {
+    b.blur();
+    buka();
+  };
+  document.body.appendChild(b);
+  setInterval(() => (b.style.display = DEV.on && st == "play" ? "block" : "none"), 300);
+  addEventListener("keydown", (e) => {
+    if (e.key == "\\" && !e.repeat) buka();
+  });
 })();

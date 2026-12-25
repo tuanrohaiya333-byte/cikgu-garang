@@ -518,6 +518,8 @@
     DV = {
       t: "🆕 Apa Baru — Mod Developer (v23.6)",
       l: dwr([
+        "• 🛠 Pintasan: butang 🛠 atau kekunci \\ terus ke skrin Data semasa bermain",
+        "• 🤝 Kawan BAYANG kini menolong: ambil item/kunci & alih perhatian Cikgu",
         "• 👥 Kawan Palsu (Halaman 3): bot 🪰 otak lalat atau 🫥 otak bayang",
         "• 🫥 Bayang: kekal 3 minit, lari menyorok, pecut ke pagar, elak lampu Advance",
         "• 👮 Bayang abaikan pengawas/penjaga kecuali awak berlari atau pasang prank",
