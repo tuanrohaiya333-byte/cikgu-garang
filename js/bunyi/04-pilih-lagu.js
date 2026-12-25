@@ -2103,32 +2103,31 @@
     if (!(tk && re.test(tk.n))) tk = cari(f == "adv" ? "Level Advance" : "Level Tambahan");
     return tk ? { s, t: tk } : null;
   }
-  /* lagu Level Khas Huru-Hara: satu lagu penuh bagi setiap dimensi, tukar bila peta bertukar */
-  let urutan = [],
-    larian = null;
+  /* lagu Level Khas Huru-Hara: semua lagu digabung jadi SATU remix berterusan.
+     Tempo sama, setiap bahagian 4 bar, dentuman sama mengikat bahagian, ada "fill" sebelum bertukar. */
   const ASAL = LG.filter((t) => !/REMIX|EXTENDED|Ambien|Menu Utama|Krismas|Jingle|Grand Ending/.test(t.n));
   const MASH = {
-    n: "Mashup Huru-Hara",
-    ch: 1,
-    dur: ASAL[0].dur,
-    pilih() {
-      const h = HH_info();
-      if (h != larian) {
-        larian = h;
-        urutan = ASAL.map((_, i) => i).sort(() => Math.random() - 0.5);
-      }
-      const l = ASAL[urutan[h.p % urutan.length]];
-      MASH.n = "Huru-Hara: " + l.n;
-      MASH.dur = l.dur;
-      MASH.f = (md, s, t) => l.f(l.ch ? md : 0, s, t);
-      window.PCG_mash = l.n;
-      return MASH;
+    n: "Remix Huru-Hara",
+    ch: 0,
+    dur: [0.125, 0.125],
+    f(md, s, t) {
+      const laju = T.st == "kejar" || esc,
+        bhg = s >> 6,
+        q = s & 63,
+        l = ASAL[bhg % ASAL.length],
+        ulang = (bhg / ASAL.length) | 0;
+      MASH.dur[0] = laju ? 0.108 : 0.125;
+      l.f(laju && l.ch ? 1 : 0, ulang * 64 + q, t);
+      if (q % 8 == 0) mK(t);
+      if (q % 4 == 2) mH(t, 0.035, 0.07);
+      if (q >= 56) mH(t, 0.05, 0.03 + (q - 56) * 0.022);
+      if (q == 0 && bhg) mH(t, 0.5, 0.12);
     },
   };
   function aktif() {
     if (cuba && buka) return { s: cuba.s, t: cuba.t };
     if (window.HH_info && HH_info() && (st == "play" || st == "pause"))
-      return { s: T.st == "kejar" || esc ? "hhkejar" : "hh", t: MASH.pilih() };
+      return ((window.PCG_mash = MASH.n), { s: "hh", t: MASH });
     const p = paksa();
     if (p) return p;
     const s = slotKini(),
