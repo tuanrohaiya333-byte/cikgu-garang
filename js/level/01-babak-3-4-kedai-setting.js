@@ -1749,14 +1749,18 @@ function shGerak(dt) {
       h.ign = 3;
     } else h.hold = 0;
   }
-  if (h.pth.length && D(pl.x - h.x, pl.y - h.y) < 150) {
+  /* Level Advance: masa tinggal bawah 80 saat → Bayang berlari */
+  const XA = window.XA_info && lv == 35 ? XA_info() : null,
+    suntuk = !!XA && XA.A.masa < 80;
+  if (suntuk && h.pth.length && !h.w) h.w = "🏃 Masa suntuk! Lari!";
+  if (h.pth.length && D(pl.x - h.x, pl.y - h.y) < (suntuk ? 240 : 150)) {
     const n = h.pth[0],
       dx = n.x - h.x,
       dy = n.y - h.y,
       dd = D(dx, dy);
     if (dd < 3) h.pth.shift();
     else {
-      const m = Math.min(dd, (shd.gh > 0 ? 170 : T.st == "kejar" || esc ? 115 : 90) * dt);
+      const m = Math.min(dd, (shd.gh > 0 || suntuk ? 170 : T.st == "kejar" || esc ? 115 : 90) * dt);
       h.x += (dx / dd) * m;
       h.y += (dy / dd) * m;
       h.a = Math.atan2(dy, dx);

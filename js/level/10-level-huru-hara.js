@@ -126,6 +126,9 @@
     const ox = pl.x,
       oy = pl.y;
     pulih();
+    /* reset() padam Bayang, jadi simpan dulu supaya ia ikut bertukar dimensi */
+    const byg = kekal && shd,
+      sejuk = shCd;
     lv = H.urut[H.p % H.urut.length];
     reset();
     st = "play";
@@ -156,6 +159,8 @@
         T.y = c.y;
       }
     }
+    if (kekal) shCd = sejuk;
+    if (byg) shd = { ...byg, x: pl.x, y: pl.y, f: pl.fl, pth: [], rp: 0, g: null, lari: false, sorok: false, sasar: null, lT: null };
     T.pth = [];
     T.st = "patrol";
     T.wait = 2.5;
@@ -357,6 +362,17 @@
   const _mis = mis;
   mis = function () {
     if (!H) return _mis.apply(this, arguments);
+  };
+  /* sasaran (anak panah & Bayang) = misi paling dekat, atau pagar bila semua siap */
+  const _tg = tgt;
+  tgt = function () {
+    if (!H) return _tg.apply(this, arguments);
+    if (H.n >= N && !pl.fl) return { x: GATE.x + GATE.w / 2, y: GATE.y + GATE.h / 2, l: "🏁 Pagar" };
+    let m = null;
+    H.ms.forEach((q) => {
+      if (q.f == pl.fl && (!m || D(q.x - pl.x, q.y - pl.y) < D(m.x - pl.x, m.y - pl.y))) m = q;
+    });
+    return m ? { x: m.x, y: m.y, l: m.ik + " " + m.t } : _tg.apply(this, arguments);
   };
   const _ga = getAct;
   getAct = function () {
