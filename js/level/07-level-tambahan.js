@@ -370,7 +370,7 @@ background:radial-gradient(130% 90% at 100% 0%,hsla(var(--h),75%,52%,.30),transp
           .join("");
     el.innerHTML = `<div class="xw"><div class="xtop"><button class="xb" data-x="-1">⬅ ${tt("Kembali", "Back")}</button><div class="xh"><h1>${adv ? "💀 " + tt("Level Advance", "Advance Levels") : "➕ " + tt("Level Tambahan", "Extra Levels")}</h1><p>${adv ? tt("Cikgu lebih laju & peka. Cari semua kunci sebelum masa tamat dan elak lampu pengesan!", "The teacher is faster and sharper. Find every key before time runs out and avoid the detector lights!") : tt("Prank mini di lokasi baharu. Awas pengawal, kucing & murid yang meronda!", "Mini pranks in brand-new places. Watch out for patrolling guards, cats & students!")}</p></div><div class="xg"><b>${nd}/${lst.length}</b> ${tt("selesai", "completed")}<i style="--p:${pc}%"></i></div></div>
 <nav class="xtabs"><button data-s="0" class="${adv ? "" : "on"}">➕ ${tt("Tambahan", "Extras")} <em>${tam.length}</em></button><button data-s="1" class="${adv ? "on xa" : ""}">💀 Advance <em>${adx.length}</em></button></nav>
-<h2>${adv ? tt("Misi Advance", "Advance Missions") : tt("Level Tambahan", "Extra Levels")}</h2><div class="xgrid">${adv ? "" : `<button data-hh="1" style="grid-column:1/-1;padding:16px;border-radius:18px;border:2px solid #ffd54f;background:linear-gradient(90deg,#4a148c,#ad1457);text-align:left;font-weight:900;font-size:17px">🌀 ${tt("Level Khas: Huru-Hara", "Special Level: Chaos")}<br><small style="font-weight:600">${tt("15 misi • peta bertukar • mashup jukebox", "15 missions • shifting maps • jukebox mashup")}</small></button>`}${lst.map(card).join("")}</div>
+<h2>${adv ? tt("Misi Advance", "Advance Missions") : tt("Level Tambahan", "Extra Levels")}</h2><div class="xgrid">${adv ? "" : `<button data-hh="1" style="grid-column:1/-1;padding:16px;border-radius:18px;border:2px solid #ffd54f;background:linear-gradient(90deg,#4a148c,#ad1457);text-align:left;font-weight:900;font-size:17px">🌀 ${tt("Level Khas: Huru-Hara", "Special Level: Chaos")}<br><small style="font-weight:600">${tt("30 misi • dimensi bertukar setiap 20 saat • lagu remix", "30 missions • a new dimension every 20 seconds • remix music")}</small></button>`}${lst.map(card).join("")}</div>
 <h2>${adv ? tt("Babak 12 • Cabaran Dewan Besar", "Chapter 12 • Main Hall Challenge") : tt("Babak 11 • Epilog", "Chapter 11 • Epilogue")}</h2><div class="xgrid">${extra}</div>${adv ? `<h2>🏠 ${tt("Babak Khas • Rumah Cikgu Salmah", "Special Chapter • Teacher Salmah's House")}</h2><div class="xgrid">${RHO.map((j, k) => wide(j, LV[j].ic, tr(LV[j].n), k ? tt("Babak Khas • Level " + (k + 1) + " (buka selepas Level " + k + ")", "Special Chapter • Level " + (k + 1) + " (unlocks after Level " + k + ")") : tt("Tutorial • Level 1 (buka selepas Babak 12)", "Tutorial • Level 1 (unlocks after Chapter 12)"), !OK(j), cdn[j], 200)).join("")}</div>` : ""}</div>`;
   }
   el.onclick = (e) => {
@@ -381,11 +381,16 @@ background:radial-gradient(130% 90% at 100% 0%,hsla(var(--h),75%,52%,.30),transp
       senarai();
       return;
     }
-    el.style.display = "none";
     if (b.dataset.hh) {
-      on = false;
-      window.HH_mula();
-    } else if (b.dataset.l) {
+      window.HH_menu(() => {
+        el.style.display = "none";
+        on = false;
+        window.HH_mula();
+      });
+      return;
+    }
+    el.style.display = "none";
+    if (b.dataset.l) {
       if (!OK(+b.dataset.l)) {
         tone(120, 0.2, "square", 0.1);
         el.style.display = "";
