@@ -2,12 +2,13 @@
 (() => {
   /* Edit senarai ini bila ada kemas kini baru. Naikkan "ver" supaya popup muncul sekali lagi. */
   const WN = {
-    ver: "23.6",
-    tajuk: "Apa Baru dalam v23.6",
+    ver: "23.7",
+    tajuk: "Apa Baru dalam v23.7",
     item: [
-      "🌐 Bahasa lalai kini English. Tekan O untuk buka menu dan kembali ke Bahasa Melayu bila-bila masa.",
-      "🫥 Bayang Pintar lebih bijak: 3 minit, lari dari Cikgu ke tempat sorok, mengelak lampu Advance, dan berhenti menunggu bila ada yang lalu.",
-      "⚡ Lebih lancar: butang dicache, kelip-kelip lebih ringan, dan Auto-prestasi kini benar-benar mengurangkan kesan visual bila game perlahan.",
+      "🫥 Bayang tak lagi tersekat: bila sampai ke sasaran dia berhenti, dan kalau tersekat lama dia akan terobos.",
+      "🏆 5 pencapaian baru berkaitan Bayang dan Mod Chromebook.",
+      "💻 Mod Chromebook: game lebih ringan untuk Chromebook.",
+      "🧹 Kod dikemas supaya lebih mudah dijaga.",
     ],
   };
   window.WN_open = () => wn;
