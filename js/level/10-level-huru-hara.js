@@ -5,9 +5,9 @@
   const PETA = [0, 10, 12, 15, 16, 17, 18, 20, 25, 41, 46, 51, 56],
     JENIS = [
       { ik: "🎒", t: "Ambil barang prank", s: 0 },
-      { ik: "🪤", t: "Diam di sini & pasang perangkap", s: 1.5 },
-      { ik: "🖍️", t: "Diam di sini & conteng nota lawak", s: 2.5 },
-      { ik: "🎈", t: "Letak belon kentut (tunggu Cikgu dekat!)", s: 1, dekat: 1 },
+      { ik: "🪤", t: "Pasang perangkap", s: 1.5 },
+      { ik: "🖍️", t: "Conteng nota lawak", s: 2.5 },
+      { ik: "🎈", t: "Letak belon kentut (Cikgu mesti dekat)", s: 1, dekat: 1 },
     ],
     N = 15,
     UMPAN = 20;
@@ -56,6 +56,14 @@
     H.radio = { x: pl.x, y: pl.y, f: pl.fl, t: 3 };
     toast("📻 Radio umpan berbunyi 3 saat lagi... blah cepat!");
   }
+  const dalam = (m) => m.f == pl.fl && D(pl.x - m.x, pl.y - m.y) <= 36;
+  function aksi() {
+    const m = H && H.m;
+    if (!m || m.on) return;
+    if (m.dekat && D(T.x - pl.x, T.y - pl.y) > 280) return toast("Cikgu jauh lagi... tunggu dia dekat 👀");
+    m.on = 1;
+    tone(500, 0.1, "triangle", 0.15, 700);
+  }
   function upd(dt) {
     if (!H) return;
     if (lv != H.urut[H.p]) return tamat();
@@ -66,9 +74,6 @@
       tone(900, 0.5, "square", 0.15, 500);
       H.radio = null;
     }
-    const diam = D(pl.x - H.lx, pl.y - H.ly) < 0.5;
-    H.lx = pl.x;
-    H.ly = pl.y;
     if (H.n >= N) {
       if (!pl.fl && pin(pl.x, pl.y, [GATE])) {
         const saat = ((performance.now() - H.t0) / 1000) | 0;
@@ -79,10 +84,12 @@
       return;
     }
     if (!H.m) return misiBaru();
+    /* misi bermula bila AKSI ditekan; keluar dari bulatan = batal */
     const m = H.m;
-    if (m.f != pl.fl || D(pl.x - m.x, pl.y - m.y) > 26 || (m.s && !diam) || (m.dekat && D(T.x - pl.x, T.y - pl.y) > 280)) {
-      m.k = Math.max(0, m.k - dt);
-      return;
+    if (!m.on) return;
+    if (!dalam(m)) {
+      m.on = m.k = 0;
+      return toast("Terkeluar dari bulatan! Tekan AKSI semula 🔁");
     }
     m.k += dt;
     if (m.k < m.s) return;
@@ -175,8 +182,15 @@
   mis = function () {
     if (!H) return _mis.apply(this, arguments);
   };
+  /* butang AKSI / E untuk buat misi Huru-Hara */
+  const _ga = getAct;
+  getAct = function () {
+    const m = H && H.m;
+    if (m && st == "play" && !pl.hid && !(trn.t > 0) && dalam(m)) return { l: m.on ? "Sedang buat... " + m.ik : m.t + " " + m.ik, f: aksi };
+    return _ga.apply(this, arguments);
+  };
   window.HH_mula = mula;
-  const bU = buat("left:6px;top:calc(35% + 96px)", umpan),
+  const bU = buat("left:calc(80px + env(safe-area-inset-left,0px));bottom:calc(153px + env(safe-area-inset-bottom,0px))", umpan),
     hud = buat("left:50%;transform:translateX(-50%);top:4px;pointer-events:none;max-width:70vw");
   setInterval(() => {
     if (H && (st == "menu" || st == "sel")) tamat();
