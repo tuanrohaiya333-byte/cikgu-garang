@@ -1146,7 +1146,8 @@ function shThreats() {
     const ch = T.st == "kejar" || esc;
     o.push({ x: T.x, y: T.y, a: T.a, R: ch ? 270 : 210, fov: 1.5, near: 55, k: "T" });
   }
-  if (typeof NP != "undefined")
+  /* pengawas/cikgu/penjaga diabaikan, kecuali pemain berlari (bising) atau baru pasang prank */
+  if (typeof NP != "undefined" && (pl.noise > 0 || pl.ps > 0))
     NP.forEach((n) => {
       if (n.t == "g" && n.f == pl.fl) o.push({ x: n.x, y: n.y, a: n.a, R: gR(n) + 10, fov: 2, near: 45, k: "g" });
     });
@@ -1220,7 +1221,7 @@ function shDanger() {
   if (XA)
     XA.A.lampu.forEach((o) => {
       const q = XA.pos(o);
-      add(q.x, q.y, 55, 60);
+      add(q.x, q.y, 65, 250);
     });
   return c;
 }
@@ -1376,7 +1377,58 @@ function shGoal() {
     (lv >= 15 && !XM() && (p.set || p.done) && !pl.hid) || (T.st == "kejar" && T.fl == pl.fl && !esc && !p.done);
   return sembunyi ? { x: g.x, y: g.y, l: g.l, hide: 1 } : g;
 }
+/* lampu pengesan (Level Advance) bergerak: semak kedudukannya sekarang dan sekejap lagi */
+function shKenaLampu(x, y) {
+  const XA = window.XA_info && lv == 35 ? XA_info() : null;
+  if (!XA) return null;
+  const t = XA.A.t;
+  let kena = null;
+  for (const s of [0, 0.2, 0.4]) {
+    XA.A.t = t + s;
+    for (const o of XA.A.lampu) {
+      const q = XA.pos(o);
+      if (D(x - q.x, y - q.y) < 30) kena = q;
+    }
+    if (kena) break;
+  }
+  XA.A.t = t;
+  return kena;
+}
+/* bayang tak akan melintas lampu: tunggu di luar, atau undur kalau lampu datang kepadanya */
 function updShadow(dt) {
+  const h = shd,
+    lama = h && { x: h.x, y: h.y, f: h.f, pth: h.pth.slice() };
+  shGerak(dt);
+  if (!shd || shd !== h || h.f != lama.f) return;
+  const L = shKenaLampu(lama.x, lama.y);
+  if (L) {
+    const a = Math.atan2(lama.y - L.y, lama.x - L.x);
+    for (const b of [0, 0.8, -0.8, 1.6, -1.6]) {
+      const x = lama.x + Math.cos(a + b) * 100 * dt,
+        y = lama.y + Math.sin(a + b) * 100 * dt,
+        [i, j] = [(x / 10) | 0, (y / 10) | 0];
+      if (i >= 0 && j >= 0 && i < GW && j < GH && !bl[j * GW + i]) {
+        h.x = x;
+        h.y = y;
+        h.pth = [];
+        h.rp = 0;
+        h.w = "🔴 Elak lampu!";
+        break;
+      }
+    }
+    return;
+  }
+  const n = h.pth[0],
+    dd = n ? D(n.x - h.x, n.y - h.y) : 0,
+    k = dd ? Math.min(1, 12 / dd) : 0;
+  if (shKenaLampu(h.x, h.y) || (n && shKenaLampu(h.x + (n.x - h.x) * k, h.y + (n.y - h.y) * k))) {
+    h.x = lama.x;
+    h.y = lama.y;
+    h.pth = lama.pth;
+    h.w = "🔴 Tunggu lampu lalu";
+  }
+}
+function shGerak(dt) {
   shCd = Math.max(0, shCd - dt);
   if (!shd) return;
   const h = shd;
@@ -1503,6 +1555,10 @@ function updShadow(dt) {
       h.pth = shTrace(r.par, goalN, h.x, h.y);
       if (!h.pth.length && D(h.x - tx, h.y - ty) > 30) h.pth = path(h.x, h.y, tx, ty);
       h.g = { x: tx, y: ty };
+      /* sasaran rapat di sudut dinding (cth. kunci): terus ke situ kalau tiada dinding di antara */
+      const dg = D(h.x - tx, h.y - ty);
+      if (lv == 35 && !g.hide && dg > 3 && dg < 45 && los(h.x, h.y, tx, ty) && (!h.pth.length || dg < 36))
+        h.pth = [{ x: tx, y: ty }];
       if (!h.m && T.fl == pl.fl && h.pth.length) {
         const plain = path(h.x, h.y, tx, ty);
         if (plain.length && h.pth.length > plain.length * 1.25 + 4) h.m = "↪ Jalan lain (Cikgu di situ)";
