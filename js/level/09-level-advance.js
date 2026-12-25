@@ -549,6 +549,7 @@
     };
   };
   const pos = (o) => ({ x: o.x + Math.sin(A.t * A.laju + o.f) * 30, y: o.y + Math.cos(A.t * A.laju * 0.7 + o.f) * 18 });
+  window.XA_info = () => (A ? { A, pos } : null);
   let lama = performance.now();
   (function jalan(now) {
     const dt = Math.min(0.05, (now - lama) / 1000 || 0);

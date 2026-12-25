@@ -1115,9 +1115,14 @@ function inv() {
   tone(400, 0.5, "sine", 0.2, 1200);
   toast("👻 HALIMUNAN 12 saat! Cikgu & NPC tak nampak dan tak dengar awak!");
 }
-/* ===== V9.4: BAYANG PANDUAN ===== */
+/* ===== V9.4: BAYANG PANDUAN → v23.5: BAYANG PINTAR (2 minit) =====
+   Bayang tahu di mana Cikgu Salmah berada (kon penglihatan + jarak), cari jalan lain yang
+   tidak melalui kawasan bahaya (dinding tetap tak boleh ditembusi), sorok bila Cikgu mengejar,
+   dan di level Advance ia tahu kunci dan lampu pengesan. */
 let shd = null,
   shCd = 0;
+const SH_DUR = 120,
+  SH_CD = 150;
 function shadowOn() {
   if (st != "play" || pl.hid) return;
   if (shd) {
@@ -1129,10 +1134,177 @@ function shadowOn() {
     toast("Bayang sedang sejuk " + Math.ceil(shCd) + "s ⏳");
     return;
   }
-  shd = { x: pl.x, y: pl.y, f: pl.fl, t: 45, pth: [], rp: 0, a: pl.dir || 0 };
-  shCd = 50;
+  shd = { x: pl.x, y: pl.y, f: pl.fl, t: SH_DUR, pth: [], rp: 0, a: pl.dir || 0, m: "", g: null };
+  shCd = SH_CD;
   tone(300, 0.5, "sine", 0.15, 700);
-  toast("🫥 BAYANG PANDUAN 45 saat! Ikut bayang itu ke destinasi");
+  toast("🫥 BAYANG PINTAR 2 minit! Ia mengelak Cikgu & tahu jalan lain. Ikut bayang itu!");
+}
+/* medan bahaya (kos tambahan setiap petak) untuk tingkat semasa */
+function shDanger() {
+  const c = new Float32Array(GW * GH),
+    add = (x, y, R, k) => {
+      const i0 = Math.max(0, ((x - R) / 10) | 0),
+        i1 = Math.min(GW - 1, ((x + R) / 10) | 0),
+        j0 = Math.max(0, ((y - R) / 10) | 0),
+        j1 = Math.min(GH - 1, ((y + R) / 10) | 0);
+      for (let j = j0; j <= j1; j++)
+        for (let i = i0; i <= i1; i++) {
+          const d = D(i * 10 + 5 - x, j * 10 + 5 - y);
+          if (d < R) {
+            const q = 1 - d / R;
+            c[j * GW + i] += k * q * q;
+          }
+        }
+    };
+  if (T.fl == pl.fl && T.st != "lari") {
+    const ch = T.st == "kejar" || esc;
+    add(T.x, T.y, ch ? 300 : 210, ch ? 110 : 60);
+    if (T.st != "reaksi") {
+      /* kon penglihatan: tanda petak sepanjang sinar sehingga kena dinding */
+      const rg = ch ? 270 : 210,
+        fov = 1.5;
+      for (let k = 0; k <= 20; k++) {
+        const a = T.a - fov / 2 + (k * fov) / 20,
+          d = ray(T.x, T.y, a, rg);
+        for (let r = 12; r <= d; r += 8) {
+          const i = ((T.x + Math.cos(a) * r) / 10) | 0,
+            j = ((T.y + Math.sin(a) * r) / 10) | 0;
+          if (i >= 0 && j >= 0 && i < GW && j < GH) c[j * GW + i] += 14;
+        }
+      }
+      /* bayangkan ke mana Cikgu menuju */
+      add(T.x + Math.cos(T.a) * 90, T.y + Math.sin(T.a) * 90, 70, 40);
+    }
+  }
+  const XA = window.XA_info && lv == 35 ? XA_info() : null;
+  if (XA)
+    XA.A.lampu.forEach((o) => {
+      const q = XA.pos(o);
+      add(q.x, q.y, 55, 60);
+    });
+  return c;
+}
+/* Dijkstra dengan kos bahaya; berhenti awal jika ada sasaran */
+function shDij(si, sj, cost, goal) {
+  const N = GW * GH,
+    dist = new Float64Array(N).fill(1e9),
+    par = new Int32Array(N).fill(-2),
+    hp = [],
+    push = (n, d) => {
+      hp.push([d, n]);
+      let i = hp.length - 1;
+      while (i > 0) {
+        const pa = (i - 1) >> 1;
+        if (hp[pa][0] <= hp[i][0]) break;
+        [hp[pa], hp[i]] = [hp[i], hp[pa]];
+        i = pa;
+      }
+    },
+    pop = () => {
+      const t = hp[0],
+        l = hp.pop();
+      if (hp.length) {
+        hp[0] = l;
+        let i = 0;
+        for (;;) {
+          let m = i;
+          const a = 2 * i + 1,
+            b = a + 1;
+          if (a < hp.length && hp[a][0] < hp[m][0]) m = a;
+          if (b < hp.length && hp[b][0] < hp[m][0]) m = b;
+          if (m == i) break;
+          [hp[m], hp[i]] = [hp[i], hp[m]];
+          i = m;
+        }
+      }
+      return t;
+    },
+    s0 = sj * GW + si;
+  dist[s0] = 0;
+  par[s0] = -1;
+  push(s0, 0);
+  while (hp.length) {
+    const [d, c] = pop();
+    if (d > dist[c]) continue;
+    if (c == goal) break;
+    const ci = c % GW,
+      cj = (c / GW) | 0;
+    for (let k = 0; k < 8; k++) {
+      const a = ci + DX[k],
+        b = cj + DY[k];
+      if (a < 0 || b < 0 || a >= GW || b >= GH) continue;
+      const n = b * GW + a;
+      if (bl[n]) continue;
+      if (k > 3 && (bl[cj * GW + a] || bl[b * GW + ci])) continue;
+      const nd = d + (k > 3 ? 1.414 : 1) + cost[n];
+      if (nd < dist[n]) {
+        dist[n] = nd;
+        par[n] = c;
+        push(n, nd);
+      }
+    }
+  }
+  return { dist, par };
+}
+function shCell(x, y) {
+  return nf(cl((x / 10) | 0, 0, GW - 1), cl((y / 10) | 0, 0, GH - 1));
+}
+function shTrace(par, goal, sx, sy) {
+  const o = [];
+  let c = goal;
+  if (par[c] == -2) return o;
+  while (c != -1) {
+    o.push({ x: (c % GW) * 10 + 5, y: ((c / GW) | 0) * 10 + 5 });
+    c = par[c];
+  }
+  o.reverse();
+  while (o.length > 1 && D(o[0].x - sx, o[0].y - sy) < 13) o.shift();
+  return o;
+}
+/* tempat sorok terbaik: dekat dengan bayang tetapi jauh daripada Cikgu */
+function shHideSpot(h, cost) {
+  const [si, sj] = shCell(h.x, h.y),
+    r = shDij(si, sj, cost, -1);
+  let best = null,
+    bs = 1e9;
+  F.forEach((f) => {
+    if (!f.hide) return;
+    const cx = f.x + f.w / 2,
+      cy = f.y + f.h / 2,
+      [i, j] = shCell(cx, cy),
+      d = r.dist[j * GW + i];
+    if (d > 9e8) return;
+    const dt = T.fl == pl.fl ? D(cx - T.x, cy - T.y) : 999;
+    if (dt < 120 || dt < D(cx - h.x, cy - h.y) * 0.8) return;
+    const sc = d - Math.min(dt, 400) * 0.25;
+    if (sc < bs) {
+      bs = sc;
+      best = { f, x: cx, y: cy, i, j };
+    }
+  });
+  return best ? { ...best, r } : null;
+}
+/* matlamat bayang: guna tgt() tetapi lebih bijak */
+function shGoal() {
+  const g = tgt(),
+    p = pranks[LV[lv].p],
+    XA = window.XA_info && lv == 35 ? XA_info() : null;
+  if (XA) {
+    const k = XA.A.kunci.filter((o) => o.ada);
+    if (XA.A.masa < 40 && XA.A.jam.some((o) => o.ada)) {
+      let b = null;
+      XA.A.jam.forEach((o) => o.ada && (!b || D(o.x - pl.x, o.y - pl.y) < D(b.x - pl.x, b.y - pl.y)) && (b = o));
+      return { x: b.x, y: b.y, l: "⏳ Ambil jam (masa hampir habis!)" };
+    }
+    if (k.length && Z.n == 0) {
+      let b = k[0];
+      k.forEach((o) => D(o.x - pl.x, o.y - pl.y) < D(b.x - pl.x, b.y - pl.y) && (b = o));
+      return { x: b.x, y: b.y, l: "🗝️ Cari kunci" };
+    }
+  }
+  const sembunyi =
+    (lv >= 15 && !XM() && (p.set || p.done) && !pl.hid) || (T.st == "kejar" && T.fl == pl.fl && !esc && !p.done);
+  return sembunyi ? { x: g.x, y: g.y, l: g.l, hide: 1 } : g;
 }
 function updShadow(dt) {
   shCd = Math.max(0, shCd - dt);
@@ -1153,9 +1325,47 @@ function updShadow(dt) {
   }
   h.rp -= dt;
   if (h.rp <= 0) {
-    h.rp = 0.6;
-    const g = tgt();
-    h.pth = path(h.x, h.y, g.x, g.y);
+    h.rp = 0.5;
+    try {
+      const g = shGoal(),
+        cost = shDanger(),
+        [si, sj] = shCell(h.x, h.y);
+      let tx = g.x,
+        ty = g.y,
+        r = null,
+        goalN = -1;
+      h.m = "";
+      if (g.hide) {
+        const hs = shHideSpot(h, cost);
+        if (hs) {
+          tx = hs.x;
+          ty = hs.y;
+          r = hs.r;
+          goalN = hs.j * GW + hs.i;
+          h.m = "🙈 Sorok (Q) di sini!";
+        }
+      }
+      if (!r) {
+        const [ti, tj] = shCell(tx, ty);
+        goalN = tj * GW + ti;
+        r = shDij(si, sj, cost, goalN);
+      }
+      h.pth = shTrace(r.par, goalN, h.x, h.y);
+      h.g = { x: tx, y: ty };
+      if (!h.m && T.fl == pl.fl && h.pth.length) {
+        const plain = path(h.x, h.y, tx, ty);
+        if (plain.length && h.pth.length > plain.length * 1.25 + 4) h.m = "↪ Jalan lain (Cikgu di situ)";
+        else if (T.st == "kejar" || esc) h.m = "🏃 Lari!";
+      }
+    } catch (e) {
+      h.pth = path(h.x, h.y, shd.x, shd.y);
+    }
+  }
+  /* Cikgu terlalu dekat dengan bayang: bayang berhenti dan menunggu pemain */
+  const dT = T.fl == h.f ? D(T.x - h.x, T.y - h.y) : 999;
+  if (dT < 70 && T.st != "reaksi") {
+    h.m = "⚠ Cikgu dekat!";
+    return;
   }
   if (h.pth.length && D(pl.x - h.x, pl.y - h.y) < 120) {
     const n = h.pth[0],
@@ -1180,7 +1390,7 @@ function drawShd() {
   X.lineWidth = 2;
   X.beginPath();
   X.moveTo(h.x, h.y);
-  h.pth.slice(0, 9).forEach((p) => X.lineTo(p.x, p.y));
+  h.pth.slice(0, 12).forEach((p) => X.lineTo(p.x, p.y));
   X.stroke();
   X.setLineDash([]);
   X.translate(h.x, h.y);
@@ -1189,9 +1399,11 @@ function drawShd() {
   X.beginPath();
   X.ellipse(3, 5, 11, 8, 0, 0, 7);
   X.fill();
+  X.fillStyle = "rgba(144,202,249,.25)";
+  X.beginPath();
+  X.arc(0, 0, 15, 0, 7);
+  X.fill();
   X.rotate(h.a);
-  X.shadowColor = "#90caf9";
-  X.shadowBlur = 12;
   X.fillStyle = "#1a1f3d";
   X.beginPath();
   X.arc(0, 0, 9, 0, 7);
@@ -1202,4 +1414,5 @@ function drawShd() {
   X.fill();
   X.restore();
   txt("🫥", h.x, h.y - 16, 16);
+  if (h.m) txt(h.m, h.x, h.y + 28, 10, "#90caf9");
 }
