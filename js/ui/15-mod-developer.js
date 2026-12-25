@@ -518,6 +518,7 @@
     DV = {
       t: "🆕 Apa Baru — Mod Developer (v23.6)",
       l: dwr([
+        "• 💬 Tanya kawan (butang 💬 atau /): kat mana ambil & pasang barang prank",
         "• 🛠 Pintasan: butang 🛠 atau kekunci \\ terus ke skrin Data semasa bermain",
         "• 🤝 Kawan BAYANG kini menolong: ambil item/kunci & alih perhatian Cikgu",
         "• 👥 Kawan Palsu (Halaman 3): bot 🪰 otak lalat atau 🫥 otak bayang",

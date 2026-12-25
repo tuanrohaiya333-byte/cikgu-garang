@@ -191,3 +191,78 @@
     if (e.key == "\\" && !e.repeat) buka();
   });
 })();
+/* ===== tanya kawan: kat mana ambil barang prank & kat mana pasang (butang 💬 atau kekunci /) ===== */
+(() => {
+  let tanda = [],
+    tamat = 0,
+    tl = -1;
+  const arah = (x, y, f) => {
+    if (f != pl.fl) return "di " + FNm()[f] + " (ikut tangga)";
+    const dx = x - pl.x,
+      dy = y - pl.y,
+      a = [];
+    if (Math.abs(dy) > 60) a.push(dy < 0 ? "atas" : "bawah");
+    if (Math.abs(dx) > 60) a.push(dx < 0 ? "kiri" : "kanan");
+    return a.length ? "arah " + a.join("-") : "dekat je dengan awak";
+  };
+  const tanya = () => {
+    if (!DEV.on || !DEV.kw || st != "play") return;
+    const p = pranks[LV[lv].p],
+      s = lv >= 10 && LV[lv].s ? LV[lv].s[Z.n] : null;
+    tanda = [];
+    let m;
+    const t = (ik, x, y, f) => {
+      tanda.push({ ik, x, y, f });
+      return arah(x, y, f);
+    };
+    if (esc) m = "Lari ke pagar, " + t("🚪", GATE.x + GATE.w / 2, GATE.y + GATE.h / 2, 0) + "!!";
+    else if (p.set || p.done) m = "Dah pasang! Sorok & tunggu dia 🤫";
+    else if (s) m = s.l + " — " + t("📍", s.at.x + s.at.w / 2, s.at.y + s.at.h / 2, pl.fl);
+    else if (lv >= 10) m = "Ikut anak panah kuning tu 👆";
+    else {
+      const pasang = "Pasang " + t("②", p.tr.x + p.tr.w / 2, p.tr.y + p.tr.h / 2, p.fl | 0);
+      m = p.got ? "Barang dah ada! " + pasang : "Ambil " + p.ic + " " + p.item + " " + t("①", p.ix, p.iy, p.sf | 0) + ". " + pasang;
+      if (KL() && !pl.key) m = "Cari " + KY() + " dulu. " + m;
+    }
+    tamat = performance.now() + 8000;
+    tl = lv;
+    toast("💬 Kawan: " + m);
+    msg.t = 7;
+  };
+  const _d = drawShd;
+  drawShd = function () {
+    _d.apply(this, arguments);
+    if (tl != lv || performance.now() > tamat) return;
+    for (const q of tanda) {
+      if (q.f != pl.fl) continue;
+      X.save();
+      X.strokeStyle = "#69f0ae";
+      X.lineWidth = 3;
+      X.setLineDash([6, 6]);
+      X.beginPath();
+      X.moveTo(pl.x, pl.y);
+      X.lineTo(q.x, q.y);
+      X.stroke();
+      X.setLineDash([]);
+      X.beginPath();
+      X.arc(q.x, q.y, 18 + 3 * Math.sin(fx * 6), 0, 7);
+      X.stroke();
+      txt(q.ik, q.x, q.y + 6, 18, "#fff");
+      X.restore();
+    }
+  };
+  const b = document.createElement("button");
+  b.textContent = "💬";
+  b.title = "Tanya kawan (/)";
+  b.style.cssText =
+    "position:fixed;left:6px;top:calc(35% + 48px);z-index:98;width:40px;height:40px;border-radius:50%;border:2px solid #90caf9;background:rgba(0,0,0,.6);font-size:20px;display:none";
+  b.onclick = () => {
+    b.blur();
+    tanya();
+  };
+  document.body.appendChild(b);
+  setInterval(() => (b.style.display = DEV.on && DEV.kw && st == "play" ? "block" : "none"), 300);
+  addEventListener("keydown", (e) => {
+    if (e.key == "/" && !e.repeat) tanya();
+  });
+})();
