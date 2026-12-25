@@ -1,4 +1,4 @@
-const CACHE = 'cikgu-garang-v91';
+const CACHE = 'cikgu-garang-v92';
 // Wajib ada supaya game boleh dimainkan luar talian.
 const CORE = [
   './',
@@ -86,6 +86,7 @@ const CORE = [
   './js/ui/17-coins.js',
   './js/ui/18-pencapaian-baharu.js',
   './js/ui/19-import-level.js',
+  './js/ui/20-kawan-palsu.js',
 ];
 // Tambahan: kalau satu fail tiada (404), pemasangan SW tidak gagal.
 const EXTRA = ['./sehari.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
