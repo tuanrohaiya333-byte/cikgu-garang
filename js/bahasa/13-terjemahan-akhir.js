@@ -37,6 +37,7 @@ try {
     "⚡ Game lebih ringan: lantai dan perabot dicache, lagu ambien lebih kecil.": "⚡ Lighter game: floors and furniture are cached, and the ambient track is smaller.",
     "🤫 Menyorok...": "🤫 Hiding...",
     "🔴 Elak lampu!": "🔴 Dodging the light!",
+    "🫥 Lampu rapat! Ikut saya, terobos!": "🫥 Lights too close! Follow me, breaking through!",
     "🔴 Tunggu lampu lalu": "🔴 Waiting for the light",
     "🏃💨 Ke pagar! Ikut saya!": "🏃💨 To the gate! Follow me!",
     "🚪 Cepat ke sini!": "🚪 Hurry, over here!",
