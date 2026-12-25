@@ -26,6 +26,8 @@ try {
     "⏸ Bayang berhenti menunggu bila Cikgu, pengawal atau kucing lalu di depannya, dan menunjukkan sebab ia berhenti.": "⏸ The Shadow now waits when the teacher, a guard or a cat passes in front of it, and shows why it stopped.",
     "⚡ Game lebih ringan: lantai dan perabot dicache, lagu ambien lebih kecil.": "⚡ Lighter game: floors and furniture are cached, and the ambient track is smaller.",
     "🤫 Menyorok...": "🤫 Hiding...",
+    "🔴 Elak lampu!": "🔴 Dodging the light!",
+    "🔴 Tunggu lampu lalu": "🔴 Waiting for the light",
     "🏃💨 Ke pagar! Ikut saya!": "🏃💨 To the gate! Follow me!",
     "🚪 Cepat ke sini!": "🚪 Hurry, over here!",
     "💨 Cikgu nampak! Lari!": "💨 Teacher sees me! Run!",
