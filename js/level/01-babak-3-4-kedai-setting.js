@@ -1465,8 +1465,22 @@ function shTingkap(h) {
     if (!shKenaLampu(h.x, h.y, w, 28, [0]) && d.every((q) => !shKenaLampu(q.x, q.y, w + q.d / 100, 28, [0]))) return w;
   return -1;
 }
-/* bayang tak akan melintas lampu: tunggu tetingkap selamat. Kalau lampu bertindih/laju sampai tiada ruang,
-   bayang (hantu, lampu tak mengesannya) melintas sendiri supaya pemain tahu arah & tak tersekat. */
+/* panjang laluan yang tinggal (px) */
+function shBaki(h) {
+  let px = h.x,
+    py = h.y,
+    t = 0;
+  for (const n of h.pth) {
+    t += D(n.x - px, n.y - py);
+    px = n.x;
+    py = n.y;
+  }
+  return t;
+}
+/* bayang tak akan melintas lampu: tunggu tetingkap selamat. Setiap kali ia terpaksa berpatah/menunggu kerana
+   lampu dikira satu "pusingan"; selepas SH_PUSING pusingan tanpa kemajuan 40px, bayang (hantu, lampu tak
+   mengesannya) terus menerobos sebentar supaya pemain tahu arah & ia tak tersekat. */
+const SH_PUSING = 6;
 function updShadow(dt) {
   const h = shd,
     lama = h && { x: h.x, y: h.y, f: h.f, pth: h.pth.slice() };
@@ -1474,9 +1488,28 @@ function updShadow(dt) {
   if (!shd || shd !== h || h.f != lama.f) return;
   if (h.gh > 0) {
     h.gh -= dt;
-    h.w = "🫥 Lampu rapat! Ikut saya, laju!";
+    h.w = "🫥 Lampu rapat! Ikut saya, terobos!";
+    h.bk = 0;
     return;
   }
+  /* kemajuan: bilangan pusingan dikosongkan bila bayang maju 40px dari kedudukan terbaiknya */
+  const baki = shBaki(h);
+  if (h.bkL === undefined || baki < h.bkL - 40) {
+    h.bkL = baki;
+    h.bk = 0;
+  }
+  h.bkT = (h.bkT || 0) - dt;
+  const pusing = () => {
+    if (h.bkT > 0) return;
+    h.bkT = 0.4; /* sekurang-kurangnya 0.4s antara dua pusingan */
+    h.bk = (h.bk || 0) + 1;
+    if (h.bk >= SH_PUSING) {
+      h.gh = 2.2;
+      h.bk = 0;
+      h.bkL = undefined;
+      h.lh = 0;
+    }
+  };
   const n = h.pth[0],
     dd = n ? D(n.x - h.x, n.y - h.y) : 0,
     k = dd ? Math.min(1, 12 / dd) : 0,
@@ -1498,12 +1531,11 @@ function updShadow(dt) {
         break;
       }
     }
-    h.lh = (h.lh || 0) + dt;
-    if (!ok || h.lh > 2.5) {
+    pusing();
+    if (!ok) {
       h.x = lama.x;
       h.y = lama.y;
-      h.gh = 1.4;
-      h.lh = 0;
+      h.gh = 2.2;
     }
     return;
   }
@@ -1511,14 +1543,13 @@ function updShadow(dt) {
     h.x = lama.x;
     h.y = lama.y;
     h.pth = lama.pth;
-    h.lh = (h.lh || 0) + dt;
+    pusing();
     const w = shTingkap(h);
-    if (w < 0 || h.lh > 4) {
-      h.gh = 1.4;
-      h.lh = 0;
-      h.w = "🫥 Lampu rapat! Ikut saya, laju!";
-    } else h.w = "🔴 Tunggu lampu lalu" + (w > 0.3 ? " (" + w.toFixed(1) + "s)" : "");
-  } else h.lh = 0;
+    if (w < 0) {
+      h.gh = 2.2;
+      h.w = "🫥 Lampu rapat! Ikut saya, terobos!";
+    } else h.w = "🔴 Tunggu lampu lalu" + (w > 0.3 ? " (" + w.toFixed(1) + "s)" : "") + " " + (h.bk || 0) + "/" + SH_PUSING;
+  }
 }
 function shGerak(dt) {
   shCd = Math.max(0, shCd - dt);
