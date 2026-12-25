@@ -1,5 +1,5 @@
 /* ===== MOD CHROMEBOOK: lukis pada resolusi 70%, had ~30fps, kesan berat dimatikan =====
-   Hidup sendiri di Chromebook; boleh ditukar dengan butang di menu utama / Jeda. */
+   Hidup sendiri di Chromebook; boleh ditukar dengan butang dalam Setting. */
 (() => {
   let on = /CrOS/.test(navigator.userAgent);
   try {
@@ -35,16 +35,29 @@
     document.head.appendChild(s);
   }
 
-  const b = document.createElement("button");
-  b.textContent = "⚡ Mod Chromebook: " + (on ? "ON" : "OFF");
-  b.style.cssText =
-    "position:fixed;left:6px;bottom:6px;z-index:97;display:none;padding:8px 12px;border-radius:18px;border:2px solid #69f0ae;background:rgba(0,0,0,.75);color:#fff;font:bold 13px system-ui";
-  b.onclick = () => {
-    try {
-      localStorage.setItem("pcg_cb", on ? "0" : "1");
-      location.reload();
-    } catch (e) {}
+  /* butang dalam skrin Setting, sebaris dengan "Gaya Cikgu" */
+  const B = { x: 390, y: 546, w: 195, h: 32 };
+  const _setM = setM;
+  setM = function () {
+    _setM.apply(this, arguments);
+    rr(B.x, B.y, B.w, B.h, on ? "#2e7d32" : "#546e7a");
+    txt("⚡ Chromebook: " + (on ? "ON" : "OFF"), B.x + B.w / 2, B.y + 21, 14, "#fff");
   };
-  document.body.appendChild(b);
-  setInterval(() => (b.style.display = st == "menu" || st == "pause" ? "block" : "none"), 300);
+  addEventListener(
+    "pointerdown",
+    (e) => {
+      if (st != "set" || e.target !== C) return;
+      const r = C.getBoundingClientRect(),
+        x = ((e.clientX - r.left) * W) / r.width,
+        y = ((e.clientY - r.top) * H) / r.height;
+      if (x < B.x || x > B.x + B.w || y < B.y || y > B.y + B.h) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      try {
+        localStorage.setItem("pcg_cb", on ? "0" : "1");
+        location.reload();
+      } catch (er) {}
+    },
+    true,
+  );
 })();
