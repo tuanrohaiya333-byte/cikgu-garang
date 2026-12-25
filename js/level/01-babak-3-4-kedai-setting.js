@@ -1139,7 +1139,7 @@ function shadowOn() {
   tone(300, 0.5, "sine", 0.15, 700);
   toast("🫥 BAYANG PINTAR 3 minit! Ia mengelak Cikgu & tahu jalan lain. Ikut bayang itu!");
 }
-/* semua yang boleh nampak/dengar bayang di tingkat semasa: Cikgu, pengawal, kucing */
+/* semua yang boleh nampak/dengar bayang di tingkat semasa: Cikgu dan pengawal (kucing diabaikan) */
 function shThreats() {
   const o = [];
   if (T.fl == pl.fl && T.st != "lari") {
@@ -1151,8 +1151,7 @@ function shThreats() {
     NP.forEach((n) => {
       if (n.t == "g" && n.f == pl.fl) o.push({ x: n.x, y: n.y, a: n.a, R: gR(n) + 10, fov: 2, near: 45, k: "g" });
     });
-  if (lv >= 2 && lv < 5 && !pl.fl && typeof Kt != "undefined" && Kt) o.push({ x: Kt.x, y: Kt.y, a: 0, R: 100, fov: 7, near: 30, k: "c" });
-  if (lv == 35 && typeof CUC != "undefined") CUC.forEach((c) => o.push({ x: c.x, y: c.y, a: 0, R: 60, fov: 7, near: 30, k: "c" }));
+  /* kucing diabaikan: bayang tak peduli Si Comel */
   return o;
 }
 function shSeen(t, x, y) {
@@ -1198,6 +1197,20 @@ function shDanger() {
       /* bayangkan ke mana Cikgu menuju (arah muka + pergerakan sebenar) */
       add(T.x + Math.cos(T.a) * 90, T.y + Math.sin(T.a) * 90, 70, 40);
       if (shd && shd.vT) add(T.x + shd.vT.x, T.y + shd.vT.y, 110, 45);
+    }
+    /* laluan sebenar Cikgu (waypoint ronda / menuju bunyi): elak bersilang di depannya */
+    if (T.pth && T.pth.length) {
+      let px = T.x,
+        py = T.y,
+        len = 0;
+      for (let q = 0; q < T.pth.length && len < 260; q++) {
+        const n = T.pth[q],
+          seg = D(n.x - px, n.y - py);
+        for (let u = 0; u < seg; u += 30) add(px + ((n.x - px) * u) / seg, py + ((n.y - py) * u) / seg, 55, 30 * (1 - len / 300));
+        len += seg;
+        px = n.x;
+        py = n.y;
+      }
     }
   }
   shThreats().forEach((t) => {
@@ -1286,6 +1299,40 @@ function shDij(si, sj, cost, goal) {
     }
   }
   return { dist, par };
+}
+/* licinkan laluan grid (string-pulling): potong zigzag asalkan petak bebas dan tidak lebih bahaya */
+function shLicin(o, cost) {
+  if (o.length < 3) return o;
+  const bebas = (a, b) => {
+    const d = D(b.x - a.x, b.y - a.y);
+    let kos = 0;
+    for (let u = 0; u <= d; u += 4) {
+      const x = a.x + ((b.x - a.x) * u) / (d || 1),
+        y = a.y + ((b.y - a.y) * u) / (d || 1),
+        n = cl((y / 10) | 0, 0, GH - 1) * GW + cl((x / 10) | 0, 0, GW - 1);
+      if (bl[n]) return -1;
+      kos += cost[n];
+    }
+    return kos / (d / 4 + 1);
+  };
+  const r = [o[0]];
+  let i = 0;
+  while (i < o.length - 1) {
+    let j = Math.min(o.length - 1, i + 14),
+      ok = i + 1;
+    for (; j > i + 1; j--) {
+      const k = bebas(o[i], o[j]);
+      let base = 0;
+      for (let q = i; q <= j; q++) base += cost[cl((o[q].y / 10) | 0, 0, GH - 1) * GW + cl((o[q].x / 10) | 0, 0, GW - 1)];
+      if (k >= 0 && k <= base / (j - i + 1) + 1) {
+        ok = j;
+        break;
+      }
+    }
+    r.push(o[ok]);
+    i = ok;
+  }
+  return r;
 }
 function shCell(x, y) {
   return nf(cl((x / 10) | 0, 0, GW - 1), cl((y / 10) | 0, 0, GH - 1));
@@ -1552,7 +1599,7 @@ function shGerak(dt) {
         goalN = tj * GW + ti;
         r = shDij(si, sj, cost, goalN);
       }
-      h.pth = shTrace(r.par, goalN, h.x, h.y);
+      h.pth = shLicin(shTrace(r.par, goalN, h.x, h.y), cost);
       if (!h.pth.length && D(h.x - tx, h.y - ty) > 30) h.pth = path(h.x, h.y, tx, ty);
       h.g = { x: tx, y: ty };
       /* sasaran rapat di sudut dinding (cth. kunci): terus ke situ kalau tiada dinding di antara */
@@ -1560,8 +1607,9 @@ function shGerak(dt) {
       if (lv == 35 && !g.hide && dg > 3 && dg < 45 && los(h.x, h.y, tx, ty) && (!h.pth.length || dg < 36))
         h.pth = [{ x: tx, y: ty }];
       if (!h.m && T.fl == pl.fl && h.pth.length) {
-        const plain = path(h.x, h.y, tx, ty);
-        if (plain.length && h.pth.length > plain.length * 1.25 + 4) h.m = "↪ Jalan lain (Cikgu di situ)";
+        const pj = (a, x0, y0) => a.reduce((t, n) => ((t += D(n.x - x0, n.y - y0)), (x0 = n.x), (y0 = n.y), t), 0),
+          plain = path(h.x, h.y, tx, ty);
+        if (plain.length && pj(h.pth, h.x, h.y) > pj(plain, h.x, h.y) * 1.25 + 40) h.m = "↪ Jalan lain (Cikgu di situ)";
         else if (T.st == "kejar" || esc) h.m = "🏃 Lari!";
       }
     } catch (e) {
@@ -1573,7 +1621,21 @@ function shGerak(dt) {
   /* berhenti sebentar bila ada Cikgu/pengawal/kucing yang melihat petak di depan bayang */
   if (h.ign > 0) h.ign -= dt;
   if (h.pth.length && h.ign <= 0) {
-    let la = h.pth[Math.min(3, h.pth.length - 1)];
+    /* titik ~35px di depan sepanjang laluan (laluan dilicinkan, jadi indeks tak lagi mewakili jarak) */
+    let la = h.pth[h.pth.length - 1],
+      px = h.x,
+      py = h.y,
+      rem = 35;
+    for (const n of h.pth) {
+      const sg = D(n.x - px, n.y - py);
+      if (sg >= rem) {
+        la = { x: px + ((n.x - px) * rem) / sg, y: py + ((n.y - py) * rem) / sg };
+        break;
+      }
+      rem -= sg;
+      px = n.x;
+      py = n.y;
+    }
     const th = shThreats();
     if (th.some((t) => shSeen(t, la.x, la.y) && (!shSeen(t, h.x, h.y) || D(la.x - t.x, la.y - t.y) < D(h.x - t.x, h.y - t.y) - 1))) {
       h.hold = (h.hold || 0) + dt;
