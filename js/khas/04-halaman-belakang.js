@@ -379,7 +379,7 @@
   function snap(out, n, paint) {
     const one = (c) => {
       X.save();
-      X.setTransform(1, 0, 0, 1, 0, 0);
+      X.setTransform(W / C.width, 0, 0, H / C.height, 0, 0); /* 1 unit = 1 piksel, termasuk mod Chromebook */
       X.globalAlpha = 1;
       X.fillStyle = c;
       X.fillRect(0, 0, n, n);
