@@ -2103,25 +2103,32 @@
     if (!(tk && re.test(tk.n))) tk = cari(f == "adv" ? "Level Advance" : "Level Tambahan");
     return tk ? { s, t: tk } : null;
   }
-  /* mashup Level Khas Huru-Hara: semua lagu jukebox, tukar setiap 2 bar (32 langkah) */
-  let urutan = [];
+  /* lagu Level Khas Huru-Hara: satu lagu penuh bagi setiap dimensi, tukar bila peta bertukar */
+  let urutan = [],
+    larian = null;
+  const ASAL = LG.filter((t) => !/REMIX|EXTENDED|Ambien|Menu Utama|Krismas|Jingle|Grand Ending/.test(t.n));
   const MASH = {
     n: "Mashup Huru-Hara",
     ch: 1,
-    dur: LG[0].dur,
-    f(md, s, t) {
-      if (urutan.length != LG.length || s == 0) urutan = LG.map((_, i) => i).sort(() => Math.random() - 0.5);
-      const l = LG[urutan[((s / 32) | 0) % urutan.length]];
+    dur: ASAL[0].dur,
+    pilih() {
+      const h = HH_info();
+      if (h != larian) {
+        larian = h;
+        urutan = ASAL.map((_, i) => i).sort(() => Math.random() - 0.5);
+      }
+      const l = ASAL[urutan[h.p % urutan.length]];
+      MASH.n = "Huru-Hara: " + l.n;
       MASH.dur = l.dur;
+      MASH.f = (md, s, t) => l.f(l.ch ? md : 0, s, t);
       window.PCG_mash = l.n;
-      if (s % 32 == 0) mK(t); /* dentum tanda tukar lagu */
-      l.f(l.ch ? md : 0, s % 32, t);
+      return MASH;
     },
   };
   function aktif() {
     if (cuba && buka) return { s: cuba.s, t: cuba.t };
     if (window.HH_info && HH_info() && (st == "play" || st == "pause"))
-      return { s: T.st == "kejar" || esc ? "hhkejar" : "hh", t: MASH };
+      return { s: T.st == "kejar" || esc ? "hhkejar" : "hh", t: MASH.pilih() };
     const p = paksa();
     if (p) return p;
     const s = slotKini(),
