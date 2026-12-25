@@ -589,8 +589,29 @@ function path(sx, sy, tx, ty) {
   return o;
 }
 /* ===== FIZIK / LOS ===== */
-const solids = () => base.concat(doors.filter((d) => !d.open)),
-  wallR = () => walls.concat(doors.filter((d) => !d.open));
+/* senarai dinding+pintu tertutup dicache: dulu dicipta semula (concat+filter) pada setiap ray/los/hit */
+const _cs = { a: null, d: null, la: -1, ld: -1, m1: -1, m2: -1, r: null },
+  _cw = { a: null, d: null, la: -1, ld: -1, m1: -1, m2: -1, r: null },
+  _cached = (c, a) => {
+    let m1 = 0,
+      m2 = 0;
+    for (let i = 0; i < doors.length; i++)
+      if (!doors[i].open) {
+        m1 += i + 1;
+        m2 += (i + 1) * (i + 1);
+      }
+    if (c.r && c.a === a && c.d === doors && c.la === a.length && c.ld === doors.length && c.m1 === m1 && c.m2 === m2)
+      return c.r;
+    c.a = a;
+    c.d = doors;
+    c.la = a.length;
+    c.ld = doors.length;
+    c.m1 = m1;
+    c.m2 = m2;
+    return (c.r = a.concat(doors.filter((d) => !d.open)));
+  };
+const solids = () => _cached(_cs, base),
+  wallR = () => _cached(_cw, walls);
 const hit = (x, y, r) => solids().some((b) => D(x - cl(x, b.x, b.x + b.w), y - cl(y, b.y, b.y + b.h)) < r);
 const pin = (x, y, l) => l.some((b) => x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h);
 function los(x1, y1, x2, y2) {
