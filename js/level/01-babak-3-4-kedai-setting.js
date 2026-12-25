@@ -1402,6 +1402,35 @@ function shLari(h, cost) {
   for (let j = 1; j < GH; j += 3) for (let i = 1; i < GW; i += 3) nilai(i, j, 0);
   return best < 0 ? null : { n: best, pth: shTrace(r.par, best, h.x, h.y) };
 }
+/* pilih jam/kunci ikut jarak JALAN (bukan garis lurus tembus dinding), dan kekalkan sasaran itu
+   sampai ia diambil, supaya bayang tak ulang-alik antara dua benda */
+function shSasar(senarai) {
+  if (shd && senarai.includes(shd.sasar)) return shd.sasar;
+  const jauh = (o) => {
+    let x = pl.x,
+      y = pl.y,
+      t = 0;
+    const laluan = path(x, y, o.x, o.y);
+    if (!laluan.length) return 1e6 + D(o.x - x, o.y - y);
+    for (const n of laluan) {
+      t += D(n.x - x, n.y - y);
+      x = n.x;
+      y = n.y;
+    }
+    return t;
+  };
+  let b = null,
+    bj = 1e9;
+  for (const o of senarai) {
+    const j = jauh(o);
+    if (j < bj) {
+      bj = j;
+      b = o;
+    }
+  }
+  if (shd) shd.sasar = b;
+  return b;
+}
 /* matlamat bayang: guna tgt() tetapi lebih bijak */
 function shGoal() {
   const g = tgt(),
@@ -1410,13 +1439,11 @@ function shGoal() {
   if (XA) {
     const k = XA.A.kunci.filter((o) => o.ada);
     if (XA.A.masa < 40 && XA.A.jam.some((o) => o.ada)) {
-      let b = null;
-      XA.A.jam.forEach((o) => o.ada && (!b || D(o.x - pl.x, o.y - pl.y) < D(b.x - pl.x, b.y - pl.y)) && (b = o));
+      const b = shSasar(XA.A.jam.filter((o) => o.ada));
       return { x: b.x, y: b.y, l: "⏳ Ambil jam (masa hampir habis!)" };
     }
     if (k.length && Z.n == 0) {
-      let b = k[0];
-      k.forEach((o) => D(o.x - pl.x, o.y - pl.y) < D(b.x - pl.x, b.y - pl.y) && (b = o));
+      const b = shSasar(k);
       return { x: b.x, y: b.y, l: "🗝️ Cari kunci" };
     }
   }
