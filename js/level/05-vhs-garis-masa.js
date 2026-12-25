@@ -1062,7 +1062,8 @@ function vFx(pr) {
   if (V.gl > 0 || Math.random() < 0.02 + pr * 0.05) {
     const y = Math.random() * H,
       h = 8 + Math.random() * 40;
-    X.drawImage(C, 0, y, W, h, (Math.random() - 0.5) * (V.gl > 0 ? 70 : 24), y, W, h);
+    const k = C.width / W; /* mod Chromebook: kanvas lebih kecil */
+    X.drawImage(C, 0, y * k, C.width, h * k, (Math.random() - 0.5) * (V.gl > 0 ? 70 : 24), y, W, h);
   }
   X.fillStyle = VSP;
   X.fillRect(0, 0, W, H);
