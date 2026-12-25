@@ -1601,6 +1601,75 @@ function shGerak(dt) {
     h.pth = [];
     h.rp = 0;
   }
+  /* pemecah kebuntuan: ukur jarak laluan sebenar ke sasaran. Kalau >15 saat tak ada kemajuan 40px (berpatah
+     kiri-kanan kerana Cikgu/lampu/pilihan berubah-ubah), bayang terobos terus selama 6 saat */
+  h.ct = (h.ct || 0) - dt;
+  if (h.ct <= 0 && !(h.bar > 0)) {
+    h.ct = 0.5;
+    try {
+      const g = shGoal(),
+        lp = path(h.x, h.y, g.x, g.y);
+      let len = 0,
+        qx = h.x,
+        qy = h.y;
+      for (const n of lp) {
+        len += D(n.x - qx, n.y - qy);
+        qx = n.x;
+        qy = n.y;
+      }
+      h.sampai = !g.hide && D(h.x - g.x, h.y - g.y) < 28;
+      if (!lp.length || h.bb === undefined || len < h.bb - 40) {
+        h.bb = lp.length ? len : h.bb;
+        h.bt = 0;
+      } else if (D(pl.x - h.x, pl.y - h.y) < 150) h.bt += 0.5;
+    } catch (e) {}
+    if (h.bt > 15) {
+      h.bar = 6;
+      h.gh = 6;
+      h.bt = 0;
+      h.bb = undefined;
+      h.lari = h.sorok = false;
+      h.rp = 0;
+    }
+  }
+  /* sudah sampai di sasaran: berhenti & tunggu pemain (tak lari-lari lagi dari Cikgu/lampu) */
+  if (h.sampai && !(h.bar > 0)) {
+    h.pth = [];
+    h.m = "";
+    h.w = "📍 Di sini!";
+    h.gh = 0;
+    return;
+  }
+  if (h.bar > 0) {
+    h.bar -= dt;
+    h.rp -= dt;
+    if (h.rp <= 0 || !h.pth.length) {
+      h.rp = 0.4;
+      const g = shGoal();
+      h.g = { x: g.x, y: g.y };
+      h.pth = path(h.x, h.y, g.x, g.y);
+    }
+    let baki = 135 * dt;
+    while (h.pth.length && baki > 0) {
+      const n = h.pth[0],
+        dd = D(n.x - h.x, n.y - h.y);
+      if (dd <= baki) {
+        h.x = n.x;
+        h.y = n.y;
+        baki -= dd;
+        h.pth.shift();
+      } else {
+        h.a = Math.atan2(n.y - h.y, n.x - h.x);
+        h.x += ((n.x - h.x) / dd) * baki;
+        h.y += ((n.y - h.y) / dd) * baki;
+        baki = 0;
+      }
+    }
+    h.m = "";
+    h.w = "🫥 Terobos! Ikut saya";
+    if (h.bar <= 0) h.gh = 0;
+    return;
+  }
   /* prank siap & Cikgu mengejar (sebelum Babak 3): pecut terus ke pagar, tak tunggu pemain */
   if (lv < 15 && !XM() && esc && T.st == "kejar") {
     h.lari = h.sorok = false;
