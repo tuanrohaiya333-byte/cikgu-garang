@@ -130,7 +130,7 @@
         X.shadowBlur = 0;
         paintFloor();
         X.setTransform(1, 0, 0, 1, 0, 0);
-        c.drawImage(C, 0, 0, W, H, Math.round(S * x), Math.round(S * y), W, H);
+        c.drawImage(C, 0, 0, C.width, C.height, Math.round(S * x), Math.round(S * y), W, H);
       }
     X.restore();
     w.setTransform(1, 0, 0, 1, 0, 0);
