@@ -797,6 +797,9 @@ function drawT() {
   X.stroke();
   if (XM()) xmHat();
   X.restore();
+  drawTAtas(s, p);
+}
+function drawTAtas(s, p) {
   if (s && (T.ri == 3 || T.ri == 11))
     for (let i = 0; i < 10; i++) {
       X.fillStyle = "rgba(90,200,60,.32)";
