@@ -8,6 +8,7 @@
       "🫥 Bayang Pintar: kini kekal 2 minit, tahu di mana Cikgu Salmah berada dan mencari jalan lain tanpa menembusi dinding.",
       "🙈 Bila Cikgu mengejar, bayang membawa anda ke tempat sorok terbaik. Selepas prank, ia menunjuk tempat sorok yang selamat.",
       "🗝️ Dibaiki: Bayang kini berfungsi di Level Tambahan dan Advance, termasuk mencari kunci, mengelak lampu pengesan dan mengambil jam.",
+      "⏸ Bayang berhenti menunggu bila Cikgu, pengawal atau kucing lalu di depannya, dan menunjukkan sebab ia berhenti.",
       "⚡ Game lebih ringan: lantai dan perabot dicache, lagu ambien lebih kecil.",
     ],
   };
