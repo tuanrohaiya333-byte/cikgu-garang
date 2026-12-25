@@ -1024,14 +1024,8 @@ function draw0() {
   if (cam == 2 && st != "menu" && st != "sel" && st != "brief" && st != "shop") return drawV();
   drawTop();
 }
-function drawTop() {
-  setF(pl.fl);
-  X.setTransform(1, 0, 0, 1, 0, 0);
-  X.clearRect(0, 0, W, H);
-  if (window.FLg) FLg.prep();
-  X.save();
-  X.translate((Math.random() - 0.5) * shk * 2, (Math.random() - 0.5) * shk * 2);
-  camB();
+/* lantai, rumput, bilik (cache jika ada) */
+function drawFloor() {
   if (window.RHc && RHc.on()) RHc.blit();
   else if (window.FLg && FLg.on()) FLg.blitA();
   else {
@@ -1082,6 +1076,9 @@ function drawTop() {
       X.strokeRect(r[0] + 4, r[1] + 4, r[2] - 8, r[3] - 8);
     });
   }
+}
+/* permaidani, tapak kaki dan perabot */
+function drawFurniture() {
   if (!pl.fl && lv < 5) rr(140, 410, 200, 80, "rgba(192,57,43,.35)");
   drawFP();
   if (window.RHcarp) RHcarp();
@@ -1098,6 +1095,9 @@ function drawTop() {
     rr(150, 530, 150, 12, "#a52a3d");
     rr(140, 80, 90, 26, "#fff");
   }
+}
+/* cawan, ikon prank dan nota */
+function drawMarkers() {
   // cawan
   if (!pl.fl && lv < 5) {
     X.fillStyle = "#fff";
@@ -1131,6 +1131,9 @@ function drawTop() {
     }
   });
   drawN();
+}
+/* dinding dan pintu */
+function drawWallsDoors() {
   if (window.RHc && RHc.on()) RHc.blitW();
   else {
     walls.forEach((w) => {
@@ -1143,6 +1146,9 @@ function drawTop() {
     if (d.lk) txt("🔒", d.x + d.w / 2, d.y + 14, 14);
     if (d.open) rr(d.x, d.y - d.w * 0.8, 5, d.w * 0.8, "#8a5a2b");
   });
+}
+/* kon penglihatan cikgu dan gelombang bunyi */
+function drawVision() {
   // kon penglihatan
   if (T.fl == pl.fl) {
     const fov = 1.24,
@@ -1166,6 +1172,9 @@ function drawTop() {
     X.arc(r.x, r.y, r.r, 0, 7);
     X.stroke();
   });
+}
+/* efek, cikgu, pemain dan bayang */
+function drawActors() {
   drawX();
   drawNP();
   if (T.fl == pl.fl) drawT();
@@ -1176,6 +1185,9 @@ function drawTop() {
   X.globalAlpha = 1;
   drawShd();
   arrow();
+}
+/* pencahayaan, warna amaran dan skrin gelap */
+function drawLighting() {
   // pencahayaan
   const g = X.createRadialGradient(pl.x, pl.y, 160, pl.x, pl.y, 560);
   g.addColorStop(0, "rgba(5,5,30,0)");
@@ -1199,6 +1211,22 @@ function drawTop() {
     X.fillRect(0, 0, W, H);
   }
   darkOv(0);
+}
+function drawTop() {
+  setF(pl.fl);
+  X.setTransform(1, 0, 0, 1, 0, 0);
+  X.clearRect(0, 0, W, H);
+  if (window.FLg) FLg.prep();
+  X.save();
+  X.translate((Math.random() - 0.5) * shk * 2, (Math.random() - 0.5) * shk * 2);
+  camB();
+  drawFloor();
+  drawFurniture();
+  drawMarkers();
+  drawWallsDoors();
+  drawVision();
+  drawActors();
+  drawLighting();
   camE();
   hud();
   if (trn.t > 0) {
@@ -1207,28 +1235,8 @@ function drawTop() {
   }
   X.restore();
 }
-function hud() {
-  if (XM()) xmSnow();
-  const A = cam == 2 ? { x: W / 2, y: H - 130 } : pl,
-    a = getAct();
-  if (a && !pl.hid) {
-    const q =
-        LANG === "en"
-          ? "Press " + KN("E") + " to " + ((t) => t[0].toLowerCase() + t.slice(1))(tr(a.l))
-          : "Tekan " + KN("E") + " untuk " + a.l[0].toLowerCase() + a.l.slice(1),
-      w = q.length * 7 + 20;
-    rr(A.x - w / 2, A.y - 52, w, 22, "rgba(0,0,0,.7)");
-    txt(q, A.x, A.y - 36, 12, "#ffd54f");
-  } else if (!pl.hid && !esc && F.some((f) => f.hide && nearR(f, 30))) {
-    const q = "Tekan " + KN("Q") + " untuk sorok",
-      w = q.length * 7 + 20;
-    rr(A.x - w / 2, A.y - 48, w, 20, "rgba(0,0,0,.6)");
-    txt(q, A.x, A.y - 34, 12, "#9ff");
-  }
-  if (pl.hid) txt("Menyorok... tekan " + KN("Q") + " untuk keluar", W / 2, H - 30, 16, "#9ff");
-  mis();
-  slotsUI();
-  fsb();
+/* minimap kamera CCTV (kanan atas) */
+function drawMinimap() {
   const s = 0.19,
     x0 = 800,
     y0 = 10;
@@ -1296,6 +1304,30 @@ function hud() {
     X.restore();
     X.restore();
   }
+}
+function hud() {
+  if (XM()) xmSnow();
+  const A = cam == 2 ? { x: W / 2, y: H - 130 } : pl,
+    a = getAct();
+  if (a && !pl.hid) {
+    const q =
+        LANG === "en"
+          ? "Press " + KN("E") + " to " + ((t) => t[0].toLowerCase() + t.slice(1))(tr(a.l))
+          : "Tekan " + KN("E") + " untuk " + a.l[0].toLowerCase() + a.l.slice(1),
+      w = q.length * 7 + 20;
+    rr(A.x - w / 2, A.y - 52, w, 22, "rgba(0,0,0,.7)");
+    txt(q, A.x, A.y - 36, 12, "#ffd54f");
+  } else if (!pl.hid && !esc && F.some((f) => f.hide && nearR(f, 30))) {
+    const q = "Tekan " + KN("Q") + " untuk sorok",
+      w = q.length * 7 + 20;
+    rr(A.x - w / 2, A.y - 48, w, 20, "rgba(0,0,0,.6)");
+    txt(q, A.x, A.y - 34, 12, "#9ff");
+  }
+  if (pl.hid) txt("Menyorok... tekan " + KN("Q") + " untuk keluar", W / 2, H - 30, 16, "#9ff");
+  mis();
+  slotsUI();
+  fsb();
+  drawMinimap();
   const sn = esc
     ? "AMUK MAKSIMUM! 🔥"
     : {
