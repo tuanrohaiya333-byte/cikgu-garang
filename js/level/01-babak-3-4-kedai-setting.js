@@ -1115,14 +1115,14 @@ function inv() {
   tone(400, 0.5, "sine", 0.2, 1200);
   toast("👻 HALIMUNAN 12 saat! Cikgu & NPC tak nampak dan tak dengar awak!");
 }
-/* ===== V9.4: BAYANG PANDUAN → v23.5: BAYANG PINTAR (2 minit) =====
+/* ===== V9.4: BAYANG PANDUAN → v23.5: BAYANG PINTAR (3 minit + lari sorok) =====
    Bayang tahu di mana Cikgu Salmah berada (kon penglihatan + jarak), cari jalan lain yang
    tidak melalui kawasan bahaya (dinding tetap tak boleh ditembusi), sorok bila Cikgu mengejar,
    dan di level Advance ia tahu kunci dan lampu pengesan. */
 let shd = null,
   shCd = 0;
-const SH_DUR = 120,
-  SH_CD = 150;
+const SH_DUR = 180,
+  SH_CD = 210;
 function shadowOn() {
   if (st != "play" || pl.hid) return;
   if (shd) {
@@ -1137,7 +1137,7 @@ function shadowOn() {
   shd = { x: pl.x, y: pl.y, f: pl.fl, t: SH_DUR, pth: [], rp: 0, a: pl.dir || 0, m: "", g: null, ign: 0, hold: 0, w: "" };
   shCd = SH_CD;
   tone(300, 0.5, "sine", 0.15, 700);
-  toast("🫥 BAYANG PINTAR 2 minit! Ia mengelak Cikgu & tahu jalan lain. Ikut bayang itu!");
+  toast("🫥 BAYANG PINTAR 3 minit! Ia mengelak Cikgu & tahu jalan lain. Ikut bayang itu!");
 }
 /* semua yang boleh nampak/dengar bayang di tingkat semasa: Cikgu, pengawal, kucing */
 function shThreats() {
@@ -1194,8 +1194,9 @@ function shDanger() {
           if (i >= 0 && j >= 0 && i < GW && j < GH) c[j * GW + i] += 14;
         }
       }
-      /* bayangkan ke mana Cikgu menuju */
+      /* bayangkan ke mana Cikgu menuju (arah muka + pergerakan sebenar) */
       add(T.x + Math.cos(T.a) * 90, T.y + Math.sin(T.a) * 90, 70, 40);
+      if (shd && shd.vT) add(T.x + shd.vT.x, T.y + shd.vT.y, 110, 45);
     }
   }
   shThreats().forEach((t) => {
@@ -1323,6 +1324,36 @@ function shHideSpot(h, cost) {
   });
   return best ? { ...best, r } : null;
 }
+/* adakah Cikgu boleh nampak titik ini? (kon dilebihkan sedikit supaya bayang bertindak awal) */
+function shCikguNampak(x, y) {
+  if (T.fl != pl.fl || T.st == "lari" || T.st == "reaksi") return false;
+  const ch = T.st == "kejar" || esc;
+  return shSeen({ x: T.x, y: T.y, a: T.a, R: (ch ? 270 : 210) + 30, fov: 1.85, near: 60 }, x, y);
+}
+/* tempat lari: tidak nampak oleh Cikgu, dekat, jauh daripada Cikgu; utamakan perabot sorok */
+function shLari(h, cost) {
+  const [si, sj] = shCell(h.x, h.y),
+    r = shDij(si, sj, cost, -1);
+  let best = -1,
+    bs = 1e9;
+  const nilai = (i, j, bonus) => {
+    const n = j * GW + i,
+      x = i * 10 + 5,
+      y = j * 10 + 5,
+      dt = D(x - T.x, y - T.y);
+    if (bl[n] || r.dist[n] > 9e8 || dt < 100 || shCikguNampak(x, y)) return;
+    const sc = r.dist[n] - Math.min(dt, 350) * 0.15 - bonus;
+    if (sc < bs) {
+      bs = sc;
+      best = n;
+    }
+  };
+  F.forEach((f) => {
+    if (f.hide) nilai(...shCell(f.x + f.w / 2, f.y + f.h / 2), 25);
+  });
+  for (let j = 1; j < GH; j += 3) for (let i = 1; i < GW; i += 3) nilai(i, j, 0);
+  return best < 0 ? null : { n: best, pth: shTrace(r.par, best, h.x, h.y) };
+}
 /* matlamat bayang: guna tgt() tetapi lebih bijak */
 function shGoal() {
   const g = tgt(),
@@ -1355,16 +1386,62 @@ function updShadow(dt) {
     toast("Bayang hilang... 🫥");
     return;
   }
+  /* anggaran kedudukan Cikgu 1.2 saat lagi */
+  if (h.lT && h.lT.f == T.fl && dt > 0 && D(T.x - h.lT.x, T.y - h.lT.y) < 40)
+    h.vT = { x: cl(((T.x - h.lT.x) / dt) * 1.2, -150, 150), y: cl(((T.y - h.lT.y) / dt) * 1.2, -150, 150) };
+  else h.vT = null;
+  h.lT = { x: T.x, y: T.y, f: T.fl };
   if (pl.fl != h.f) {
+    h.lari = h.sorok = false;
     h.f = pl.fl;
     h.x = pl.x;
     h.y = pl.y;
     h.pth = [];
     h.rp = 0;
   }
+  /* lari & sorok bila masuk kon penglihatan Cikgu */
+  h.cd = Math.max(0, (h.cd || 0) - dt);
+  if (shCikguNampak(h.x, h.y)) {
+    h.aman = 0;
+    if (!h.lari || h.cd <= 0) {
+      h.cd = 0.3;
+      const e = shLari(h, shDanger());
+      if (e) {
+        h.lari = true;
+        h.pth = e.pth;
+      }
+    }
+  } else if (h.lari) h.aman += dt;
+  if (h.lari) {
+    let baki = 135 * dt;
+    while (h.pth.length && baki > 0) {
+      const n = h.pth[0],
+        dd = D(n.x - h.x, n.y - h.y);
+      if (dd <= baki) {
+        h.x = n.x;
+        h.y = n.y;
+        baki -= dd;
+        h.pth.shift();
+      } else {
+        h.a = Math.atan2(n.y - h.y, n.x - h.x);
+        h.x += ((n.x - h.x) / dd) * baki;
+        h.y += ((n.y - h.y) / dd) * baki;
+        baki = 0;
+      }
+    }
+    h.sorok = !h.pth.length && !shCikguNampak(h.x, h.y);
+    h.m = "";
+    h.w = h.sorok ? "🤫 Menyorok..." : "💨 Cikgu nampak! Lari!";
+    if (h.aman > 1.2) {
+      h.lari = h.sorok = false;
+      h.pth = [];
+      h.rp = 0;
+    }
+    return;
+  }
   h.rp -= dt;
   if (h.rp <= 0) {
-    h.rp = 0.5;
+    h.rp = T.st == "kejar" || esc ? 0.25 : 0.4;
     try {
       const g = shGoal(),
         cost = shDanger(),
@@ -1424,7 +1501,7 @@ function updShadow(dt) {
       dd = D(dx, dy);
     if (dd < 3) h.pth.shift();
     else {
-      const m = Math.min(dd, 82 * dt);
+      const m = Math.min(dd, (T.st == "kejar" || esc ? 115 : 90) * dt);
       h.x += (dx / dd) * m;
       h.y += (dy / dd) * m;
       h.a = Math.atan2(dy, dx);
@@ -1444,7 +1521,7 @@ function drawShd() {
   X.stroke();
   X.setLineDash([]);
   X.translate(h.x, h.y);
-  X.globalAlpha = 0.55 + 0.15 * Math.sin(fx * 6);
+  X.globalAlpha = h.sorok ? 0.25 : 0.55 + 0.15 * Math.sin(fx * 6);
   X.fillStyle = "rgba(0,0,0,.35)";
   X.beginPath();
   X.ellipse(3, 5, 11, 8, 0, 0, 7);
