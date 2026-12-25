@@ -516,8 +516,9 @@
   }
   function devWN() {
     DV = {
-      t: "🆕 Apa Baru — Mod Developer (v23.6)",
+      t: "🆕 Apa Baru — Mod Developer (v23.7)",
       l: dwr([
+        "• 🗑️ Padam Cikgu Salmah: buang dia terus dari map semasa (buka dari menu Jeda)",
         "• 💬 Tanya kawan (butang 💬 atau /): kat mana ambil & pasang barang prank",
         "• 🛠 Pintasan: butang 🛠 atau kekunci \\ terus ke skrin Data semasa bermain",
         "• 🤝 Kawan BAYANG kini menolong: ambil item/kunci & alih perhatian Cikgu",
@@ -536,8 +537,8 @@
     };
   }
   setInterval(() => {
-    if (st == "dat" && DEV.on && DEV.wnv != "23.6" && !DV) {
-      DEV.wnv = "23.6";
+    if (st == "dat" && DEV.on && DEV.wnv != "23.7" && !DV) {
+      DEV.wnv = "23.7";
       dsv();
       devWN();
     }
@@ -698,7 +699,7 @@
   Object.assign(TRD, {
     "▶ Halaman 3: Alat Pro": "▶ Page 3: Pro Tools",
     "🆕 Apa Baru (Mod Developer)": "🆕 What's New (Developer Mode)",
-    "🆕 Apa Baru — Mod Developer (v23.6)": "🆕 What's New — Developer Mode (v23.6)",
+    "🆕 Apa Baru — Mod Developer (v23.7)": "🆕 What's New — Developer Mode (v23.7)",
     "◀ Halaman 2: Alat Lanjutan": "◀ Page 2: Advanced Tools",
     "🥶 Bekukan Cikgu Kekal: ON": "🥶 Freeze Teacher Permanently: ON",
     "🥶 Bekukan Cikgu Kekal: OFF": "🥶 Freeze Teacher Permanently: OFF",
