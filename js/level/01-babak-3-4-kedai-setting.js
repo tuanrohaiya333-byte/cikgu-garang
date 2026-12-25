@@ -1399,6 +1399,40 @@ function updShadow(dt) {
     h.pth = [];
     h.rp = 0;
   }
+  /* prank siap & Cikgu mengejar (sebelum Babak 3): pecut terus ke pagar, tak tunggu pemain */
+  if (lv < 15 && !XM() && esc && T.st == "kejar") {
+    h.lari = h.sorok = false;
+    h.rp -= dt;
+    if (h.rp <= 0 || !h.pagar) {
+      h.rp = 0.3;
+      h.pagar = true;
+      const g = tgt(),
+        [si, sj] = shCell(h.x, h.y),
+        [ti, tj] = shCell(g.x, g.y),
+        n = tj * GW + ti;
+      h.pth = shTrace(shDij(si, sj, shDanger(), n).par, n, h.x, h.y);
+    }
+    let baki = 170 * dt;
+    while (h.pth.length && baki > 0) {
+      const n = h.pth[0],
+        dd = D(n.x - h.x, n.y - h.y);
+      if (dd <= baki) {
+        h.x = n.x;
+        h.y = n.y;
+        baki -= dd;
+        h.pth.shift();
+      } else {
+        h.a = Math.atan2(n.y - h.y, n.x - h.x);
+        h.x += ((n.x - h.x) / dd) * baki;
+        h.y += ((n.y - h.y) / dd) * baki;
+        baki = 0;
+      }
+    }
+    h.m = "";
+    h.w = h.pth.length ? "🏃💨 Ke pagar! Ikut saya!" : "🚪 Cepat ke sini!";
+    return;
+  }
+  h.pagar = false;
   /* lari & sorok bila masuk kon penglihatan Cikgu */
   h.cd = Math.max(0, (h.cd || 0) - dt);
   if (shCikguNampak(h.x, h.y)) {
