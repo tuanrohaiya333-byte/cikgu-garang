@@ -4,7 +4,7 @@
   const OK = ["menu", "sel", "win", "lose", "pause", "set", "shop", "ach", "daily", "brief", "new"];
   const pos = (e) => {
     const r = C.getBoundingClientRect();
-    return [((e.clientX - r.left) * C.width) / r.width, ((e.clientY - r.top) * C.height) / r.height];
+    return [((e.clientX - r.left) * W) / r.width, ((e.clientY - r.top) * H) / r.height];
   };
   const hit = (x, y) => {
     for (let i = P.list.length - 1; i >= 0; i--) {

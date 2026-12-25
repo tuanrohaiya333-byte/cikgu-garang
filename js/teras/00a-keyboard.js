@@ -136,8 +136,8 @@
     const C = document.getElementById("c"),
       r = C.getBoundingClientRect(),
       o = {
-        clientX: r.left + (x * r.width) / C.width,
-        clientY: r.top + (y * r.height) / C.height,
+        clientX: r.left + (x * r.width) / W,
+        clientY: r.top + (y * r.height) / H,
         button: 0,
         pointerId: 1,
         pointerType: "mouse",
