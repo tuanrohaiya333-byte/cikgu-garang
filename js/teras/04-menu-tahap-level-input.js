@@ -181,7 +181,7 @@ function menu() {
   X.setTransform(1, 0, 0, 1, 0, 0);
   bgFx();
   tpMenuTitle();
-  txt("VERSI 23.7 • 🎄 Krismas • 🏆 Pencapaian • ♾️ Endless • 🛠️ Editor", W / 2, 180, 18, "#ff8a65");
+  txt("VERSI 23.9 • 🎄 Krismas • 🏆 Pencapaian • ♾️ Endless • 🛠️ Editor", W / 2, 180, 18, "#ff8a65");
   txt(
     "Kenakan Cikgu Salmah dengan 45 Level, 1 prank setiap level. Habis prank, LARI ke pagar! 🐱🏫",
     W / 2,
