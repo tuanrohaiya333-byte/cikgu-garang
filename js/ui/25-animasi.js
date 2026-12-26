@@ -33,7 +33,7 @@
   }
   const gelap = (w, f) => /^#[0-9a-f]{6}$/i.test(w) ? "#" + [1, 3, 5].map((i) => Math.round(parseInt(w.substr(i, 2), 16) * f).toString(16).padStart(2, "0")).join("") : "#3b2f45";
   function debu(g, jarak) {
-    if (g.lari < 0.25) return;
+    if (g.lari < 0.25 || window.LOWQ) return;
     for (let i = 0; i < 3; i++) {
       const u = (g.p / TAU + i / 3) % 1;
       E(-jarak - u * 18, (i - 1) * 5 * (0.4 + u), 2 + u * 4, 2 + u * 4, "rgba(214,200,170," + 0.5 * (1 - u) * g.lari + ")");
@@ -47,7 +47,7 @@
   }
   function badan(g, sisi, langkah, seluar, lukis) {
     X.save();
-    E(1, 2, 9, 11, "rgba(0,0,0,.18)");
+    if (!window.LOWQ) E(1, 2, 9, 11, "rgba(0,0,0,.18)");
     debu(g, 10);
     if (g.k > 0.02) kaki(g, sisi, langkah * (1 + g.lari * 0.3), 4, 2.8, seluar);
     X.translate(g.lari * 2.2, 0);                 /* condong bila lari */
@@ -99,7 +99,7 @@
   drawNP = function (...a) {
     const t = performance.now() / 1000;
     X.save();
-    NP.forEach((n) => { if (n.f == pl.fl && n.al > 0) { const u = 1 + Math.sin(t * 4) * 0.1; E(n.x, n.y, 16 * u, 16 * u, "rgba(255,213,79,.22)"); } });
+    if (!window.LOWQ) NP.forEach((n) => { if (n.f == pl.fl && n.al > 0) { const u = 1 + Math.sin(t * 4) * 0.1; E(n.x, n.y, 16 * u, 16 * u, "rgba(255,213,79,.22)"); } });
     X.restore();
     n0.apply(this, a);
     X.save();

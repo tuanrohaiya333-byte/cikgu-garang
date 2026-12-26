@@ -1,5 +1,5 @@
-/* ===== MOD CHROMEBOOK: lukis pada resolusi 70%, had ~30fps, kesan berat dimatikan =====
-   Hidup sendiri di Chromebook; boleh ditukar dengan butang dalam Setting. */
+/* ===== MOD PERANTI LEMAH: lukis pada resolusi 55%, had ~30fps, kesan berat dimatikan =====
+   Hidup sendiri di Chromebook (skrin lemah); boleh ditukar dengan butang dalam Setting. */
 (() => {
   let on = /CrOS/.test(navigator.userAgent);
   try {
@@ -7,8 +7,9 @@
     if (v !== null) on = v == "1";
   } catch (e) {}
 
+  window.PERANTI_LEMAH = on;
   if (on) {
-    const K = 0.7,
+    const K = 0.55, /* lukis ~30% daripada bilangan piksel asal */
       set = X.setTransform.bind(X),
       get = X.getTransform.bind(X);
     X.setTransform = function (a, b, c, d, e, f) {
@@ -25,13 +26,42 @@
     C.width = W * K;
     C.height = H * K;
     X.setTransform(1, 0, 0, 1, 0, 0);
+    X.imageSmoothingQuality = "low";
 
-    const raf = window.requestAnimationFrame.bind(window);
-    window.requestAnimationFrame = (f) => setTimeout(() => raf(f), 16);
+    /* had ~30fps, juga pada skrin 90Hz/120Hz */
+    const raf = window.requestAnimationFrame.bind(window),
+      mula = new WeakMap();
+    window.requestAnimationFrame = (f) =>
+      setTimeout(() => raf((t) => { mula.set(f, performance.now()); f(t); }), Math.max(0, 24 - (performance.now() - (mula.get(f) || -99))));
+
+    /* gradien diganti warna rata; cahaya hiasan kecil dibuang. Gelap/vignet besar dikekalkan */
+    const lin = X.createLinearGradient.bind(X),
+      rad = X.createRadialGradient.bind(X);
+    class Rata {
+      constructor(glow) { this.s = []; this.glow = glow; }
+      addColorStop(o, c) { this.s.push(c); }
+      warna() {
+        const s = this.s;
+        if (this.glow && /,\s*0(\.0*)?\)$/.test(s[s.length - 1])) return "rgba(0,0,0,0)";
+        return s[s.length >> 1] || "rgba(0,0,0,0)";
+      }
+    }
+    X.createLinearGradient = () => new Rata(false);
+    X.createRadialGradient = (...a) => (a[5] <= 120 ? new Rata(true) : rad(...a));
+    for (const n of ["fillStyle", "strokeStyle"]) {
+      const d = Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype, n);
+      Object.defineProperty(X, n, { configurable: true, get() { return d.get.call(X); }, set(v) { d.set.call(X, v instanceof Rata ? v.warna() : v); } });
+    }
+
+    /* letupan konfeti: suku sahaja */
+    if (typeof tpBurst == "function") {
+      const tb = tpBurst;
+      tpBurst = (x, y, n, cols, pw) => tb(x, y, Math.ceil(n / 4), cols, pw);
+    }
     Object.defineProperty(window, "LOWQ", { get: () => 2, set() {}, configurable: true });
     Object.defineProperty(CanvasRenderingContext2D.prototype, "shadowBlur", { get: () => 0, set() {}, configurable: true });
     const s = document.createElement("style");
-    s.textContent = "*{backdrop-filter:none!important;box-shadow:none!important;animation:none!important}";
+    s.textContent = "*{backdrop-filter:none!important;filter:none!important;box-shadow:none!important;text-shadow:none!important;animation:none!important;transition:none!important}html,body,#tc,#tc *{background-image:none!important}";
     document.head.appendChild(s);
   }
 
@@ -41,7 +71,7 @@
   setM = function () {
     _setM.apply(this, arguments);
     rr(B.x, B.y, B.w, B.h, on ? "#2e7d32" : "#546e7a");
-    txt("⚡ Chromebook: " + (on ? "ON" : "OFF"), B.x + B.w / 2, B.y + 21, 14, "#fff");
+    txt(LANG === "en" ? "⚡ Weak device?: " + (on ? "Yes" : "No") : "⚡ Peranti lemah?: " + (on ? "Ya" : "Tidak"), B.x + B.w / 2, B.y + 21, 14, "#fff");
   };
   addEventListener(
     "pointerdown",
