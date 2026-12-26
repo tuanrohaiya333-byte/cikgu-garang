@@ -12,24 +12,26 @@
     if (dt > 4) {
       const d = Math.hypot(o.x - s.x, o.y - s.y), ada = d > 0.05 && d < 40;
       const u = Math.min(1, dt / 110);
-      if (ada) { s.t = now; s.p += d * (s.v > 0.17 ? 0.13 : 0.19); }
+      if (ada) { s.t = now; s.p += d * (0.098 - 0.028 * had((s.v - 0.11) / 0.04, 0, 1)); } /* satu kitaran: ~64px jalan, ~90px lari */
       s.v += ((ada ? d / Math.min(dt, 60) : 0) - s.v) * u;
       s.k += ((now - s.t < 110 ? 1 : 0) - s.k) * u;
       s.x = o.x; s.y = o.y; s.last = now;
     }
-    const lari = had((s.v - 0.16) / 0.06, 0, 1) * s.k;
+    const lari = had((s.v - 0.11) / 0.04, 0, 1) * s.k;
     return { p: s.p, k: s.k, lari, l: Math.sin(s.p) * s.k, h: Math.abs(Math.cos(s.p)) * s.k, nafas: Math.sin(now / 460) * (1 - s.k) };
   }
 
-  /* dalam koordinat badan (hadap +x) */
-  function kaki(g, sisi, langkah, rx, ry) {
+  /* dalam koordinat badan (hadap +x). Kaki yang memijak nampak lebih lama, bukan berayun laju */
+  function kaki(g, sisi, langkah, rx, ry, seluar) {
+    const ayun = (Math.asin(Math.sin(g.p) * 0.96) / 1.287) * g.k;
     for (const a of [-1, 1]) {
-      const x = 1 + a * g.l * langkah, y = a * sisi;
-      E(x * 0.45, y, Math.abs(x) * 0.55 + 1, ry * 0.6, "#3a3f4b"); /* betis */
-      E(x, y, rx, ry, "#20252b");                                 /* kasut */
-      E(x + rx * 0.35, y - ry * 0.25, rx * 0.3, ry * 0.28, "#6b7280");
+      const x = a * ayun * langkah, y = a * sisi;
+      X.strokeStyle = seluar; X.lineWidth = ry * 1.9; X.lineCap = "round";
+      X.beginPath(); X.moveTo(0, y * 0.85); X.lineTo(x, y); X.stroke();
+      E(x + 2, y, rx, ry, "#1d1a1c"); /* kasut */
     }
   }
+  const gelap = (w, f) => /^#[0-9a-f]{6}$/i.test(w) ? "#" + [1, 3, 5].map((i) => Math.round(parseInt(w.substr(i, 2), 16) * f).toString(16).padStart(2, "0")).join("") : "#3b2f45";
   function debu(g, jarak) {
     if (g.lari < 0.25) return;
     for (let i = 0; i < 3; i++) {
@@ -43,16 +45,16 @@
     X.arc = function (x, y, r, ...a) { if (r <= 3.2 && Math.abs(y) >= 9) x += y < 0 ? anjak : -anjak; return A.call(this, x, y, r, ...a); };
     try { lukis(); } finally { X.arc = A; }
   }
-  function badan(g, sisi, langkah, lukis) {
+  function badan(g, sisi, langkah, seluar, lukis) {
     X.save();
     E(1, 2, 9, 11, "rgba(0,0,0,.18)");
     debu(g, 10);
-    if (g.k > 0.02) kaki(g, sisi, langkah * (1 + g.lari * 0.45), 4.6, 2.9);
+    if (g.k > 0.02) kaki(g, sisi, langkah * (1 + g.lari * 0.3), 4, 2.8, seluar);
     X.translate(g.lari * 2.2, 0);                 /* condong bila lari */
-    X.rotate(g.l * (0.08 + g.lari * 0.05));       /* bahu berpusing */
-    const q = 1 + g.h * (0.025 + g.lari * 0.025) + g.nafas * 0.022;
+    X.rotate(g.l * (0.05 + g.lari * 0.04));       /* bahu berpusing */
+    const q = 1 + g.h * (0.012 + g.lari * 0.025) + g.nafas * 0.022;
     X.scale(q, q);
-    hayun(g.l * (4 + g.lari * 2.5), lukis);
+    hayun(g.l * (3 + g.lari * 2.5), lukis);
     X.restore();
   }
 
@@ -70,16 +72,16 @@
   }
 
   const pb = tpPlBody, nb = tpNPBody, t0 = drawT, n0 = drawNP;
-  tpPlBody = function (...a) { badan(gerak(pl), 6, 11, () => pb.apply(this, a)); };
-  tpNPBody = function (n, ...a) { badan(gerak(n), 5.2, 9.5, () => nb.call(this, n, ...a)); };
+  tpPlBody = function (...a) { badan(gerak(pl), 5.5, 11.5, "#4b4a50", () => pb.apply(this, a)); };
+  tpNPBody = function (n, tua, ...a) { badan(gerak(n), 5, 10.5, tua ? gelap(n.c, 0.45) : "#2f4a34", () => nb.call(this, n, tua, ...a)); };
   drawT = function (...a) {
     const g = gerak(T), t = performance.now() / 1000;
     X.save();
     X.translate(T.x, T.y); X.rotate(T.a || 0);
     debu(g, 17);
-    if (g.k > 0.02) kaki(g, 7, 15 * (1 + g.lari * 0.3), 6.5, 4.2);
+    if (g.k > 0.02) kaki(g, 6.5, 17.5 * (1 + g.lari * 0.15), 5, 4, "#4a1d66"); /* seluar ungu gelap */
     X.rotate(-(T.a || 0));
-    X.rotate(g.l * 0.05);
+    X.rotate(g.l * 0.03);
     const q = 1 + g.h * (0.02 + g.lari * 0.03) + g.nafas * 0.018;
     X.scale(q, q); X.translate(-T.x, -T.y);
     t0.apply(this, a);
