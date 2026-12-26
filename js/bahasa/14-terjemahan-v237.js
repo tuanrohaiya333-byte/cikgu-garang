@@ -1,6 +1,30 @@
 /* ===== v23.7: terjemahan English untuk teks yang masih Melayu ===== */
 try {
   Object.assign(TRD, {
+    /* pintu, sub-teks HUD dan lain-lain */
+    "Tutup pintu": "Close door",
+    "Guna E buka pintu": "Use E to open the door",
+    "Tekan E untuk tutup pintu": "Press E to close the door",
+    "Tidak": "No",
+    "Ya": "Yes",
+    "tiada": "none",
+    "masa": "time",
+    "dimensi": "dimension",
+    "dimensi dilalui": "dimensions passed",
+    "Skrin: ": "Screen: ",
+    " • tugas: ": " • task: ",
+    /* v23.9 Apa Baru */
+    "Apa Baru dalam v23.9": "What's New in v23.9",
+    "🆕 Apa Baru dalam v23.9": "🆕 What's New in v23.9",
+    "🆕 Apa Baru? (v23.9)": "🆕 What's New? (v23.9)",
+    "VERSI 23.9 • 🎄 Krismas • 🏆 Pencapaian • ♾️ Endless • 🛠️ Editor": "VERSION 23.9 • 🎄 Christmas • 🏆 Achievements • ♾️ Endless • 🛠️ Editor",
+    "Prank Cikgu Garang! v23.9 - Babak Khas": "Prank the Strict Teacher! v23.9 - Special Chapter",
+    "🎨 Semua emoji (kecuali dalam perbualan) kini lukisan kami sendiri.": "🎨 All emoji (except in conversations) are now our own drawings.",
+    "👣 Animasi baru: langkah kaki, hayunan tangan, debu semasa lari, kesan marah dan pening.": "👣 New animation: footsteps, swinging arms, running dust, angry and dizzy effects.",
+    "👖 Cikgu Salmah kini berseluar ungu gelap; watak lain pun dirapikan.": "👖 Teacher Salmah now wears dark purple trousers; other characters are tidied up too.",
+    "⚡ Mod peranti lemah: lebih banyak kesan dikurangkan untuk kurangkan lag.": "⚡ Weak device mode: many more effects reduced for less lag.",
+    "🌐 Lebih banyak teks Melayu yang tertinggal kini diterjemah dalam mod English.": "🌐 Much more leftover Malay text is now translated in English mode.",
+    "👑 Skrin tamat dan kredit dikemas kini.": "👑 Ending screen and credits updated.",
     /* Bayang / sauna / tingkat */
     "🏃 Masa suntuk! Lari!": "🏃 Out of time! Run!",
     "⬇ KELUAR / EXIT": "⬇ EXIT",
@@ -119,6 +143,29 @@ try {
     "• 🤝 Kawan BAYANG kini menolong: ambil item/kunci & alih perhatian Cikgu": "• 🤝 SHADOW friend now helps: takes items/keys & distracts the Teacher",
     "• 🫥 Bayang: kekal 3 minit, lari menyorok, pecut ke pagar, elak lampu Advance": "• 🫥 Shadow: lasts 3 minutes, runs to hide, dashes to the gate, avoids Advance lamps",
   });
+  trWd.push(
+    ...[
+      ["pintu", "door"],
+      ["tutup", "close"],
+      ["tiada", "none"],
+      ["masa", "time"],
+      ["siap", "done"],
+      ["dimensi", "dimension"],
+      ["skrin", "screen"],
+      ["tugas", "task"],
+      ["kunci", "key"],
+      ["tekan", "press"],
+      ["guna", "use"],
+      ["tidak", "no"],
+      ["saat", "sec"],
+      ["lari", "run"],
+      ["sorok", "hide"],
+      ["ambil", "take"],
+      ["letak", "place"],
+      ["skor", "score"],
+      ["kena", "hit"],
+    ].map(([a, b]) => [new RegExp("(?<![\\p{L}])" + a + "(?![\\p{L}])", "giu"), b]),
+  );
   trC.clear();
   if (window.__trc) window.__trc.clear();
 } catch (e) {}
