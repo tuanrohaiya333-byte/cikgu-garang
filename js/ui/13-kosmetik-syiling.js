@@ -109,7 +109,7 @@
         X.save();
         X.font = "20px sans-serif";
         X.textAlign = "center";
-        X.fillText("🎩", pl.x, pl.y - 14);
+        /* topi kini dilukis oleh 26-kedai-tambahan.js */
         X.restore();
       }
     } catch (e) {

@@ -28,7 +28,7 @@
   const d = drawN;
   drawN = function () {
     d.apply(this, arguments);
-    if (shOn("h") && !pl.hid) {
+    if (false) {
       X.save();
       X.font = "18px sans-serif";
       X.textAlign = "center";

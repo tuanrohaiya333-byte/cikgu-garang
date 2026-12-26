@@ -4,7 +4,7 @@
   recW = function () {
     dompet();
     const uji = lv == 35 && !String(LV[35].no).startsWith("Level Tambahan"),
-      g = uji ? 0 : 50 + (det == 0 ? 5 : 0) + (shOn("u") ? 10 : 0);
+      g = uji ? 0 : 50 + (det == 0 ? 5 : 0) + (shOn("u") ? 10 : 0) + (shOn("q") ? 25 : 0);
     window.CG = g;
     if (g) WAL.e += g;
     r.apply(this, arguments);

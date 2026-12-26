@@ -11,6 +11,7 @@
       "⚡ Mod peranti lemah: lebih banyak kesan dikurangkan untuk kurangkan lag.",
       "🌐 Lebih banyak teks Melayu yang tertinggal kini diterjemah dalam mod English.",
       "👑 Skrin tamat dan kredit dikemas kini.",
+      "🛒 Topi dan mahkota kini dilukis betul-betul di atas kepala dan berputar mengikut arah awak. Kedai ada 7 item baharu: Topi Koboi, Beanie, Topi Penyihir, Cermin Mata Gelap, Jubah Wira, Jejak Pelangi dan Dompet Emas.",
     ],
   };
   window.WN_open = () => wn;
