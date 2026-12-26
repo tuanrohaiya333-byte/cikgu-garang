@@ -2704,11 +2704,11 @@ function drawEnding() {
     al(0, 1);
     txt("PRANK CIKGU GARANG!", cx, 120, 54, "#5d3a00");
     al(0.8, 1);
-    txt("— TAMAT —", cx, 168, 24, "#8d5a00");
+    txt("— TAMAT...untuk masa ni? —", cx, 168, 24, "#8d5a00");
     al(1.6, 1);
     txt("🎬 KREDIT", cx, 235, 20, "#5d3a00");
     al(2.2, 1);
-    txt("Created by Awak & AI Co-Directors", cx, 285, 30, "#3e2723");
+    txt("Created by Just_Mey & AI Co-Directors", cx, 285, 30, "#3e2723");
     al(3, 1);
     txt("Watak Utama: Raja Prankster", cx, 322, 19, "#5d3a00", "center", "normal");
     al(3.3, 1);
@@ -2831,7 +2831,7 @@ function drawClose(now) {
     X.fillRect(0, 60, W, 300);
     X.globalAlpha = k;
     txt("PRANK CIKGU GARANG!", cx, 150, 52, "#ffd54f");
-    txt("— TAMAT —", cx, 200, 26, "#fff");
+    txt("— TAMAT...untuk masa ni? —", cx, 200, 26, "#fff");
     txt("🤖 AI Co-Directors: Claude (Anthropic) & Gemini (Google)", cx, 262, 20, "#ce93d8");
     txt("Terima kasih kerana bermain, Raja Prankster. 👑", cx, 310, 22, "#ffe082");
     X.globalAlpha = 1;
