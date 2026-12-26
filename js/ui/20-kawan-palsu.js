@@ -131,7 +131,11 @@
     X.fill();
     txt(DEV.kw == 1 ? "🪰" : "🫥", k.x, k.y + 4, 11);
     txt(NAMA[DEV.kw] + " (BOT) • " + k.ping + "ms", k.x, k.y - 15, 9, "#69f0ae");
-    if (k.ct > 0) txt(k.c, k.x, k.y - 27, 11, "#fff");
+    if (k.ct > 0) {
+      if (window.LUKIS) LUKIS.biasa++;
+      txt(k.c, k.x, k.y - 27, 11, "#fff");
+      if (window.LUKIS) LUKIS.biasa--;
+    }
     X.restore();
   }
   const _u = updShadow;
