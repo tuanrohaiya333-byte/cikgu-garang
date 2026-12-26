@@ -626,7 +626,7 @@ function drawAch() {
   X.fillStyle = "#3e2723";
   X.fillRect(x, y, w, 50);
   txt("🏆 Pencapaian Dibuka!", W / 2, y + 18, 12, "#ffd54f");
-  txt(a[1] + " " + a[2], W / 2, y + 40, 18, "#fff");
+  txt(a[1] + " " + tr(a[2]), W / 2, y + 40, 18, "#fff");
   X.restore();
 }
 function achM() {
