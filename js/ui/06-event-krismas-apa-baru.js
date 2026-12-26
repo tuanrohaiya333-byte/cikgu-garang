@@ -2,13 +2,15 @@
 (() => {
   /* Edit senarai ini bila ada kemas kini baru. Naikkan "ver" supaya popup muncul sekali lagi. */
   const WN = {
-    ver: "23.7",
-    tajuk: "Apa Baru dalam v23.7",
+    ver: "23.9",
+    tajuk: "Apa Baru dalam v23.9",
     item: [
-      "🫥 Bayang tak lagi tersekat: bila sampai ke sasaran dia berhenti, dan kalau tersekat lama dia akan terobos.",
-      "🏆 5 pencapaian baru berkaitan Bayang dan Mod Chromebook.",
-      "💻 Mod Chromebook: game lebih ringan untuk Chromebook.",
-      "🧹 Kod dikemas supaya lebih mudah dijaga.",
+      "🎨 Semua emoji (kecuali dalam perbualan) kini lukisan kami sendiri.",
+      "👣 Animasi baru: langkah kaki, hayunan tangan, debu semasa lari, kesan marah dan pening.",
+      "👖 Cikgu Salmah kini berseluar ungu gelap; watak lain pun dirapikan.",
+      "⚡ Mod peranti lemah: lebih banyak kesan dikurangkan untuk kurangkan lag.",
+      "🌐 Lebih banyak teks Melayu yang tertinggal kini diterjemah dalam mod English.",
+      "👑 Skrin tamat dan kredit dikemas kini.",
     ],
   };
   window.WN_open = () => wn;
