@@ -169,7 +169,7 @@ function chImg(kd, c, h, s) {
   q.beginPath();
   q.ellipse(32, 124, 20, 4, 0, 0, 7);
   q.fill();
-  q.fillStyle = kd == "m" ? "#1a237e" : "#263238";
+  q.fillStyle = kd == "c" ? "#4a1d66" : kd == "m" ? "#2f4a34" : "#3b2f45";
   q.fillRect(21, 92, 9, 32);
   q.fillRect(34, 92, 9, 32);
   q.fillStyle = c;
