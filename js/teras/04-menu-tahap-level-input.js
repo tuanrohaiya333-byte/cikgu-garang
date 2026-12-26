@@ -517,7 +517,11 @@ function recW() {
 try {
   addEventListener("pagehide", sv);
   document.addEventListener("visibilitychange", () => {
-    if (document.hidden) sv();
+    if (document.hidden) {
+      sv();
+      K = {};
+      if (st == "play") st = "pause";
+    }
   });
 } catch (e) {}
 
