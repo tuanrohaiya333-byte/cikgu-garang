@@ -2294,16 +2294,16 @@
     cuba = null;
     skrin.style.display = "none";
   }
-  /* butang dalam skrin Setting, sebelah Mode Desktop */
+  /* butang dalam skrin Setting */
   const _sm = window.setM;
   window.setM = function () {
     _sm.apply(this, arguments);
-    rr(500, 504, 320, 32, "#5e35b1");
-    txt("🎵 Pilih Lagu ▸", 662, 526, 16);
+    rr(340, 504, 320, 32, "#5e35b1");
+    txt("🎵 Pilih Lagu ▸", 502, 526, 16);
   };
   const _sc = window.setClick;
   window.setClick = function (x, y) {
-    if (x >= 500 && x <= 820 && y >= 504 && y <= 536) {
+    if (x >= 340 && x <= 660 && y >= 504 && y <= 536) {
       ia();
       setTimeout(bukaLagu, 250);
       return;
