@@ -452,6 +452,11 @@ function monkey(dt) {
 /* --- Mutator --- */
 let MUT = { d: 0, t: 0, n: 0 };
 try {
+  /* sekali sahaja: buang mod yang terhidup sendiri akibat pepijat sentuhan */
+  if (!localStorage.getItem("pcgMutBaiki")) {
+    localStorage.removeItem("pcgMut");
+    localStorage.setItem("pcgMutBaiki", "1");
+  }
   MUT = Object.assign(MUT, JSON.parse(localStorage.getItem("pcgMut")) || {});
 } catch (e) {}
 const MUTN = [
@@ -461,6 +466,8 @@ const MUTN = [
   ],
   mutReg = () => (lv < 35 || lv >= 41) && !(lv >= 62 && lv <= 69) && lv < 72;
 function togMut(i) {
+  const xt = document.getElementById("xt");
+  if (xt && xt.style.display != "none") return;
   const k = "dtn"[i];
   MUT[k] = MUT[k] ? 0 : 1;
   try {
