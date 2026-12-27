@@ -367,16 +367,17 @@
       }
     rr(360, 250, 20, 120, "#8d6e63");
     rr(600, 250, 20, 120, "#8d6e63");
+    /* bungkusan dilukis DI BELAKANG van supaya tersembunyi dalam van dan muncul keluar */
+    if (t > 2.1) {
+      const k = Math.min(1, (t - 2.1) / 0.7);
+      E("📦", vx + 90 - (vx + 90 - 490) * k, 420 - Math.sin(k * Math.PI) * 90 - k * 40, 60);
+    }
     rr(vx, 350, 250, 120, "#eceff1");
     rr(vx - 70, 390, 80, 80, "#cfd8dc");
     rr(vx - 58, 400, 48, 30, "#4ba3c7");
     txt("KURIER", vx + 125, 410, 30, "#c62828");
     E("⚫", vx - 30, 488, 44);
     E("⚫", vx + 200, 488, 44);
-    if (t > 2.1) {
-      const k = Math.min(1, (t - 2.1) / 0.7);
-      E("📦", vx + 90 - (vx + 90 - 490) * k, 420 - Math.sin(k * Math.PI) * 90 - k * 40, 60);
-    }
   }
   const _dr = draw;
   draw = function () {
