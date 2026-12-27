@@ -544,11 +544,14 @@
     Y.beginPath();
     Y.ellipse(px + 4, py + 6, 17, 13, 0, 0, 7);
     Y.fill();
-    Y.save();
-    Y.translate(px, py);
-    Y.rotate(dir);
-    Y.drawImage(sp, -32, -32, 64, 64);
-    Y.restore();
+    if (window.RH_pl) RH_pl(Y, px, py, dir);
+    else {
+      Y.save();
+      Y.translate(px, py);
+      Y.rotate(dir);
+      Y.drawImage(sp, -32, -32, 64, 64);
+      Y.restore();
+    }
     Y.setTransform(d, 0, 0, d, 0, 0);
     Y.fillStyle = "#000a";
     Y.fillRect(8, 8, W - 80, 44);

@@ -473,12 +473,18 @@
     Y.beginPath();
     Y.ellipse(px + 4, py + 6, 17, 13, 0, 0, 7);
     Y.fill();
-    Y.save();
-    Y.translate(px, py);
-    Y.rotate(dir);
-    Y.drawImage(sp, -32, -32, 64, 64);
-    Y.restore();
-    if (ck) Y.drawImage(sc, ck.x - 48, ck.y - 48, 96, 96);
+    if (window.RH_pl) RH_pl(Y, px, py, dir);
+    else {
+      Y.save();
+      Y.translate(px, py);
+      Y.rotate(dir);
+      Y.drawImage(sp, -32, -32, 64, 64);
+      Y.restore();
+    }
+    if (ck) {
+      if (window.RH_cikgu) RH_cikgu(Y, ck.x, ck.y, ck.a);
+      else Y.drawImage(sc, ck.x - 48, ck.y - 48, 96, 96);
+    }
     Y.globalAlpha = 0.55;
     Y.drawImage(bg, 150, 455, 50, 80, 150, 455, 50, 80);
     Y.globalAlpha = 1;
