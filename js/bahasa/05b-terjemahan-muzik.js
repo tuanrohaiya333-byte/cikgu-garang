@@ -2,8 +2,6 @@ try {
   Object.assign(TRD, {
     "(muzik mati, tekan B)": "(music is off, press B)",
     'Bunyi "ting" ceria bila awak ambil barang atau gadget.': 'A cheerful "ting" when you pick up an item or gadget.',
-    'Catatan Cikgu:\n"Sebenarnya saya garang sebab saya sayang budak-budak tu.\nJangan bagitahu sesiapa."\n\nPulangkan saya dari Tong Sampah, ya?':
-      "Teacher's note:\n\"The truth is, I'm strict because I care about those kids.\nDon't tell anyone.\"\n\nBring me back from the Recycle Bin, okay?",
     'Cikgu Salmah yang baik hati menyusun kertas soalan sambil mengipas pelajar yang berpeluh. Kipas pentas itu nampak sayu... jom beri ia sedikit "semangat taufan"!':
       'Kind Teacher Salmah sorts the exam papers while fanning her sweaty students. That stage fan looks a bit sad... let\'s give it some "typhoon spirit"!',
     'Cikgu Salmah yang lembut bersedia berucap sambil tersenyum pada ibu bapa. Kertas ucapan palsu di belakang pentas nampak ceria... jom tambah sedikit "hiburan"!':
@@ -38,16 +36,10 @@ try {
     "Funk lo-fi masa intip, EDM masa kejar": "Lo-fi funk while sneaking, EDM during chases",
     "Gabungan dua lagu Krismas": "A mix of two Christmas songs",
     "Kotak muzik, Jingle Bells, We Wish You & naik kunci": "Music box, Jingle Bells, We Wish You & a key change",
-    'LOG RAHSIA PRANKSTER\n\nYes!! Cikgu Salmah keluar pergi kantin dan lupa kunci komputer dia.\n\nRupanya dia simpan game pasal SAYA kenakan dia! Saya nak main dulu (PrankCikgu.exe).\n\nFolder "characters" tu... kalau saya padam dia dari game, agak-agak apa jadi?\n\nKena siap sebelum loceng bunyi.':
-      "PRANKSTER'S SECRET LOG\n\nYes!! Teacher Salmah went to the canteen and forgot to lock her computer.\n\nTurns out she keeps a game about ME pranking her! I'm going to play it first (PrankCikgu.exe).\n\nThat \"characters\" folder... what happens if I delete her from the game?\n\nMust finish before the bell rings.",
     "Lagu biasa dalam level, dan versi kejar": "Normal in-level song and a chase version",
     "Lagu tamat yang perlahan": "A slow ending song",
     "Lo-fi pastel masa biasa, EDM ceria masa kejar": "Pastel lo-fi normally, cheerful EDM during chases",
     "Lo-fi salji masa biasa, future bass masa kejar": "Snowy lo-fi normally, future bass during chases",
-    "Mode Desktop (PC Cikgu): ": "Desktop Mode (Teacher's PC): ",
-    'NAMA: Cikgu Salmah\nSTATUS: membebel\nKELEMAHAN: sos cili, gam, sabun\nNOTA: "Saya nampak awak buka fail ni."':
-      'NAME: Teacher Salmah\nSTATUS: nagging\nWEAKNESS: chilli sauce, glue, soap\nNOTE: "I saw you open this file."',
-    "NAMA: Oyen\nSTATUS: tidur atas buku latihan": "NAME: Oyen\nSTATUS: sleeping on the exercise books",
     "Prank mini di lokasi baharu. Awas pengawal, kucing & murid yang meronda!":
       "Mini pranks in new places. Watch out for guards, cats and patrolling students!",
     "Pusing telefon ke landskap ya": "Please turn your phone to landscape",
@@ -66,7 +58,6 @@ try {
     "🪜 Turun ke Tingkat 1": "🪜 Go down to Floor 1",
     "Babak 12: ADVANCE (Level 66 - 70) • Cikgu 20% lebih laju & peka • Rantaian 3-4 langkah • Tiada NPC • Buka selepas Babak 11":
       "Chapter 12: ADVANCE (Levels 66 - 70) • Teacher 20% faster & sharper • 3-4 step chains • No NPCs • Unlocks after Chapter 11",
-    "PC Cikgu": "Teacher's PC",
     "Baca Saya": "Read Me",
     "Buka Game": "Open Game",
     "Tab pilih butang • Enter tekan": "Tab select button • Enter press",

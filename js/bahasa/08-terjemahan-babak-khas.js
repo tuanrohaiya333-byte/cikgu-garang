@@ -9,8 +9,6 @@ Object.assign(TRD, {
     "😈 New pranks: nail sofa, glue shampoo, jelly bath, stinky sauna and more!",
   "🐝 Cabaran akhir: Kostum Halowin, kemudian Piano Berhantu (Level 15).":
     "🐝 Final challenges: Halloween Costume, then the Haunted Piano (Level 15).",
-  "⌨️ Keyboard lebih lengkap: anak panah dalam menu, skrol & tetingkap PC Cikgu.":
-    "⌨️ Better keyboard play: arrow keys in menus, scrolling & Teacher's PC windows.",
   "🌐 Banyak lagi terjemahan Inggeris, dan mesej menang dibaiki.":
     "🌐 Many more English translations, plus a fixed victory message.",
   "Apa Baru dalam v23": "What's New in v23",

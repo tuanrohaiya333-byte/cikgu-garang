@@ -221,12 +221,6 @@ try {
     "Cikgu pun sedih. Jarang tu.": "The teacher is sad too. That's rare.",
     "Cikgu Salmah, sila jangan jerit sampai tingkap bergegar lagi.": "Teacher Salmah, please don't shout until the windows rattle again.",
     "Pak Guard: \"Alhamdulillah, dapat kerja balik.\"": "Mr. Guard: \"Thank God, I got my job back.\"",
-    "Catatan Cikgu:\n\"Sebenarnya saya garang sebab saya sayang budak-budak tu.\nJangan bagitahu sesiapa.\"\n\nPulangkan saya dari Tong Sampah, ya?":
-      "Teacher's Note:\n\"I'm actually strict because I care about those kids.\nDon't tell anyone.\"\n\nPlease bring me back from the Recycle Bin, okay?",
-    "LOG RAHSIA PRANKSTER\n\nYes!! Cikgu Salmah keluar pergi kantin dan lupa kunci komputer dia.\n\nRupanya dia simpan game pasal SAYA kenakan dia! Saya nak main dulu (PrankCikgu.exe).\n\nFolder \"characters\" tu... kalau saya padam dia dari game, agak-agak apa jadi?\n\nKena siap sebelum loceng bunyi.":
-      "PRANKSTER'S SECRET LOG\n\nYes!! Teacher Salmah went to the canteen and forgot to lock her computer.\n\nTurns out she keeps a game about ME pranking her! I want to play it first (PrankCikgu.exe).\n\nThat \"characters\" folder... if I delete her from the game, what do you think would happen?\n\nHave to finish before the bell rings.",
-    "NAMA: Cikgu Salmah\nSTATUS: membebel\nKELEMAHAN: sos cili, gam, sabun\nNOTA: \"Saya nampak awak buka fail ni.\"":
-      "NAME: Teacher Salmah\nSTATUS: nagging\nWEAKNESSES: chili sauce, glue, soap\nNOTE: \"I saw you open this file.\"",
     /* Level Tambahan */
     "30 misi • dimensi bertukar setiap 20 saat • lagu remix": "30 missions • dimension changes every 20 seconds • remix song",
     "Babak 12 • Dewan Besar": "Chapter 12 • Main Hall",

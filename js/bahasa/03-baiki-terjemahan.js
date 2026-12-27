@@ -208,8 +208,6 @@
         "🔧 Advance: Teacher Salmah no longer gets stuck when you use invisibility and hide while she is checking something. She will lose suspicion and go back to patrolling.",
       "🔧 Butang Chapter Remix & Cabaran Harian malap bila skrin pop-up dibuka.":
         "🔧 Chapter Remix & Daily Challenge buttons now dim when a pop-up is open.",
-      "💻 PC Cikgu (Mode Desktop) kini MATI secara lalai. Hidupkan di ⚙ Setting › Mode Desktop.":
-        "💻 Teacher's PC (Desktop Mode) is now OFF by default. Turn it on in ⚙ Settings › Desktop Mode.",
       "🎧 Chapter Remix: Konsert Prank! 5 pentas game rentak dengan lagu remix.":
         "🎧 Chapter Remix: Prank Concert! 5 rhythm-game stages with remixed songs.",
       '🆕 Skrin "Apa Baru?" ini boleh dibuka semula dari menu utama.':

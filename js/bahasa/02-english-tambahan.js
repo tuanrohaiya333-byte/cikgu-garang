@@ -48,8 +48,8 @@
     "📂 Rakaman Level ": "📂 Recording Level ",
     " dimuat! Pilih level itu & tekan Bot": " loaded! Select that level & press Bot",
     "B11: EPILOG": "CH11: EPILOGUE",
-    "Babak 11: Epilog — Majlis Perpisahan Cikgu Salmah (Level 62 - 64) • Kejutan terakhir di Dewan Besar! • Buka selepas tamat Level Bonus 51":
-      "Chapter 11: Epilogue — Teacher Salmah's Farewell Party (Levels 62 - 64) • One last surprise in the Main Hall! • Unlock after completing Bonus Level 51",
+    "Babak 11: Epilog — Majlis Perpisahan Cikgu Salmah (Level 62 - 64) • Kejutan terakhir di Dewan Besar! • Buka selepas tamat Level Bonus 56":
+      "Chapter 11: Epilogue — Teacher Salmah's Farewell Party (Levels 62 - 64) • One last surprise in the Main Hall! • Unlock after completing Bonus Level 56",
     "Babak 11: Level 1": "Chapter 11: Level 1",
     "Babak 11: Level 2": "Chapter 11: Level 2",
     "Babak 11: Level 3": "Chapter 11: Level 3",

@@ -2065,8 +2065,6 @@ Object.assign(TRD, {
   "👆 Semua butang kini mengecil & cerah bila disentuh.": "👆 All buttons now shrink & brighten when touched.",
   "🎧 Chapter Remix (Konsert Prank)": "🎧 Chapter Remix (Prank Concert)",
   "🎧 CHAPTER REMIX: Konsert Prank": "🎧 CHAPTER REMIX: Prank Concert",
-  "Mode Desktop (PC Cikgu): MATI": "Desktop Mode (Teacher’s PC): OFF",
-  "Mode Desktop (PC Cikgu): HIDUP": "Desktop Mode (Teacher’s PC): ON",
   "📦 Papar Hitbox: OFF": "📦 Show Hitbox: OFF",
   "📦 Papar Hitbox: ON": "📦 Show Hitbox: ON",
   "Tamat Level 10 (Babak 2)": "Complete Level 10 (Chapter 2)",
@@ -2545,7 +2543,7 @@ Object.assign(TRD, {
     "Take the Giant Balloon Trigger Rope backstage → connect it to the Ceiling Balloon & Confetti Net right above Teacher → hide (Q) & wait → run!",
   "APA JADI KAT ROTAN AKU NI?! 🎊⚡": "WHAT IS HAPPENING TO MY CANE?! 🎊⚡",
   "WAAH KONFETI! TERIMA KASIH SEMUA! 🎊💖": "WAAH CONFETTI! THANK YOU EVERYONE! 🎊💖",
-  "Bonus: Level 51": "Bonus: Level 51",
+  "Bonus: Level 56": "Bonus: Level 56",
   "Sumpahan Rotan 1998 Terlerai!": "The 1998 Cane Curse Is Lifted!",
   "Kuasa gelap pada Rotan Keramat 1998 semakin lemah akibat semua prank awak! Menyelinap naik ke Pentas Utama buat kali terakhir dan pasangkan 'Loket Cahaya Persahabatan' pada Rotan Retak Cikgu Salmah untuk membebaskannya daripada sumpahan!":
     "The dark power on the 1998 Sacred Cane is weakening thanks to all your pranks! Sneak up onto the Main Stage one last time and attach the 'Locket of Friendship Light' to Teacher Salmah's Cracked Cane to free her from the curse!",
@@ -2574,19 +2572,19 @@ Object.assign(TRD, {
   "Loket Cahaya Persahabatan": "Locket of Friendship Light",
   "B9: PEPERIKSAAN": "C9: EXAMS",
   "B10: ANUGERAH": "C10: AWARDS",
-  "BONUS 51": "BONUS 51",
+  "BONUS 56": "BONUS 56",
   "Babak 9: Minggu Peperiksaan Akhir Tahun (Level 41 - 45) • Cikgu Salmah mengawas peperiksaan — prank dia di atas pentas! • Buka selepas Babak 8":
     "Chapter 9: Year-End Exam Week (Levels 41 - 45) • Teacher Salmah invigilates the exams — prank her on stage! • Unlock after Chapter 8",
   "Babak 10: Majlis Anugerah Cemerlang (Level 46 - 50) • Grand Finale di Dewan Besar Sekolah! • Buka selepas Babak 9":
     "Chapter 10: Excellence Awards Ceremony (Levels 46 - 50) • Grand Finale in the School Main Hall! • Unlock after Chapter 9",
-  "LEVEL BONUS 51 • Sumpahan Rotan 1998 Terlerai • Tamatkan Babak 10 & Level Rahsia 1998 untuk buka":
-    "BONUS LEVEL 51 • The 1998 Cane Curse Is Lifted • Finish Chapter 10 & the 1998 Secret Level to unlock",
+  "LEVEL BONUS 56 • Sumpahan Rotan 1998 Terlerai • Tamatkan Babak 10 & Level Rahsia 1998 untuk buka":
+    "BONUS LEVEL 56 • The 1998 Cane Curse Is Lifted • Finish Chapter 10 & the 1998 Secret Level to unlock",
   "   🏆 BABAK 8 tamat — 🔓 Babak 9: Peperiksaan dibuka!": "   🏆 CHAPTER 8 complete — 🔓 Chapter 9: Exams unlocked!",
   "   🏆 BABAK 9 tamat — 🔓 Babak 10: Majlis Anugerah dibuka!":
     "   🏆 CHAPTER 9 complete — 🔓 Chapter 10: Awards Ceremony unlocked!",
-  "   🏆 BABAK 10 tamat — 🔓 LEVEL BONUS 51 dibuka!": "   🏆 CHAPTER 10 complete — 🔓 BONUS LEVEL 51 unlocked!",
-  "   🏆 BABAK 10 tamat — Tamatkan Level Rahsia 1998 untuk buka Bonus 51!":
-    "   🏆 CHAPTER 10 complete — Finish the 1998 Secret Level to unlock Bonus 51!",
+  "   🏆 BABAK 10 tamat — 🔓 LEVEL BONUS 56 dibuka!": "   🏆 CHAPTER 10 complete — 🔓 BONUS LEVEL 56 unlocked!",
+  "   🏆 BABAK 10 tamat — Tamatkan Level Rahsia 1998 untuk buka Bonus 56!":
+    "   🏆 CHAPTER 10 complete — Finish the 1998 Secret Level to unlock Bonus 56!",
   "SUMPAHAN ROTAN 1998 TERLERAI!": "THE 1998 CANE CURSE IS LIFTED!",
   "Cikgu Salmah (1998)": "Teacher Salmah (1998)",
   "Terima kasih sebab sedarkan cikgu selama ni...": "Thank you for waking me up all this time...",
@@ -2602,8 +2600,8 @@ Object.assign(TRD, {
   "👑 LEGENDA SEJATI PRANK CIKGU SALMAH (100% TAMAT)": "👑 TRUE LEGEND OF PRANKING TEACHER SALMAH (100% COMPLETE)",
   "Enter / ketik: Kembali ke Pilih Level": "Enter / tap: Back to Level Select",
   "LEGENDA SEJATI": "TRUE LEGEND",
-  "100% TAMAT — Tamatkan Level Bonus 51: Sumpahan Rotan 1998 Terlerai":
-    "100% COMPLETE — Finish Bonus Level 51: The 1998 Cane Curse Is Lifted",
+  "100% TAMAT — Tamatkan Level Bonus 56: Sumpahan Rotan 1998 Terlerai":
+    "100% COMPLETE — Finish Bonus Level 56: The 1998 Cane Curse Is Lifted",
   "Ambil Loket Cahaya Persahabatan": "Take the Locket of Friendship Light",
   "Pasang Loket pada Rotan Retak Cikgu Salmah": "Attach the Locket to Teacher Salmah's Cracked Cane",
 });
@@ -2798,7 +2796,7 @@ try {
       "Take the Giant Balloon Trigger Rope backstage → connect it to the Ceiling Balloon & Confetti Net right above Teacher → hide (Q) & wait → run!",
     "APA JADI KAT ROTAN AKU NI?! 🎊⚡": "WHAT IS HAPPENING TO MY CANE?! 🎊⚡",
     "WAAH KONFETI! TERIMA KASIH SEMUA! 🎊💖": "WAAH CONFETTI! THANK YOU EVERYONE! 🎊💖",
-    "Bonus: Level 51": "Bonus: Level 51",
+    "Bonus: Level 56": "Bonus: Level 56",
     "Sumpahan Rotan 1998 Terlerai!": "The 1998 Cane Curse Is Lifted!",
     "Kuasa gelap pada Rotan Keramat 1998 semakin lemah akibat semua prank awak! Menyelinap naik ke Pentas Utama buat kali terakhir dan pasangkan 'Loket Cahaya Persahabatan' pada Rotan Retak Cikgu Salmah untuk membebaskannya daripada sumpahan!":
       "The dark power on the 1998 Sacred Cane is weakening thanks to all your pranks! Sneak up onto the Main Stage one last time and attach the 'Locket of Friendship Light' to Teacher Salmah's Cracked Cane to free her from the curse!",
@@ -2827,19 +2825,19 @@ try {
     "Loket Cahaya Persahabatan": "Locket of Friendship Light",
     "B9: PEPERIKSAAN": "C9: EXAMS",
     "B10: ANUGERAH": "C10: AWARDS",
-    "BONUS 51": "BONUS 51",
+    "BONUS 56": "BONUS 56",
     "Babak 9: Minggu Peperiksaan Akhir Tahun (Level 41 - 45) • Cikgu Salmah mengawas peperiksaan — prank dia di atas pentas! • Buka selepas Babak 8":
       "Chapter 9: Year-End Exam Week (Levels 41 - 45) • Teacher Salmah invigilates the exams — prank her on stage! • Unlock after Chapter 8",
     "Babak 10: Majlis Anugerah Cemerlang (Level 46 - 50) • Grand Finale di Dewan Besar Sekolah! • Buka selepas Babak 9":
       "Chapter 10: Excellence Awards Ceremony (Levels 46 - 50) • Grand Finale in the School Main Hall! • Unlock after Chapter 9",
-    "LEVEL BONUS 51 • Sumpahan Rotan 1998 Terlerai • Tamatkan Babak 10 & Level Rahsia 1998 untuk buka":
-      "BONUS LEVEL 51 • The 1998 Cane Curse Is Lifted • Finish Chapter 10 & the 1998 Secret Level to unlock",
+    "LEVEL BONUS 56 • Sumpahan Rotan 1998 Terlerai • Tamatkan Babak 10 & Level Rahsia 1998 untuk buka":
+      "BONUS LEVEL 56 • The 1998 Cane Curse Is Lifted • Finish Chapter 10 & the 1998 Secret Level to unlock",
     "   🏆 BABAK 8 tamat — 🔓 Babak 9: Peperiksaan dibuka!": "   🏆 CHAPTER 8 complete — 🔓 Chapter 9: Exams unlocked!",
     "   🏆 BABAK 9 tamat — 🔓 Babak 10: Majlis Anugerah dibuka!":
       "   🏆 CHAPTER 9 complete — 🔓 Chapter 10: Awards Ceremony unlocked!",
-    "   🏆 BABAK 10 tamat — 🔓 LEVEL BONUS 51 dibuka!": "   🏆 CHAPTER 10 complete — 🔓 BONUS LEVEL 51 unlocked!",
-    "   🏆 BABAK 10 tamat — Tamatkan Level Rahsia 1998 untuk buka Bonus 51!":
-      "   🏆 CHAPTER 10 complete — Finish the 1998 Secret Level to unlock Bonus 51!",
+    "   🏆 BABAK 10 tamat — 🔓 LEVEL BONUS 56 dibuka!": "   🏆 CHAPTER 10 complete — 🔓 BONUS LEVEL 56 unlocked!",
+    "   🏆 BABAK 10 tamat — Tamatkan Level Rahsia 1998 untuk buka Bonus 56!":
+      "   🏆 CHAPTER 10 complete — Finish the 1998 Secret Level to unlock Bonus 56!",
     "SUMPAHAN ROTAN 1998 TERLERAI!": "THE 1998 CANE CURSE IS LIFTED!",
     "Cikgu Salmah (1998)": "Teacher Salmah (1998)",
     "Terima kasih sebab sedarkan cikgu selama ni...": "Thank you for waking me up all this time...",
@@ -2855,8 +2853,8 @@ try {
     "👑 LEGENDA SEJATI PRANK CIKGU SALMAH (100% TAMAT)": "👑 TRUE LEGEND OF PRANKING TEACHER SALMAH (100% COMPLETE)",
     "Enter / ketik: Kembali ke Pilih Level": "Enter / tap: Back to Level Select",
     "LEGENDA SEJATI": "TRUE LEGEND",
-    "100% TAMAT — Tamatkan Level Bonus 51: Sumpahan Rotan 1998 Terlerai":
-      "100% COMPLETE — Finish Bonus Level 51: The 1998 Cane Curse Is Lifted",
+    "100% TAMAT — Tamatkan Level Bonus 56: Sumpahan Rotan 1998 Terlerai":
+      "100% COMPLETE — Finish Bonus Level 56: The 1998 Cane Curse Is Lifted",
     "Ambil Loket Cahaya Persahabatan": "Take the Locket of Friendship Light",
     "Pasang Loket pada Rotan Retak Cikgu Salmah": "Attach the Locket to Teacher Salmah's Cracked Cane",
   }).filter((k) => /[A-Za-z]/.test(k) && (k.trim().length >= 5 || /\s/.test(k.trim())));

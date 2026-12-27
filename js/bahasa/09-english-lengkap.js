@@ -22,8 +22,6 @@
     " KUNCI|JANGAN KENA LAMPU": " KEYS|AVOID THE LIGHTS",
     " kunci": " keys",
     "Eh. Apa awak buat ni?": "Hey. What are you doing?",
-    "CIKGU ZALEHA: Saya dengar kelas ni nakal. Kita tengok siapa lagi laju.":
-      "TEACHER ZALEHA: I heard this class is naughty. Let's see who's faster.",
     "HAH! Saya dah balik.": "HAH! I'm back.",
     "Berani awak padam cikgu sendiri?! Berdiri atas kerusi!": "You dare delete your own teacher?! Stand on your chair!",
     'Pak Guard: "Lah, saya kena berhenti ke?"': 'Guard: "Huh, do I have to stop?"',
@@ -50,7 +48,6 @@
     "Sayang cikgu": "We love you, teacher",
     " sudah offline)": " is offline)",
     "Awak: ": "You: ",
-    "Guru ganti: Cikgu Zaleha. Dia LAGI garang!": "Relief teacher: Teacher Zaleha. She's EVEN stricter!",
     "Tangga Naik": "Rising Stairs",
     "Tamat Mengejut": "Surprise Ending",
     "808 Masuk": "808 Enters",
