@@ -630,10 +630,12 @@
   const _dT = drawT;
   drawT = function () {
     if (!sorok()) return _dT();
-    X.save();
-    X.filter = "hue-rotate(140deg) saturate(1.8)";
-    _dT();
-    X.restore();
+    window.ZALEHA = true;
+    try {
+      _dT();
+    } finally {
+      window.ZALEHA = false;
+    }
     X.save();
     X.font = "bold 11px system-ui";
     X.textAlign = "center";
