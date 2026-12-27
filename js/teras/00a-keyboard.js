@@ -1,3 +1,20 @@
+/* ===== Phone / browser lama: roundRect tiada -> game freeze. Mesti paling awal ===== */
+(() => {
+  const rr = function (x, y, w, h, r) {
+    let a = [].concat(r || 0).map((v) => (typeof v == "number" ? v : v.x || 0));
+    const [tl, tr = tl, br = tl, bl = tr] = a;
+    const k = Math.min(1, Math.abs(w) / (Math.max(tl + tr, bl + br) || 1), Math.abs(h) / (Math.max(tl + bl, tr + br) || 1));
+    this.moveTo(x + tl * k, y);
+    this.arcTo(x + w, y, x + w, y + h, tr * k);
+    this.arcTo(x + w, y + h, x, y + h, br * k);
+    this.arcTo(x, y + h, x, y, bl * k);
+    this.arcTo(x, y, x + w, y, tl * k);
+    this.closePath();
+  };
+  [window.CanvasRenderingContext2D, window.Path2D, window.OffscreenCanvasRenderingContext2D].forEach((c) => {
+    if (c && !c.prototype.roundRect) c.prototype.roundRect = rr;
+  });
+})();
 /* ===== v22.9: KEYBOARD SAHAJA — Tab / Shift+Tab pilih butang, Enter tekan (didaftar paling awal) ===== */
 (() => {
   const KB = (window.__kb = { key: null, el: null });
