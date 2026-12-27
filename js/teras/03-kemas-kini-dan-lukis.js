@@ -1427,6 +1427,16 @@ function over(t, c, l) {
   l.forEach((s, i) => txt(s, W / 2, 310 + i * 30, 19, "#fff", "center", "normal"));
 }
 function frame(t) {
+  /* menu & skrin pilihan: 30fps sudah memadai — separuh kerja CPU/GPU/bateri di luar level */
+  if (
+    (st == "menu" || st == "sel" || st == "shop" || st == "ach" || st == "set" || st == "dat") &&
+    frame.m &&
+    t - frame.m < 28
+  ) {
+    requestAnimationFrame(frame);
+    return;
+  }
+  frame.m = t;
   pad();
   fpCls();
   let dt = B.fd(Math.min(0.05, (t - (frame.l || t)) / 1000));
