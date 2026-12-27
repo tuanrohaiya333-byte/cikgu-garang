@@ -123,22 +123,6 @@
       if (n) pilih(n);
     }, 60);
   };
-  /* PC Cikgu: Shift+anak panah = seret tetingkap, Esc = tutup tetingkap; PageUp/Down = skrol menu */
-  const pcKeys = (e) => {
-    const pc = document.getElementById("pc");
-    if (!pc || pc.style.display != "block") return false;
-    const w = [...document.querySelectorAll(".pcW")].sort((a, b) => (+b.style.zIndex || 0) - (+a.style.zIndex || 0))[0];
-    if (!w) return false;
-    if (e.key == "Escape") {
-      w.remove();
-      return true;
-    }
-    const m = e.shiftKey && { ArrowLeft: [-30, 0], ArrowRight: [30, 0], ArrowUp: [0, -30], ArrowDown: [0, 30] }[e.key];
-    if (!m) return false;
-    w.style.left = Math.max(-200, Math.min(innerWidth - 60, w.offsetLeft + m[0])) + "px";
-    w.style.top = Math.max(0, Math.min(innerHeight - 100, w.offsetTop + m[1])) + "px";
-    return true;
-  };
   const skrol = (k) => {
     const d = { PageDown: 0.8, PageUp: -0.8, End: 99, Home: -99 }[k];
     if (!d) return false;
@@ -178,14 +162,14 @@
           e.stopImmediatePropagation();
         };
       if (inp()) return;
-      if (pcKeys(e) || (modal() && skrol(k))) return eat();
+      if (modal() && skrol(k)) return eat();
       const dl = domList(),
         isModal = modal(),
         playing = typeof st != "undefined" && st == "play" && !isModal && !(window.RH_OUT && window.RH_OUT());
       if (KB.el && !dl.includes(KB.el)) clear();
       const arrow = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[k];
       if (playing) return clear();
-      /* menu HTML (Konsert, Lagu, Level Tambahan, PC Cikgu): Tab atau anak panah */
+      /* menu HTML (Konsert, Lagu, Level Tambahan): Tab atau anak panah */
       if (isModal && window.CR_playing && window.CR_playing()) return;
       if (dl.length && (k == "Tab" || (isModal && arrow))) {
         eat();

@@ -758,7 +758,7 @@ function selM() {
     "B8: MUZIUM & ZOO",
     "B9: PEPERIKSAAN",
     "B10: ANUGERAH",
-    "BONUS 51",
+    "BONUS 56",
     "➕ TAMBAHAN",
   ].forEach((b, i) => {
     const t = [0, 1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 12, 13][i],
@@ -796,9 +796,9 @@ function selM() {
     tab == 14
       ? "Babak 12: ADVANCE (Level 66 - 70) • Cikgu 20% lebih laju & peka • Rantaian 3-4 langkah • Tiada NPC • Buka selepas Babak 11"
       : tab == 13
-        ? "Babak 11: Epilog — Majlis Perpisahan Cikgu Salmah (Level 62 - 64) • Kejutan terakhir di Dewan Besar! • Buka selepas tamat Level Bonus 51"
+        ? "Babak 11: Epilog — Majlis Perpisahan Cikgu Salmah (Level 62 - 64) • Kejutan terakhir di Dewan Besar! • Buka selepas tamat Level Bonus 56"
         : tab == 12
-          ? "LEVEL BONUS 51 • Sumpahan Rotan 1998 Terlerai • Tamatkan Babak 10 & Level Rahsia 1998 untuk buka"
+          ? "LEVEL BONUS 56 • Sumpahan Rotan 1998 Terlerai • Tamatkan Babak 10 & Level Rahsia 1998 untuk buka"
           : tab == 11
             ? "Babak 10: Majlis Anugerah Cemerlang (Level 46 - 50) • Grand Finale di Dewan Besar Sekolah! • Buka selepas Babak 9"
             : tab == 10

@@ -734,13 +734,6 @@ function drawT() {
   let rot = T.a;
   if (s && (T.ri == 2 || T.ri == 24)) rot += p > 2.2 ? (3.4 - p) * 14 : Math.PI / 2;
   X.rotate(rot);
-  if (window.ZALEHA) {
-    lukisZaleha(s);
-    if (XM()) xmHat();
-    X.restore();
-    drawTAtas(s, p);
-    return;
-  }
   tpTeachBody();
   X.strokeStyle = "#5d4037";
   X.lineWidth = 3;
@@ -805,66 +798,6 @@ function drawT() {
   if (XM()) xmHat();
   X.restore();
   drawTAtas(s, p);
-}
-/* Cikgu Zaleha: tudung hijau zamrud, baju merah hati bersulam emas, cermin mata "mata kucing", wisel & pembesar suara */
-function lukisZaleha(s) {
-  const bulat = (x, y, rx, ry, c, g) => {
-    X.fillStyle = c;
-    X.beginPath();
-    X.ellipse(x, y, rx, ry, 0, 0, 7);
-    X.fill();
-    if (g) {
-      X.strokeStyle = g;
-      X.lineWidth = 1.5;
-      X.stroke();
-    }
-  };
-  const garis = (pts, c, w) => {
-    X.strokeStyle = c;
-    X.lineWidth = w;
-    X.beginPath();
-    pts.forEach((q, i) => (i ? X.lineTo(...q) : X.moveTo(...q)));
-    X.stroke();
-  };
-  const kulit = s ? "#ff6b6b" : "#d9a066";
-  bulat(-1, 0, 9, 15, "#880e2f", "#ffca28"); /* badan & bahu */
-  bulat(7, 13, 3, 3, kulit); /* tangan */
-  bulat(7, -13, 3, 3, kulit);
-  X.fillStyle = "#eceff1"; /* pembesar suara */
-  X.beginPath();
-  X.moveTo(9, 12);
-  X.lineTo(21, 7);
-  X.lineTo(21, 21);
-  X.lineTo(9, 16);
-  X.fill();
-  garis([[21, 7], [21, 21]], "#d32f2f", 3);
-  if (window.SANGGUL) {
-    bulat(1, 0, 9, 9, kulit);
-    bulat(-4, 0, 7, 10, "#212121");
-    bulat(-11, 0, 7, 7, "#212121", "#616161");
-    garis([[-17, -7], [-5, 7]], "#ffca28", 2); /* cucuk sanggul */
-  } else {
-    X.fillStyle = "#00695c"; /* tudung berjurai ke belakang */
-    X.strokeStyle = "#ffca28";
-    X.lineWidth = 1.2;
-    X.beginPath();
-    X.moveTo(11, 0);
-    X.quadraticCurveTo(8, -14, -5, -11);
-    X.lineTo(-18, 0);
-    X.lineTo(-5, 11);
-    X.quadraticCurveTo(8, 14, 11, 0);
-    X.fill();
-    X.stroke();
-    garis([[-16, 0], [-4, 0]], "#004d40", 2);
-    bulat(4, 0, 6.5, 6.8, kulit);
-    bulat(0, 8, 2.2, 2.2, "#ffca28"); /* kerongsang */
-  }
-  for (const k of [-1, 1]) {
-    garis([[4, k * 1], [8, k * 2.5], [6, k * 8], [3, k * 5], [4, k * 1]], "#000", 1.6); /* cermin mata */
-    garis([[9, k * 1.5], [7, k * 6]], "#3e2723", 1.4); /* kening marah */
-  }
-  garis([[10, -1.5], [10, 1.5]], "#d50000", 2); /* bibir */
-  bulat(13, 0, 2, 2, "#cfd8dc", "#455a64"); /* wisel */
 }
 function drawTAtas(s, p) {
   if (s && (T.ri == 3 || T.ri == 11))
@@ -1259,11 +1192,8 @@ function drawActors() {
 /* pencahayaan, warna amaran dan skrin gelap */
 function drawLighting() {
   // pencahayaan
-  const g = X.createRadialGradient(pl.x, pl.y, 160, pl.x, pl.y, 560);
-  g.addColorStop(0, "rgba(5,5,30,0)");
-  g.addColorStop(1, "rgba(20,10,60,.3)");
-  X.fillStyle = g;
-  X.fillRect(0, 0, W, H);
+  /* LOWQ (game mula perlahan): lapisan satu skrin penuh dilangkau, ia paling berat */
+  if (!window.LOWQ) X.drawImage(CHY("pemain", W / 2, H / 2, W / 4, H / 4, 40, 140, "rgba(5,5,30,0)", "rgba(20,10,60,.3)"), pl.x - W, pl.y - H, W * 2, H * 2);
   if (T.st == "kejar") {
     X.fillStyle = `rgba(255,0,0,${(esc ? 0.2 : 0.1) + 0.08 * Math.sin(fx * 11)})`;
     X.fillRect(0, 0, W, H);
@@ -1606,8 +1536,8 @@ function frame(t) {
                   ? "   🏆 BABAK 9 tamat — 🔓 Babak 10: Majlis Anugerah dibuka!"
                   : lv == 60
                     ? OK(61)
-                      ? "   🏆 BABAK 10 tamat — 🔓 LEVEL BONUS 51 dibuka!"
-                      : "   🏆 BABAK 10 tamat — Tamatkan Level Rahsia 1998 untuk buka Bonus 51!"
+                      ? "   🏆 BABAK 10 tamat — 🔓 LEVEL BONUS 56 dibuka!"
+                      : "   🏆 BABAK 10 tamat — Tamatkan Level Rahsia 1998 untuk buka Bonus 56!"
                     : !LAST()
                       ? "   🔓 " + LN(window.RHN ? RHN(lv) : lv + 1) + " dibuka!"
                       : XM()
