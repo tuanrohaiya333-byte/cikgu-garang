@@ -105,6 +105,99 @@
     for (const k of HAT) if (shOn(k)) return k;
     return null;
   }
+  function cape(mv) {
+    const s = Math.sin(fx * 9) * 2.2 * (mv ? 1 : 0.4);
+    X.fillStyle = "#d32f2f";
+    X.strokeStyle = "#8e0000";
+    X.lineWidth = 1;
+    X.beginPath();
+    X.moveTo(-5, -8);
+    X.quadraticCurveTo(-16, -11 + s, -24, -9 + s);
+    X.quadraticCurveTo(-20, 0, -24, 9 - s);
+    X.quadraticCurveTo(-16, 11 - s, -5, 8);
+    X.closePath();
+    X.fill();
+    X.stroke();
+    X.fillStyle = "rgba(255,255,255,.18)";
+    X.beginPath();
+    X.moveTo(-6, -4);
+    X.quadraticCurveTo(-14, -5 + s, -20, -3);
+    X.lineTo(-6, 0);
+    X.fill();
+  }
+  function atas() {
+    const k = onHead();
+    if (k) hat[k]();
+    if (shOn("x")) {
+      E(5.2, -3, 2.3, 3, "#0b0b0b");
+      E(5.2, 3, 2.3, 3, "#0b0b0b");
+      X.fillStyle = "#0b0b0b";
+      X.fillRect(4.6, -1, 1.2, 2);
+      X.fillStyle = "rgba(255,255,255,.55)";
+      X.fillRect(4.2, -4.4, 1, 1.4);
+      X.fillRect(4.2, 1.6, 1, 1.4);
+    }
+  }
+  /* untuk level khas yang melukis di kanvas sendiri: pemain beranimasi + kostum (skala 1.6 seperti sprite lama) */
+  window.RH_pl = function (Y, px, py, dir) {
+    const old = X,
+      ox = pl.x,
+      oy = pl.y;
+    try {
+      pl.x = px; /* supaya animasi langkah nampak pergerakan */
+      pl.y = py;
+      X = Y;
+      Y.save();
+      if (shOn("o")) {
+        if (!tr2.length || Math.hypot(px - tr2[tr2.length - 1].x, py - tr2[tr2.length - 1].y) > 6) {
+          tr2.push({ x: px, y: py, f: pl.fl });
+          if (tr2.length > 18) tr2.shift();
+        }
+        tr2.forEach((q, i) => {
+          Y.globalAlpha = ((i + 1) / tr2.length) * 0.75;
+          C(q.x, q.y + 3, 4.5 + (i / tr2.length) * 2, "hsl(" + (((i * 28 + fx * 60) % 360) | 0) + ",90%,60%)");
+        });
+        Y.globalAlpha = 1;
+      }
+      Y.translate(px, py);
+      Y.rotate(dir);
+      Y.scale(1.6, 1.6);
+      if (shOn("e")) cape(true);
+      tpPlBody();
+      atas();
+    } finally {
+      Y.restore();
+      X = old;
+      pl.x = ox;
+      pl.y = oy;
+    }
+  };
+  /* Cikgu beranimasi di kanvas level khas (skala 1.6 seperti sprite lama) */
+  window.RH_cikgu = function (Y, x, y, a) {
+    const old = X,
+      ox = T.x,
+      oy = T.y,
+      oa = T.a;
+    try {
+      X = Y;
+      Y.save();
+      T.x = 0;
+      T.y = 0;
+      T.a = a;
+      Y.translate(x, y);
+      Y.scale(1.6, 1.6);
+      T.x = x;
+      T.y = y;
+      Y.translate(-x, -y);
+      drawT();
+    } finally {
+      Y.restore();
+      X = old;
+      T.x = ox;
+      T.y = oy;
+      T.a = oa;
+    }
+  };
   let tr2 = [],
     lx = 0,
     ly = 0;
@@ -131,25 +224,7 @@
         X.save();
         X.translate(pl.x, pl.y);
         X.rotate(pl.dir || 0);
-        const mv = Math.hypot(pl.x - lx, pl.y - ly) > 0.5 || 0,
-          s = Math.sin(fx * 9) * 2.2 * (mv ? 1 : 0.4);
-        X.fillStyle = "#d32f2f";
-        X.strokeStyle = "#8e0000";
-        X.lineWidth = 1;
-        X.beginPath();
-        X.moveTo(-5, -8);
-        X.quadraticCurveTo(-16, -11 + s, -24, -9 + s);
-        X.quadraticCurveTo(-20, 0, -24, 9 - s);
-        X.quadraticCurveTo(-16, 11 - s, -5, 8);
-        X.closePath();
-        X.fill();
-        X.stroke();
-        X.fillStyle = "rgba(255,255,255,.18)";
-        X.beginPath();
-        X.moveTo(-6, -4);
-        X.quadraticCurveTo(-14, -5 + s, -20, -3);
-        X.lineTo(-6, 0);
-        X.fill();
+        cape(Math.hypot(pl.x - lx, pl.y - ly) > 0.5);
         X.restore();
       }
     } catch (e) {
@@ -160,9 +235,7 @@
     const r = _dp.apply(this, arguments);
     try {
       if (ok) {
-        const k = onHead(),
-          gl = shOn("x");
-        if (k || gl) {
+        if (onHead() || shOn("x")) {
           if (typeof RSP != "undefined" && RSP) {
             X.restore();
             RSP = 0;
@@ -170,16 +243,7 @@
           X.save();
           X.translate(pl.x, pl.y);
           X.rotate(pl.dir || 0);
-          if (k) hat[k]();
-          if (gl) {
-            X.fillStyle = "#0b0b0b";
-            E(5.2, -3, 2.3, 3, "#0b0b0b");
-            E(5.2, 3, 2.3, 3, "#0b0b0b");
-            X.fillRect(4.6, -1, 1.2, 2);
-            X.fillStyle = "rgba(255,255,255,.55)";
-            X.fillRect(4.2, -4.4, 1, 1.4);
-            X.fillRect(4.2, 1.6, 1, 1.4);
-          }
+          atas();
           X.restore();
         }
       }
