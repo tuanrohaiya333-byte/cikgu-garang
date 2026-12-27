@@ -300,7 +300,6 @@ const DQP = [...Array(35).keys(), 41, 42, 43, 44, 45, 46, 47, 48, 49, 50],
 let DQ = { d: 0, done: [0, 0, 0, 0, 0], b: 0 },
   DQC = [],
   dqRun = null,
-  dqBak = null,
   dqMsg = "";
 const dqKey = () => {
   const t = new Date();
@@ -361,20 +360,13 @@ function dqStart(i) {
     return;
   }
   ia();
-  dqBak = Object.assign({}, MUT);
+  /* Cabaran Harian tidak lagi menghidupkan mod: ikut pilihan pemain sendiri */
   const c = DQC[i];
-  MUT.d = c.m[0];
-  MUT.t = c.m[1];
-  MUT.n = c.m[2];
   dqRun = { i };
   dqMsg = "";
   startLevel(c.lv);
 }
 function dqEnd() {
-  if (dqBak) {
-    Object.assign(MUT, dqBak);
-    dqBak = null;
-  }
   dqRun = null;
 }
 const dqCD = () => {
@@ -444,22 +436,11 @@ function dqM() {
     txt(LN(c.lv), x + 85, y + 118, 15);
     const nm = tr(String(L.n || ""));
     txt(nm.length > 20 ? nm.slice(0, 19) + "…" : nm, x + 85, y + 138, 12, "#b0bec5", "center", "normal");
-    const mt = (c.m[0] ? "🔦" : "") + (c.m[1] ? "⚡" : "") + (c.m[2] ? "💀" : "");
-    txt(mt || "Biasa", x + 85, y + 176, mt ? 24 : 14, "#ff8a65", "center", "normal");
     txt("Ganjaran: " + DQR[i] + " 🪙", x + 85, y + 210, 16, "#fff176");
     rr(x + 15, y + 232, 140, 42, d ? "#2e7d32" : "#e65100");
     txt(d ? "✅ Siap" : "▶ Main (" + (i + 1) + ")", x + 85, y + 259, 16);
   });
   txt("🎁 Siapkan kesemua 5 untuk bonus +" + DQALL + " 🪙!", W / 2, 502, 17, "#ffe082");
-  txt(
-    "🔦 Gelap   ⚡ Cikgu Turbo   💀 Tanpa Kesilapan   •   🪙 bonus boleh dibelanja di Kedai",
-    W / 2,
-    534,
-    13,
-    "#b0bec5",
-    "center",
-    "normal",
-  );
   rr(40, 40, 130, 40, "#455a64");
   txt("⬅ Menu", 105, 66, 16);
 }
