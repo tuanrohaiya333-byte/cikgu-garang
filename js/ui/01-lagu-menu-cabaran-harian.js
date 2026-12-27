@@ -105,11 +105,7 @@ function bgFxOld() {
     X.fill();
   }
   X.globalAlpha = 1;
-  const v = X.createRadialGradient(W / 2, H / 2, H * 0.4, W / 2, H / 2, H * 0.95);
-  v.addColorStop(0, "rgba(0,0,0,0)");
-  v.addColorStop(1, "rgba(10,0,40,.32)");
-  X.fillStyle = v;
-  X.fillRect(0, 0, W, H);
+  X.drawImage(CHY_V("menu1", H * 0.4, H * 0.95, "rgba(0,0,0,0)", "rgba(10,0,40,.32)"), 0, 0, W, H);
 }
 function bgFx() {
   const t = performance.now() / 1000,
@@ -175,11 +171,7 @@ function bgFx() {
     X.restore();
   }
   X.globalAlpha = 1;
-  const v = X.createRadialGradient(W / 2, H / 2, H * 0.4, W / 2, H / 2, H * 0.95);
-  v.addColorStop(0, "rgba(0,0,0,0)");
-  v.addColorStop(1, "rgba(8,0,30,.45)");
-  X.fillStyle = v;
-  X.fillRect(0, 0, W, H);
+  X.drawImage(CHY_V("menu2", H * 0.4, H * 0.95, "rgba(0,0,0,0)", "rgba(8,0,30,.45)"), 0, 0, W, H);
 }
 const _hud = hud;
 hud = function () {

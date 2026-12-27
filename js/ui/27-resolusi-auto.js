@@ -76,3 +76,20 @@
   requestAnimationFrame(tick);
   window.RES_set = apply; /* untuk ujian */
 })();
+
+(() => {
+  /* auto skrin penuh + landskap (telefon/tablet) */
+  const penuh = () => {
+    if (!matchMedia("(pointer:coarse)").matches || document.fullscreenElement || document.webkitFullscreenElement)
+      return;
+    const d = document.documentElement;
+    const minta = d.requestFullscreen || d.webkitRequestFullscreen;
+    if (!minta) return;
+    try {
+      Promise.resolve(minta.call(d, { navigationUI: "hide" }))
+        .then(() => screen.orientation.lock("landscape"))
+        .catch(() => {});
+    } catch (e) {}
+  };
+  ["touchend", "click"].forEach((n) => addEventListener(n, penuh, true));
+})();

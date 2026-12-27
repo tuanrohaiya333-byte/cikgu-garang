@@ -8,13 +8,7 @@
       X.restore();
       return asal.apply(this, arguments);
     }
-    const G = X.createRadialGradient(pl.x, pl.y, 4, pl.x, pl.y, 46);
-    G.addColorStop(0, "rgba(255,236,150,.45)");
-    G.addColorStop(1, "rgba(255,236,150,0)");
-    X.fillStyle = G;
-    X.beginPath();
-    X.arc(pl.x, pl.y, 46, 0, 7);
-    X.fill();
+    X.drawImage(CHY("glow", 92, 92, 46, 46, 4, 46, "rgba(255,236,150,.45)", "rgba(255,236,150,0)"), pl.x - 46, pl.y - 46);
     if (!window.LOWQ)
       /* 22 bintang kelip: satu laluan & satu fill setiap warna (dulu 22 fill) */
       ["#fff59d", "#80d8ff", "#ff80ab"].forEach((col, c) => {
