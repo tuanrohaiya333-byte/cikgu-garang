@@ -2,6 +2,11 @@
 (() => {
   let hadRun = false;
   const senyap = () => {
+    /* jeda game sekali */
+    try {
+      if (st == "play") st = "pause";
+      K = {};
+    } catch (e) {}
     try {
       if (window.speechSynthesis) speechSynthesis.cancel();
     } catch (e) {}
@@ -27,4 +32,10 @@
   addEventListener("pageshow", sambung);
   document.addEventListener("freeze", senyap);
   document.addEventListener("resume", sambung);
+  addEventListener("blur", () => {
+    if (!document.hasFocus()) senyap();
+  });
+  addEventListener("focus", () => {
+    if (!document.hidden) sambung();
+  });
 })();
