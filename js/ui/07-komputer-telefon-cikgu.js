@@ -727,12 +727,16 @@
   if (on) buka();
   /* auto skrin penuh + landskap (telefon/tablet) */
   const penuh = () => {
-    if (!matchMedia("(pointer:coarse)").matches || document.fullscreenElement) return;
+    if (!matchMedia("(pointer:coarse)").matches || document.fullscreenElement || document.webkitFullscreenElement)
+      return;
     const d = document.documentElement;
-    if (!d.requestFullscreen) return;
-    d.requestFullscreen({ navigationUI: "hide" })
-      .then(() => screen.orientation.lock("landscape"))
-      .catch(() => {});
+    const minta = d.requestFullscreen || d.webkitRequestFullscreen;
+    if (!minta) return;
+    try {
+      Promise.resolve(minta.call(d, { navigationUI: "hide" }))
+        .then(() => screen.orientation.lock("landscape"))
+        .catch(() => {});
+    } catch (e) {}
   };
   ["touchend", "click"].forEach((n) => addEventListener(n, penuh, true));
 })();
