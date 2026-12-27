@@ -179,6 +179,7 @@ try {
     "Titik warna-warni mengekori langkah awak. Hiasan sahaja.": "Colourful dots follow your steps. Cosmetic only.",
     "Dapat +25 coins tambahan setiap kali menang.": "Get +25 extra coins every time you win.",
     "🛒 Topi dan mahkota kini dilukis betul-betul di atas kepala dan berputar mengikut arah awak. Kedai ada 7 item baharu: Topi Koboi, Beanie, Topi Penyihir, Cermin Mata Gelap, Jubah Wira, Jejak Pelangi dan Dompet Emas.": "🛒 Hats and the crown are now drawn right on your head and turn with you. The Shop has 7 new items: Cowboy Hat, Beanie, Wizard Hat, Sunglasses, Hero Cape, Rainbow Trail and Golden Wallet.",
+    "🖥️ Resolusi auto: game turunkan resolusi sendiri bila lag dan naikkan semula bila lancar.": "🖥️ Auto resolution: the game lowers its own resolution when it lags and raises it again when smooth.",
     /* v23.9 Apa Baru */
     "Apa Baru dalam v23.9": "What's New in v23.9",
     "🆕 Apa Baru dalam v23.9": "🆕 What's New in v23.9",
