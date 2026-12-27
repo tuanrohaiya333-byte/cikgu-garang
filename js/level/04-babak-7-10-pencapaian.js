@@ -1601,7 +1601,7 @@ try {
   tlApply();
 } catch (e) {}
 
-/* ===== V19: BABAK 9 (L41-45), BABAK 10 (L46-50) & LEVEL BONUS 51 — GRAND FINALE ===== */
+/* ===== V19: BABAK 9 (L41-45), BABAK 10 (L46-50) & LEVEL BONUS 56 — GRAND FINALE ===== */
 Object.assign(LOVE8, {
   "51": "AWWW COMELNYA GAMBAR BADUT NI! 🤡💖",
   "52": "AIYOO SIREN COMEL NI KEJUTKAN CIKGU! ⏰💕",
@@ -2225,7 +2225,7 @@ pranks[61] = T0("Loket Cahaya Persahabatan", "💎", {
     ...B10B,
     tx: 500,
     ty: 165,
-    no: "Bonus: Level 51",
+    no: "Bonus: Level 56",
     n: "Sumpahan Rotan 1998 Terlerai!",
     p: 61,
     ic: "💎",
@@ -2246,7 +2246,7 @@ pranks[61] = T0("Loket Cahaya Persahabatan", "💎", {
     ],
   };
 }
-ACH.push(["true", "👑", "LEGENDA SEJATI", "100% TAMAT — Tamatkan Level Bonus 51: Sumpahan Rotan 1998 Terlerai"]);
+ACH.push(["true", "👑", "LEGENDA SEJATI", "100% TAMAT — Tamatkan Level Bonus 56: Sumpahan Rotan 1998 Terlerai"]);
 const b9Sfx = (i) => {
   if (i == 51) {
     for (let k = 0; k < 3; k++) setTimeout(() => tone(200, 0.08, "square", 0.25, 90), k * 160);

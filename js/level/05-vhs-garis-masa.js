@@ -3132,12 +3132,8 @@ setClick = function (x, y) {
     X.setTransform(1, 0, 0, 1, 0, 0);
     X.globalAlpha = 1;
     X.globalCompositeOperation = "source-over";
-    const al = !!ALT,
-      g = X.createRadialGradient(W / 2, H / 2, H * 0.36, W / 2, H / 2, H * 0.92);
-    g.addColorStop(0, al ? "rgba(255,240,248,0)" : "rgba(0,0,0,0)");
-    g.addColorStop(1, al ? "rgba(255,150,190,.38)" : "rgba(6,4,22,.5)");
-    X.fillStyle = g;
-    X.fillRect(0, 0, W, H);
+    const al = !!ALT;
+    if (!window.LOWQ) X.drawImage(CHY_V(al ? "vigA" : "vig", H * 0.36, H * 0.92, al ? "rgba(255,240,248,0)" : "rgba(0,0,0,0)", al ? "rgba(255,150,190,.38)" : "rgba(6,4,22,.5)"), 0, 0, W, H);
     if (al) {
       const n = performance.now() / 1000,
         dt = Math.min(0.05, n - (PT.l || n));
@@ -3167,13 +3163,11 @@ setClick = function (x, y) {
       });
       X.globalAlpha = 1;
     }
-    if (T && (T.st == "kejar" || T.st == "chase")) {
-      const p = 0.5 + 0.5 * Math.sin(performance.now() / 130),
-        r = X.createRadialGradient(W / 2, H / 2, H * 0.4, W / 2, H / 2, H * 0.95);
-      r.addColorStop(0, "rgba(255,0,0,0)");
-      r.addColorStop(1, "rgba(255,40,40," + (0.16 + 0.2 * p).toFixed(3) + ")");
-      X.fillStyle = r;
-      X.fillRect(0, 0, W, H);
+    if (!window.LOWQ && T && (T.st == "kejar" || T.st == "chase")) {
+      /* cahaya merah berdenyut: satu gambar, hanya kelegapannya berubah */
+      X.globalAlpha = 0.16 + 0.2 * (0.5 + 0.5 * Math.sin(performance.now() / 130));
+      X.drawImage(CHY_V("kejar", H * 0.4, H * 0.95, "rgba(255,0,0,0)", "rgba(255,40,40,1)"), 0, 0, W, H);
+      X.globalAlpha = 1;
     }
     X.restore();
   };
