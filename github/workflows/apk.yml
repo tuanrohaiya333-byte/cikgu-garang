@@ -1,0 +1,88 @@
+name: Bina APK
+
+# Tekan tab "Actions" > "Bina APK" > "Run workflow".
+# Hasil: APK bertandatangan dalam "Artifacts" di bawah larian tersebut.
+on:
+  workflow_dispatch:
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Semak kunci
+        env:
+          P: ${{ secrets.KUNCI_KATALALUAN }}
+        run: |
+          if [ -z "$P" ]; then echo "Secret KUNCI_KATALALUAN belum dibuat!"; exit 1; fi
+          if [ ! -f kunci/kunci.jks.enc ]; then echo "Kunci belum dijana. Jalankan 'Jana kunci' dulu."; exit 1; fi
+
+      - name: Sediakan folder www (fail game sahaja)
+        run: |
+          mkdir www
+          rsync -a --exclude='.git' --exclude='.github' --exclude='www' --exclude='android' \
+            --exclude='node_modules' --exclude='server.js' --exclude='package*.json' \
+            --exclude='capacitor.config.json' --exclude='kunci' ./ www/
+
+      - name: Pasang Capacitor
+        run: |
+          npm init -y
+          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
+
+      - name: Tetapan app
+        run: |
+          cat > capacitor.config.json <<'EOF'
+          {
+            "appId": "com.prankcikgugarang.game",
+            "appName": "Prank Cikgu Garang",
+            "webDir": "www",
+            "android": { "allowMixedContent": false }
+          }
+          EOF
+
+      - name: Tambah platform Android
+        run: npx cap add android
+
+      - name: Landskap, skrin penuh dan nombor versi
+        run: |
+          M=android/app/src/main/AndroidManifest.xml
+          sed -i 's#<activity#<activity android:screenOrientation="sensorLandscape"#' "$M"
+          S=android/app/src/main/res/values/styles.xml
+          sed -i 's#<item name="android:background">@null</item>#<item name="android:background">@null</item><item name="android:windowFullscreen">true</item><item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>#' "$S"
+          # versionCode mesti naik setiap binaan supaya boleh kemas kini atas app lama
+          sed -i "s#versionCode 1#versionCode ${{ github.run_number }}#" android/app/build.gradle
+
+      - name: Salin fail ke Android
+        run: npx cap sync android
+
+      - name: Bina APK release (belum ditandatangan)
+        working-directory: android
+        run: ./gradlew assembleRelease --no-daemon
+
+      - name: Tandatangan
+        env:
+          P: ${{ secrets.KUNCI_KATALALUAN }}
+        run: |
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in kunci/kunci.jks.enc -out /tmp/kunci.jks -pass env:P
+          BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
+          IN=$(ls android/app/build/outputs/apk/release/*.apk | head -1)
+          $BT/zipalign -p -f 4 "$IN" /tmp/sejajar.apk
+          $BT/apksigner sign --ks /tmp/kunci.jks --ks-key-alias pcg \
+            --ks-pass env:P --key-pass env:P --out Prank-Cikgu-Garang.apk /tmp/sejajar.apk
+          $BT/apksigner verify --print-certs Prank-Cikgu-Garang.apk
+          rm /tmp/kunci.jks
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Prank-Cikgu-Garang-APK
+          path: Prank-Cikgu-Garang.apk
