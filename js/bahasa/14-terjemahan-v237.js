@@ -180,6 +180,20 @@ try {
     "Dapat +25 coins tambahan setiap kali menang.": "Get +25 extra coins every time you win.",
     "🛒 Topi dan mahkota kini dilukis betul-betul di atas kepala dan berputar mengikut arah awak. Kedai ada 7 item baharu: Topi Koboi, Beanie, Topi Penyihir, Cermin Mata Gelap, Jubah Wira, Jejak Pelangi dan Dompet Emas.": "🛒 Hats and the crown are now drawn right on your head and turn with you. The Shop has 7 new items: Cowboy Hat, Beanie, Wizard Hat, Sunglasses, Hero Cape, Rainbow Trail and Golden Wallet.",
     "🖥️ Resolusi auto: game turunkan resolusi sendiri bila lag dan naikkan semula bila lancar.": "🖥️ Auto resolution: the game lowers its own resolution when it lags and raises it again when smooth.",
+    "Catatan Cikgu:\n\"Sebenarnya saya garang sebab saya sayang budak-budak tu.\nJangan bagitahu sesiapa.\"\n\nPulangkan saya dari Tong Sampah, ya?":
+      "Teacher's Note:\n\"I'm actually strict because I care about those kids.\nDon't tell anyone.\"\n\nPlease bring me back from the Recycle Bin, okay?",
+    "LOG RAHSIA PRANKSTER\n\nYes!! Cikgu Salmah keluar pergi kantin dan lupa kunci komputer dia.\n\nRupanya dia simpan game pasal SAYA kenakan dia! Saya nak main dulu (PrankCikgu.exe).\n\nFolder \"characters\" tu... kalau saya padam dia dari game, agak-agak apa jadi?\n\nKena siap sebelum loceng bunyi.":
+      "PRANKSTER'S SECRET LOG\n\nYes!! Teacher Salmah went to the canteen and forgot to lock her computer.\n\nTurns out she keeps a game about ME pranking her! I want to play it first (PrankCikgu.exe).\n\nThat \"characters\" folder... if I delete her from the game, what do you think would happen?\n\nHave to finish before the bell rings.",
+    "NAMA: Cikgu Salmah\nSTATUS: membebel\nKELEMAHAN: sos cili, gam, sabun\nNOTA: \"Saya nampak awak buka fail ni.\"":
+      "NAME: Teacher Salmah\nSTATUS: nagging\nWEAKNESSES: chili sauce, glue, soap\nNOTE: \"I saw you open this file.\"",
+    /* v24.0 Apa Baru */
+    "Apa Baru dalam v24.0": "What's New in v24.0",
+    "🆕 Apa Baru dalam v24.0": "🆕 What's New in v24.0",
+    "🆕 Apa Baru? (v24.0)": "🆕 What's New? (v24.0)",
+    "VERSI 24.0 • 🎄 Krismas • 🏆 Pencapaian • ♾️ Endless • 🛠️ Editor": "VERSION 24.0 • 🎄 Christmas • 🏆 Achievements • ♾️ Endless • 🛠️ Editor",
+    "Prank Cikgu Garang! v24.0 - Babak Khas": "Prank the Strict Teacher! v24.0 - Special Chapter",
+    "🎆 Event Tahun Baru 2027 (26 Dis – 7 Jan): bunga api dan kiraan detik di menu, serta misi Azam 2027 — menang 3 level untuk 200 🪙 dan pencapaian baharu.": "🎆 New Year 2027 event (26 Dec – 7 Jan): fireworks and a countdown on the menu, plus the 2027 Resolution mission — win 3 levels for 200 🪙 and a new achievement.",
+    "⚡ Babak Khas lebih ringan di Chromebook dan peranti lemah.": "⚡ Special Chapter runs lighter on Chromebooks and weak devices.",
     /* v23.9 Apa Baru */
     "Apa Baru dalam v23.9": "What's New in v23.9",
     "🆕 Apa Baru dalam v23.9": "🆕 What's New in v23.9",
