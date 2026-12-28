@@ -1,0 +1,42 @@
+name: Jana kunci (SEKALI SAHAJA)
+
+# Jalankan SEKALI sahaja. Ia mencipta kunci tandatangan, menyulitkannya dengan
+# katalaluan dalam secret KUNCI_KATALALUAN, dan simpan dalam repo (kunci/kunci.jks.enc).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  kunci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Semak
+        env:
+          P: ${{ secrets.KUNCI_KATALALUAN }}
+        run: |
+          if [ -z "$P" ]; then echo "Secret KUNCI_KATALALUAN belum dibuat!"; exit 1; fi
+          if [ ${#P} -lt 12 ]; then echo "Katalaluan terlalu pendek (minimum 12 aksara)"; exit 1; fi
+          if [ -f kunci/kunci.jks.enc ]; then echo "Kunci sudah wujud. JANGAN jana semula (app lama tak boleh dikemas kini)."; exit 1; fi
+
+      - name: Jana dan sulitkan kunci
+        env:
+          P: ${{ secrets.KUNCI_KATALALUAN }}
+        run: |
+          keytool -genkeypair -keystore kunci.jks -alias pcg -keyalg RSA -keysize 2048 \
+            -validity 10000 -storepass "$P" -keypass "$P" \
+            -dname "CN=Prank Cikgu Garang, O=PCG, C=MY"
+          mkdir -p kunci
+          openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -in kunci.jks -out kunci/kunci.jks.enc -pass env:P
+          rm kunci.jks
+
+      - name: Simpan dalam repo
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add kunci/kunci.jks.enc
+          git commit -m "Tambah kunci tandatangan (disulitkan)"
+          git push
