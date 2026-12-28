@@ -1,13 +1,32 @@
 /* ===== v22.2: CACHE LAPISAN STATIK RUMAH (kurangkan frame drop; Babak Khas sahaja) =====
    Lantai, perabot, tangga & papan nama bilik dilukis sekali ke kanvas luar skrin; setiap frame hanya ditampal. */
 (() => {
-  const S = 1.8,
+  /* v24.0: peranti lemah (Chromebook / resolusi auto turun) guna cache 1:1 supaya tampalan tak perlu dikecilkan (jauh lebih ringan);
+     peranti biasa kekal 1.8x (lebih licin). Dinding hanya ditampal di kawasan yang ada dinding. */
+  const lemahK = () => {
+    try {
+      return localStorage.getItem("pcg_cb") == "1" || /CrOS/.test(navigator.userAgent) || (window.RES_K && window.RES_K < 1);
+    } catch (e) {
+      return false;
+    }
+  };
+  let S = lemahK() ? 1 : 1.8,
     CW = Math.ceil(W * S),
-    CH = Math.ceil(H * S);
+    CH = Math.ceil(H * S),
+    wr = [];
   let fl = null,
     wl = null,
     sg = null,
     lg = null;
+  const setS = () => {
+    const n = lemahK() ? 1 : 1.8;
+    if (n === S) return false;
+    S = n;
+    CW = Math.ceil(W * S);
+    CH = Math.ceil(H * S);
+    fl = wl = sg = null;
+    return true;
+  };
   function paintFloor() {
     rr(-20, -20, W + 40, H + 40, pl.fl ? "#39424f" : "#4e9a4a");
     if (!pl.fl) {
@@ -103,6 +122,7 @@
     return c;
   };
   function same() {
+    setS();
     const A = FLN[BKI].F;
     if (!fl || !sg || lg !== LANG || sg.length != A.length * 5) return false;
     for (let i = 0, k = 0; i < A.length; i++, k += 5) {
@@ -141,6 +161,30 @@
     ws.forEach((a) => w.fillRect(a.x + 3, a.y + 3, a.w, a.h));
     w.fillStyle = "#f4efe6";
     ws.forEach((a) => w.fillRect(a.x, a.y, a.w, a.h));
+    /* kawasan dinding: grid 25px, gabung sel bersebelahan jadi jalur (tak bertindih supaya bayang tak berganda) */
+    const G = 25,
+      gw = Math.ceil(W / G),
+      gh = Math.ceil(H / G),
+      m = new Uint8Array(gw * gh);
+    ws.forEach((a) => {
+      const x0 = Math.max(0, Math.floor((a.x - 2) / G)),
+        x1 = Math.min(gw - 1, Math.floor((a.x + a.w + 6) / G)),
+        y0 = Math.max(0, Math.floor((a.y - 2) / G)),
+        y1 = Math.min(gh - 1, Math.floor((a.y + a.h + 6) / G));
+      for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) m[y * gw + x] = 1;
+    });
+    wr = [];
+    for (let y = 0; y < gh; y++)
+      for (let x = 0; x < gw; ) {
+        if (!m[y * gw + x]) {
+          x++;
+          continue;
+        }
+        let e = x;
+        while (e < gw && m[y * gw + e]) e++;
+        wr.push([x * G, y * G, Math.min(W, e * G) - x * G, Math.min(H, (y + 1) * G) - y * G]);
+        x = e;
+      }
   }
   window.RHc = {
     on() {
@@ -152,7 +196,10 @@
       X.drawImage(fl, 0, 0, CW, CH, 0, 0, W, H);
     },
     blitW() {
-      X.drawImage(wl, 0, 0, CW, CH, 0, 0, W, H);
+      for (let i = 0; i < wr.length; i++) {
+        const r = wr[i];
+        X.drawImage(wl, r[0] * S, r[1] * S, r[2] * S, r[3] * S, r[0], r[1], r[2], r[3]);
+      }
     },
     valid: same,
     build,

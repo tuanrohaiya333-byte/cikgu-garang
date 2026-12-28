@@ -2,17 +2,11 @@
 (() => {
   /* Edit senarai ini bila ada kemas kini baru. Naikkan "ver" supaya popup muncul sekali lagi. */
   const WN = {
-    ver: "23.9",
-    tajuk: "Apa Baru dalam v23.9",
+    ver: "24.0",
+    tajuk: "Apa Baru dalam v24.0",
     item: [
-      "🎨 Semua emoji (kecuali dalam perbualan) kini lukisan kami sendiri.",
-      "👣 Animasi baru: langkah kaki, hayunan tangan, debu semasa lari, kesan marah dan pening.",
-      "👖 Cikgu Salmah kini berseluar ungu gelap; watak lain pun dirapikan.",
-      "⚡ Mod peranti lemah: lebih banyak kesan dikurangkan untuk kurangkan lag.",
-      "🌐 Lebih banyak teks Melayu yang tertinggal kini diterjemah dalam mod English.",
-      "👑 Skrin tamat dan kredit dikemas kini.",
-      "🖥️ Resolusi auto: game turunkan resolusi sendiri bila lag dan naikkan semula bila lancar.",
-      "🛒 Topi dan mahkota kini dilukis betul-betul di atas kepala dan berputar mengikut arah awak. Kedai ada 7 item baharu: Topi Koboi, Beanie, Topi Penyihir, Cermin Mata Gelap, Jubah Wira, Jejak Pelangi dan Dompet Emas.",
+      "🎆 Event Tahun Baru 2027 (26 Dis – 7 Jan): bunga api dan kiraan detik di menu, serta misi Azam 2027 — menang 3 level untuk 200 🪙 dan pencapaian baharu.",
+      "⚡ Babak Khas lebih ringan di Chromebook dan peranti lemah.",
     ],
   };
   window.WN_open = () => wn;
