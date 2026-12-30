@@ -85,6 +85,7 @@
       e.stopImmediatePropagation();
       try {
         localStorage.setItem("pcg_cb", on ? "0" : "1");
+        localStorage.removeItem("pcg_cb_auto");
         location.reload();
       } catch (er) {}
     },

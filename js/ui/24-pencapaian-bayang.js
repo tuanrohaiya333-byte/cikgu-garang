@@ -60,14 +60,14 @@
     _rw.apply(this, arguments);
     try {
       if (dipakai) unlock("shfol");
-      if (localStorage.getItem("pcg_cb") == "1") unlock("cbmod");
+      if (localStorage.getItem("pcg_cb") == "1" && localStorage.getItem("pcg_cb_auto") != "1") unlock("cbmod");
     } catch (e) {}
   };
   const _as = achSync;
   achSync = function () {
     _as.apply(this, arguments);
     try {
-      if (localStorage.getItem("pcg_cb") == "1") unlock("cbmod");
+      if (localStorage.getItem("pcg_cb") == "1" && localStorage.getItem("pcg_cb_auto") != "1") unlock("cbmod");
     } catch (e) {}
   };
 })();
