@@ -1,4 +1,4 @@
-const CACHE = 'cikgu-garang-v133';
+const CACHE = 'cikgu-garang-v135';
 // Wajib ada supaya game boleh dimainkan luar talian.
 const CORE = [
   './',
@@ -25,6 +25,7 @@ const CORE = [
   './js/bahasa/12-terjemahan-pencapaian.js',
   './js/bahasa/13-terjemahan-akhir.js',
   './js/bahasa/14-terjemahan-v237.js',
+  './js/bahasa/16-tr-awalan.js',
   './js/bunyi/01-lagu-khas.js',
   './js/bunyi/02-senyap-chapter-remix.js',
   './js/bunyi/03-enjin-lagu-remix.js',
@@ -103,7 +104,7 @@ const CORE = [
   './js/level/10-level-huru-hara.js',
 ];
 // Tambahan: kalau satu fail tiada (404), pemasangan SW tidak gagal.
-const EXTRA = ['./sehari.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
+const EXTRA = ['./sehari.html', './js/bahasa/15-sehari-en.js', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil((async () => {
