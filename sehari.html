@@ -1474,15 +1474,20 @@ else if(st=='mini'&&MGm){const m=MGm,k=m.k;
 X.restore()}})();
 </script><style>
 #bkm{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 6px);transform:translateX(-50%);z-index:50;display:none;padding:7px 16px;border-radius:20px;border:2px solid #fff8;background:rgba(194,24,91,.88);color:#fff;font:800 13px system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#bkl{position:fixed;right:calc(50% + 78px);top:calc(env(safe-area-inset-top,0px) + 6px);z-index:50;display:none;padding:7px 12px;border-radius:20px;border:2px solid #fff8;background:rgba(21,101,192,.9);color:#fff;font:800 13px system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #bkm:active{background:#ffd54f;color:#201400}
 </style>
-<button id="bkm" type="button">⬅ MENU UTAMA</button>
+<button id="bkm" type="button">⬅ MENU UTAMA</button><button id="bkl" type="button">BM</button>
 <script>
 /* Butang balik ke menu utama (Prank Cikgu Garang) - hanya muncul di menu game ini */
 (function(){const b=document.getElementById('bkm'),go=()=>{location.href='index.html'};
 b.addEventListener('pointerdown',e=>e.stopPropagation());
 b.addEventListener('click',e=>{e.stopPropagation();go()});
 addEventListener('keydown',e=>{if(st=='menu'&&(e.key=='Escape'||e.key=='Backspace')){e.stopImmediatePropagation();go()}},true);
-setInterval(()=>{b.style.display=(typeof st!=='undefined'&&st=='menu')?'block':'none'},150)})();
+const en=!!window.SHL;b.textContent=en?'⬅ MAIN MENU':'⬅ MENU UTAMA';
+const lb=document.getElementById('bkl');lb.textContent=en?'BM':'EN';lb.title=en?'Tukar ke Bahasa Melayu':'Switch to English';
+lb.addEventListener('pointerdown',e=>e.stopPropagation());
+lb.addEventListener('click',e=>{e.stopPropagation();try{localStorage.setItem('pcg_lang',en?'ms':'en')}catch(_){}location.reload()});
+setInterval(()=>{const v=(typeof st!=='undefined'&&st=='menu')?'block':'none';b.style.display=v;lb.style.display=v},150)})();
 </script>
 </body></html>
