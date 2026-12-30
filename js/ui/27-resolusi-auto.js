@@ -30,8 +30,24 @@
   function apply(i) {
     si = i;
     K = STEPS[i];
+    /* v24.1: menukar saiz kanvas mengosongkannya (skrin hitam sekejap bila game sedang lag) -> salin gambar lama ke kanvas baru */
+    let snap = null;
+    try {
+      snap = document.createElement("canvas");
+      snap.width = C.width;
+      snap.height = C.height;
+      snap.getContext("2d").drawImage(C, 0, 0);
+    } catch (e) {
+      snap = null;
+    }
     C.width = Math.round(W * K);
     C.height = Math.round(H * K);
+    set(1, 0, 0, 1, 0, 0);
+    if (snap) {
+      try {
+        X.drawImage(snap, 0, 0, C.width, C.height);
+      } catch (e) {}
+    }
     X.setTransform(1, 0, 0, 1, 0, 0);
     window.RES_K = K;
   }
