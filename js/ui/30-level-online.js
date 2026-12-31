@@ -98,11 +98,21 @@ const ONLINE = { url: "https://zaindmxbczrazloqocyd.supabase.co", key: "sb_publi
     }
     return ea.apply(this, arguments);
   };
-  const b = el("button", "🌐 Level Online", document.body, "position:fixed;left:10px;bottom:10px;z-index:58;padding:10px 14px;border-radius:10px;border:2px solid #ffd54f;background:#1b2140;color:#fff;font:bold 14px sans-serif;cursor:pointer;display:none");
+  /* butang menu: duduk di bawah "Cabaran Harian", saiz ikut kanvas */
+  const b = el("button", "", document.body, "position:fixed;z-index:58;padding:0;margin:0;border:2px solid rgba(255,255,255,.35);background:#1565c0;color:#fff;cursor:pointer;display:none;white-space:nowrap");
   b.onclick = buka;
-  setInterval(() => {
-    const ok = st == "menu" || st == "edit";
+  const letak = () => {
+    const ok = st == "menu" && !window.WNOPEN && !window.CR_open;
     b.style.display = ok ? "block" : "none";
-    if (!ok) tutup();
-  }, 300);
+    if (st != "menu" && st != "edit") tutup();
+    if (!ok) return;
+    const r = X.canvas.getBoundingClientRect(),
+      k = Math.min(r.width / W, r.height / H),
+      x = r.left + (r.width - W * k) / 2,
+      y = r.top + (r.height - H * k) / 2;
+    Object.assign(b.style, { left: x + 770 * k + "px", top: y + 64 * k + "px", width: 210 * k + "px", height: 30 * k + "px", borderRadius: 8 * k + "px", font: "bold " + 14 * k + "px sans-serif" });
+    const teks = "🌐 " + t("Level Online", "Online Levels");
+    if (b.textContent != teks) b.textContent = teks;
+  };
+  setInterval(letak, 150);
 })();
