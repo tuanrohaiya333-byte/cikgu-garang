@@ -1,6 +1,6 @@
 /* ===== LEVEL ONLINE — kongsi level Editor dengan semua orang (Supabase) =====
    Isi dua nilai di bawah. JANGAN letak "service_role" / "secret" key di sini. */
-const ONLINE = { url: "", key: "" };
+const ONLINE = { url: "https://zaindmxbczrazloqocyd.supabase.co", key: "sb_publishable_-9dj5VpHgweHaZSmVN_G3w_QB7nbP6I" };
 (() => {
   let box = null,
     main_ = false;
